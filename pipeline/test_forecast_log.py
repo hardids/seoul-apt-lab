@@ -46,6 +46,15 @@ class TestForward(unittest.TestCase):
         self.assertEqual(r['matches'],[[4,20261218,100000]])
         self.assertEqual(r['summary']['unmatched'],4)
 
+    def test_upgrade_keeps_prior_publications(self):
+        old=snapshot(sample(95000),dt.datetime(2026,12,18,23,tzinfo=KST),1)
+        old['version']='lgbm-365-band-v1'
+        write_snapshot(old,self.store)
+        self.publish('2026-12-19T12:00:00+09:00',103000)
+        sales=[[0,d,84.95,7,100000,0] for d in (20261219,20261220)]
+        self.assertEqual(evaluate([A],sales,self.store)['matches'],
+                         [[0,20261218,95000],[1,20261219,103000]])
+
     def test_corrected_cancelled_and_repeated(self):
         self.publish('2026-12-18T10:00:00+09:00')
         sale=[0,20261219,84.95,5,100000,0]

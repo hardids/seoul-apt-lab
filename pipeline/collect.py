@@ -6,7 +6,6 @@ import json
 import requests
 import time
 from pathlib import Path
-from urllib.parse import urlencode
 
 import xlrd
 
@@ -15,7 +14,7 @@ URL = 'https://land.seoul.go.kr/land/rtms/getRtmsTransactionList.do'
 HEADERS = ['시군구','번지','건물명','계약일','거래금액(만원)','건물전용면적(㎡)','층','계약해제일','건축년도','거래유형']
 
 
-def parse(blob, gu, first, last):
+def parse(blob, gu, first, last, display_first=None):
     if not blob.startswith(bytes.fromhex('d0cf11e0')):
         raise ValueError(f'{gu} invalid Excel signature ({len(blob)} bytes)')
     sheet = xlrd.open_workbook(file_contents=blob, on_demand=True).sheet_by_index(0)
@@ -31,7 +30,7 @@ def parse(blob, gu, first, last):
             str(row[c].value).strip() for c in cols
         ]
         if cancel:
-            cancelled += 1
+            cancelled += int(display_first is None or int(float(day)) >= display_first)
             continue
         g, dong = loc.split(' ', 1)
         day = int(float(day))
@@ -47,14 +46,14 @@ def parse(blob, gu, first, last):
     return rows, cancelled
 
 
-def download(code, gu, first, last, session):
+def download(code, gu, first, last, session, display_first=None):
     params = dict(sggCd=code,bjdong10Cd='',selectGubun='1',rnCd='',
                   startDate=first,endDate=last,bldgGbn='AP',rightGbnGrp='RTMS')
     for attempt, delay in enumerate([12, 35, 75, 120, 0]):
         try:
             response = session.get(URL, params=params, timeout=(15,75))
             response.raise_for_status()
-            return parse(response.content,gu,first,last)
+            return parse(response.content,gu,first,last,display_first)
         except Exception as exc:
             if not delay:
                 raise
@@ -65,6 +64,8 @@ def download(code, gu, first, last, session):
 def collect(output):
     today = dt.datetime.now(KST).date()
     first = int((today - dt.timedelta(days=364)).strftime('%Y%m%d'))
+    # One year of examples, their prior-year comparables, month boundary and holdout.
+    history_first = int((today - dt.timedelta(days=819)).strftime('%Y%m%d'))
     last = int(today.strftime('%Y%m%d'))
     with gzip.open('prices.bin', 'rt', encoding='utf8') as f:
         base = json.load(f)
@@ -72,23 +73,28 @@ def collect(output):
                  for f in base['districts']['features']}
     if len(districts) != 25:
         raise ValueError('Expected 25 Seoul districts')
-    records, excluded, counts = [], 0, {}
+    records, older, excluded, counts = [], [], 0, {}
     with requests.Session() as session:
         session.headers.update({'User-Agent':'SeoulAptLab/1.0 (+https://github.com/hardids/seoul-apt-lab)'})
         for code, gu in sorted(districts.items()):
-            rows, cancelled = download(code, gu, first, last, session)
-            counts[gu] = len(rows)
-            records.extend(rows)
+            rows, cancelled = download(code, gu, history_first, last, session, first)
+            current = [r for r in rows if r[5]>=first]
+            past = [r for r in rows if r[5]<first and r[7]>0 and not r[9]]
+            if any(len(part)<50 or len({r[5]//100 for r in part})<10 for part in (current,past)):
+                raise ValueError(f'{gu} incomplete training or display window')
+            counts[gu] = len(current)
+            records.extend(current)
+            older.extend(past)
             excluded += cancelled
-            print(f'{gu} {len(rows):,} (cancelled {cancelled:,})', flush=True)
+            print(f'{gu} {len(current):,} (cancelled {cancelled:,}), older references {len(past):,}', flush=True)
             time.sleep(4)
     latest = max(r[5] for r in records)
     if latest < int((today - dt.timedelta(days=14)).strftime('%Y%m%d')) or len(records)<15000:
         raise ValueError(f'Stale or incomplete Seoul source: {latest} / {len(records)}')
     stamp = dt.datetime.now(KST).isoformat(timespec='seconds')
     meta = dict(first=first,last=last,latest=latest,updated=stamp,counts=counts,
-                cancelled=excluded,total=len(records))
-    output.write_bytes(gzip.compress(json.dumps([meta,records],ensure_ascii=False,
+                cancelled=excluded,total=len(records),historyFirst=history_first,older=len(older))
+    output.write_bytes(gzip.compress(json.dumps([meta,records,older],ensure_ascii=False,
                                                separators=(',',':')).encode(),mtime=0))
     print(meta,flush=True)
 

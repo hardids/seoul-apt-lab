@@ -9,9 +9,8 @@ from pathlib import Path
 import shutil
 from statistics import median
 
-import lightgbm as lgb
-import numpy as np
-from forecast_log import evaluate
+from comparable import forecast
+from forecast_log import evaluate, VERSION
 
 STATIC = ['index.html','icon.svg','app.js','map.js','accuracy.js','style.css','font-license.txt',
           'leaflet-LICENSE.txt','font.woff2','leaflet.js','leaflet.css']
@@ -45,48 +44,39 @@ def prepare(base, records):
     return sorted(live,key=lambda r:(-r[1],r[0],r[2],r[3],r[4]))
 
 
-def estimate(apts, live, asof):
-    """Estimate log price per m², corrected by shrunk in-sample complex residuals."""
-    locs={g:k for k,g in enumerate(sorted({tuple(a[:2]) for a in apts}))}
-    def features(row, when):
-        gid, _, area, floor, *_=row
-        a=apts[gid]
-        return [locs[tuple(a[:2])],area,band(floor),a[4],when//10000*12+when//100%100]
-    train=sorted((r for r in live if not r[5] and r[3]>0),
-                 key=lambda r:(r[1],r[0],r[2],r[3],r[4]))
-    if len(train)<10000:
-        raise ValueError('Insufficient training sample')
-    x=np.array([features(r,r[1]) for r in train])
-    y=np.log([r[4]/r[2] for r in train])
-    def fit(x,y):
-        model=lgb.train(dict(objective='regression',learning_rate=.065,num_leaves=63,
-                             min_data_in_leaf=12,num_threads=3,verbosity=-1,
-                             seed=2,deterministic=True,force_col_wise=True),
-                        lgb.Dataset(x,label=y,categorical_feature=[0]),num_boost_round=320)
-        residuals=defaultdict(list)
-        for r,err in zip(train,y-model.predict(x,num_threads=3)):
-            residuals[r[0]].append(err)
-        offsets={k:median(v)*len(v)/(len(v)+1) for k,v in residuals.items()}
-        def predict(rows, dates):
-            logs=model.predict(np.array([features(r,d) for r,d in zip(rows,dates)]),num_threads=3)
-            return [round(np.exp(v+offsets[r[0]])*r[2]) for r,v in zip(rows,logs)]
-        return offsets,predict
+def estimate(apts, live, older, asof):
+    """Fit on recent examples and use older sales only for their reference prices."""
+    # Do not publish historical-only buildings or alter the IDs used in the map.
+    catalog=apts.copy()
+    ids={tuple(v):i for i,v in enumerate(catalog)}
+    history=[]
+    for row in older:
+        key=tuple(row[:5])
+        if key not in ids:
+            ids[key]=len(catalog)
+            catalog.append(list(key))
+        history.append([ids[key],*row[5:]])
+    recent=sorted((r for r in live if not r[5] and r[3]>0),
+                  key=lambda r:(r[1],r[0],r[2],r[3],r[4]))
+    history.extend(recent)
 
-    # The validation window ends 30 days before collection to allow for late reports.
+    # Match v1's eligibility. Hide the whole test window, including its first day.
     first=int((day(asof)-dt.timedelta(days=59)).strftime('%Y%m%d'))
     last=int((day(asof)-dt.timedelta(days=30)).strftime('%Y%m%d'))
-    cut=sum(r[1]<first for r in train)
-    known,check=fit(x[:cut],y[:cut])
-    test=[r for r in train if first<=r[1]<=last and r[0] in known]
+    known={r[0] for r in recent if r[1]<first}
+    test=[r for r in recent if first<=r[1]<=last and r[0] in known]
     if len(test)<100:
         raise ValueError('Insufficient holdout')
-    errors=[abs(r[4]-p) for r,p in zip(test,check(test,[r[1] for r in test]))]
+    results,trained=forecast(catalog,history,[(r[0],r[2],band(r[3])) for r in test],first)
+    errors=[abs(r[4]-p) for r,p in zip(test,results)]
     score=[len(test),round(median(errors)),round(sum(errors)/len(errors))]
-    _,predict=fit(x,y)
+    mape=round(100*sum(e/r[4] for e,r in zip(errors,test))/len(test),3)
+
     buckets=defaultdict(list)
-    for r in train:
+    for r in recent:
         buckets[(r[0],r[2],band(r[3]))].append(r)
-    predictions=predict([rows[-1] for rows in buckets.values()],[asof]*len(buckets))
+    cutoff=int((day(asof)+dt.timedelta(days=1)).strftime('%Y%m%d'))
+    predictions,count=forecast(catalog,history,list(buckets),cutoff)
     estimates=defaultdict(list)
     for ((gid,area,b),rows),price in zip(buckets.items(),predictions):
         if not 0 < price < 100000000:
@@ -95,24 +85,29 @@ def estimate(apts, live, asof):
                                rows[-1][1]%1000000,price])
     for units in estimates.values():
         units.sort(key=lambda r:(r[0],r[1]))
-    if len(estimates)<2000 or sum(u[2] for units in estimates.values() for u in units)!=len(train):
+    if len(estimates)<2000 or sum(u[2] for units in estimates.values() for u in units)!=len(recent):
         raise ValueError('Incomplete prediction coverage')
-    return estimates,len(train),score,[first,last,cut]
+    return estimates,count,score,[first,last,trained],mape,len(recent)
 
 
 def build(window, dest):
-    meta,records=read_gzip(window)
+    meta,records,older=read_gzip(window)
     base=read_gzip(ROOT/'prices.bin')
     if len(meta['counts'])!=25 or sum(meta['counts'].values())!=len(records) or len(records)!=meta['total']:
         raise ValueError('Partial source')
     if day(meta['last'])-day(meta['first'])!=dt.timedelta(days=364):
         raise ValueError('Wrong time interval')
+    if (day(meta['last'])-day(meta['historyFirst'])!=dt.timedelta(days=819)
+            or not len(older)==meta['older'] or {r[0] for r in older}!=set(meta['counts'])
+            or any(not meta['historyFirst']<=r[5]<meta['first'] or r[7]<=0 or r[9] for r in older)):
+        raise ValueError('Invalid reference history')
     live=prepare(base,records)
-    est,count,score,validation=estimate(base['apts'],live,meta['last'])
+    est,count,score,validation,mape,recent=estimate(base['apts'],live,older,meta['last'])
     audit=evaluate(base['apts'],live)
     meta.update(run=os.getenv('GITHUB_RUN_ID','local'),attempt=int(os.getenv('GITHUB_RUN_ATTEMPT','1')),
                 forward=audit['summary'],trained=count,estimates=len(est),mapped=sum(bool(base['coords'][i]) for i in est),
-                validation=validation,score=score,complexes=len({r[0] for r in live}))
+                model=VERSION,validation=validation,score=score,mape=mape,eligibleRecent=recent,
+                complexes=len({r[0] for r in live}))
     # The original TabPFN backtest is deliberately not backfilled with fitted prices.
     base.update(live=[[i,d%1000000,a,f,p,None,direct] for i,d,a,f,p,direct in live],
                 est=est,count=count,score=score,meta=meta,audit=audit)

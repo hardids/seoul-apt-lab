@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 from collections import Counter
-from build import read_gzip, ROOT
+from build import read_gzip, ROOT, VERSION
 
 out = ROOT / '_site'
 data = read_gzip(out/'prices.bin')
@@ -17,7 +17,10 @@ assert Counter(a[r[0]][0] for r in live) == meta['counts']
 assert max(r[1] for r in live) == meta['latest'] % 1000000
 assert all(meta['first'] % 1000000 <= r[1] <= meta['last'] % 1000000 and r[4]>0 for r in live)
 assert len(est) == meta['estimates'] and meta['mapped'] >= len(est)*.85
-assert sum(not r[6] and r[3]>0 for r in live) == data['count'] == meta['trained']
+assert sum(not r[6] and r[3]>0 for r in live) == meta['eligibleRecent']
+assert meta['model']==VERSION and 10000<=data['count']==meta['trained']<=meta['eligibleRecent']
+assert 0<meta['mape'] and meta['older']>0
+assert sum(u[2] for units in est.values() for u in units)==meta['eligibleRecent']
 assert all(u[5]>0 and u[2]>0 and 0<=u[1]<=3 for units in est.values() for u in units)
 assert all(0<=int(i)<len(a) for i in est)
 assert meta['validation'][1] < meta['last']

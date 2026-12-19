@@ -56,8 +56,8 @@ jobs:
           node --check app.js
           node --check map.js
           node --check accuracy.js
-          python -m unittest discover -s pipeline -p 'test_*.py'
           python -m pip install --only-binary=:all: -r pipeline/requirements.txt
+          python -m unittest discover -s pipeline -p 'test_*.py'
       - name: Collect Seoul transactions and reconcile cancellations
         if: steps.check.outputs.ready == 'true'
         run: python pipeline/collect.py

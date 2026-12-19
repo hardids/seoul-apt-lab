@@ -12,7 +12,8 @@ import re
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / 'forecasts'
-VERSION = 'lgbm-365-band-v1'
+VERSION = 'comparable-lgbm-v2'
+SUPPORTED = {'lgbm-365-band-v1', VERSION}
 
 
 def ymd(t):
@@ -44,6 +45,8 @@ def snapshot(data, published, attempt):
         rows.append([key,prices])
     if len(rows) != meta['estimates'] or len({tuple(k) for k,p in rows}) != len(rows):
         raise ValueError('Unexpected number of apartment keys')
+    if meta.get('model',VERSION)!=VERSION:
+        raise ValueError('Unexpected model version')
     return dict(version=VERSION,run=meta['run'],attempt=attempt,
                 published=published.isoformat(),collected=meta['updated'],
                 end=meta['last'],count=sum(len(u) for _,u in rows),rows=sorted(rows))
@@ -84,7 +87,7 @@ def read_prices(path):
         item=json.load(f)
     pub=dt.datetime.fromisoformat(item['published']).astimezone(KST)
     expected=f"{pub:%Y%m%d-%H%M%S}-{item['run']}-{item['attempt']}.json.gz"
-    if (path.name != expected or item['end']>ymd(pub) or item['version']!=VERSION
+    if (path.name != expected or item['end']>ymd(pub) or item['version'] not in SUPPORTED
         or dt.datetime.fromisoformat(item['collected'])>pub):
         raise ValueError('Invalid snapshot metadata')
     lookup={(tuple(key),area,band):price for key,units in item['rows'] for area,band,price in units}
