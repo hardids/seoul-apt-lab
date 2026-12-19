@@ -2,7 +2,7 @@
   "first": 20251220,
   "last": 20261219,
   "latest": 20261218,
-  "updated": "2026-12-19T21:48:12+09:00",
+  "updated": "2026-12-19T22:25:23+09:00",
   "counts": {
     "종로구": 518,
     "중구": 807,
@@ -34,7 +34,7 @@
   "total": 63554,
   "historyFirst": 20230922,
   "older": 131295,
-  "run": "50488853634",
+  "run": "50492341671",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -57,10 +57,10 @@
   ],
   "score": [
     3878,
-    3064,
+    3063,
     5305
   ],
-  "mape": 4.3314,
+  "mape": 4.3322,
   "eligibleRecent": 59743,
   "market": {
     "rateMonth": 202610,
@@ -1431,10 +1431,10 @@
   },
   "componentMAPE": {
     "lightGBM": 4.3307,
-    "tabPFN": 4.5649,
-    "blend": 4.3314,
-    "uniform": 4.3314,
-    "previous": 4.4608
+    "tabPFN": 4.565,
+    "blend": 4.3322,
+    "uniform": 4.3322,
+    "previous": 4.4617
   },
   "training": {
     "serving": {
@@ -1445,9 +1445,9 @@
       "recent": 57958,
       "older": 71624,
       "tabSamples": 2400,
-      "seconds": 117.5,
-      "lightSeconds": 56.15,
-      "tabSeconds": 56.45
+      "seconds": 383.39,
+      "lightSeconds": 78.65,
+      "tabSeconds": 297.82
     },
     "validation": {
       "days": 730,
@@ -1457,9 +1457,9 @@
       "recent": 59181,
       "older": 70742,
       "tabSamples": 2400,
-      "seconds": 23.87,
-      "lightSeconds": 9.17,
-      "tabSeconds": 10.03
+      "seconds": 73.93,
+      "lightSeconds": 12.74,
+      "tabSeconds": 54.47
     },
     "baseline": {
       "days": 365,
@@ -1469,13 +1469,13 @@
       "recent": 59181,
       "older": 0,
       "tabSamples": 800,
-      "seconds": 14.39,
-      "lightSeconds": 4.45,
-      "tabSeconds": 6.37,
+      "seconds": 31.88,
+      "lightSeconds": 5.63,
+      "tabSeconds": 21.09,
       "componentMAPE": {
         "lightGBM": 4.3101,
-        "tabPFN": 4.5868,
-        "blend": 4.3072
+        "tabPFN": 4.5884,
+        "blend": 4.3085
       }
     },
     "historyDays": 1185,
@@ -1505,5 +1505,28 @@
     "grouped": 4,
     "trades": 63554,
     "estimated": 5713
+  },
+  "subway": {
+    "source": "OA-21232",
+    "updated": 20261212,
+    "stationPoints": 783,
+    "all": {
+      "total": 6060,
+      "mapped": 6060,
+      "within500m": 3347,
+      "within1km": 5521
+    },
+    "live": {
+      "total": 5872,
+      "mapped": 5872,
+      "within500m": 3252,
+      "within1km": 5347
+    },
+    "estimates": {
+      "total": 5713,
+      "mapped": 5713,
+      "within500m": 3151,
+      "within1km": 5205
+    }
   }
 }
