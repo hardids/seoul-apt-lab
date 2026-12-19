@@ -2,7 +2,7 @@
   "first": 20251220,
   "last": 20261219,
   "latest": 20261218,
-  "updated": "2026-12-19T14:10:33+09:00",
+  "updated": "2026-12-19T15:47:23+09:00",
   "counts": {
     "종로구": 518,
     "중구": 807,
@@ -34,7 +34,7 @@
   "total": 63554,
   "historyFirst": 20240921,
   "older": 82863,
-  "run": "50446954338",
+  "run": "50455797314",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -57,10 +57,10 @@
   ],
   "score": [
     3878,
-    3032,
-    5241
+    3028,
+    5240
   ],
-  "mape": 4.3085,
+  "mape": 4.3072,
   "eligibleRecent": 59743,
   "market": {
     "rateMonth": 202610,
@@ -1431,10 +1431,10 @@
   },
   "componentMAPE": {
     "lightGBM": 4.3101,
-    "tabPFN": 4.5884,
-    "blend": 4.3085,
-    "uniform": 4.3085,
-    "previous": 4.4087
+    "tabPFN": 4.5868,
+    "blend": 4.3072,
+    "uniform": 4.3072,
+    "previous": 4.4071
   },
   "tabPFN": {
     "version": "v2",
