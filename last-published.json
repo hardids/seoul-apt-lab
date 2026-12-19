@@ -2,7 +2,7 @@
   "first": 20251220,
   "last": 20261219,
   "latest": 20261218,
-  "updated": "2026-12-19T09:50:47+09:00",
+  "updated": "2026-12-19T10:03:34+09:00",
   "counts": {
     "종로구": 518,
     "중구": 807,
@@ -32,7 +32,18 @@
   },
   "cancelled": 2036,
   "total": 63554,
-  "run": "50420677918",
+  "run": "50422173365",
+  "attempt": 1,
+  "forward": {
+    "first": 20261219,
+    "last": 20261219,
+    "days": 1,
+    "matchedComplexes": 0,
+    "eligible": 0,
+    "unmatched": 0,
+    "direct": 0,
+    "n": 0
+  },
   "trained": 59743,
   "estimates": 5713,
   "mapped": 5713,
