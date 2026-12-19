@@ -69,7 +69,28 @@ def snapshot(data, published, attempt):
                        or any(s['factor'] <= 0 for s in t['districts'].values())
                        for t in outlook['periods'].values())):
             raise ValueError('Inconsistent horizon forecasts')
-    return dict(version=VERSION,market=meta.get('market'),tabPFN=meta.get('tabPFN'),training=meta.get('training'),
+    # Tie each factor to the permanent apartment key. This job runs without NumPy.
+    detail = meta.get('complexOutlook')
+    local = data.get('complexOutlook')
+    extra = {}
+    if detail is not None or local is not None:
+        if (not outlook or not detail or not local or set(local)!=set(map(str,data['est']))
+                or len(local)!=detail['complexes'] or detail['trendThrough']>meta['last']):
+            raise ValueError('Incomplete complex forecasts')
+        saved = []
+        for idx,values in local.items():
+            key = data['apts'][int(idx)]
+            if set(values['factors'])!=set(outlook['periods']):
+                raise ValueError('Missing complex forecast horizon')
+            for m,factor in values['factors'].items():
+                ref = outlook['periods'][m]['districts'][key[0]]['factor']
+                terms = values['effects'][m]
+                if (type(factor) is not int or factor<=0 or len(terms)!=5
+                        or any(type(t) is not int for t in terms) or factor!=ref+sum(terms)):
+                    raise ValueError('Inconsistent complex forecast adjustment')
+            saved.append([key,values])
+        extra = dict(complexOutlook=dict(summary=detail,rows=sorted(saved)))
+    return dict(version=VERSION,market=meta.get('market'),tabPFN=meta.get('tabPFN'),training=meta.get('training'),**extra,
                 **({'outlook': outlook} if outlook else {}),
                 run=meta['run'],attempt=attempt,
                 published=published.isoformat(),collected=meta['updated'],

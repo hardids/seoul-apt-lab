@@ -11,6 +11,7 @@ from households import build_households, coverage as household_coverage
 from subway import build_subway, coverage as subway_coverage
 from locations import fixes
 from outlook import build_outlook, MONTHS, SCALE
+from complex_outlook import build_complex
 from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS,CONTEXT_WEIGHTS,RECENT_POOL
 from training import FIT_DAYS,RECENT_DAYS,OLDER_WEIGHT,HISTORY_DAYS,HOLDOUT_OFFSET,before
 
@@ -101,11 +102,19 @@ assert macro['report']==m['report'] and len(macro['weekly'])>=120 and len(macro[
 outlook=meta['outlook']
 assert outlook==build_outlook(macro,meta['counts'],meta['last'])
 assert outlook['lastWeek']==m['week'] and outlook['published']==m['weekPublished']
+older=read_gzip(ROOT/'window.json.gz')[2]
+complexes,detail=build_complex(data,older)
+assert data['complexOutlook']==complexes and detail==meta['complexOutlook']
+assert set(complexes)==set(est) and 0<detail['matched']<=len(est)
+print('Complex outlook, matched trends:', len(complexes),detail['matched'])
 for months in MONTHS:
     period=outlook['periods'][str(months)]
     assert period['trainThrough'] < outlook['lastWeek'] <= meta['last'] < period['target']
     assert set(period['districts'])==set(meta['counts'])
-    assert all(0 < (row[5]*period['districts'][a[int(i)][0]]['factor']+SCALE//2)//SCALE < 100000000
+    key=str(months)
+    assert all(len({v['factors'][key] for i,v in complexes.items() if a[int(i)][0]==gu})>1
+               for gu in meta['counts'])
+    assert all(0 < (row[5]*complexes[i]['factors'][key]+SCALE//2)//SCALE < 100000000
                for i,units in est.items() for row in units)
     print('Outlook months, backtest origins, index MAPE, unchanged MAPE:',
           months, period['origins'], period['mape'], period['flat'])

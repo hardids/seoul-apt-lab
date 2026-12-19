@@ -313,3 +313,27 @@ test('changing the horizon explains a switch of representative size under a pric
  assert.equal(exec('apt'),null);
  assert.match(exec('message'),/조회 조건/);
 });
+
+test('two complexes in one district use distinct factors in map, budgets, steps and calculator',()=>{
+ const {exec}=forecastFixture();
+ exec("D.meta.complexOutlook={trendThrough:20261120};"+
+  "D.complexOutlook={0:{pairs:2,years:1,trend:3.2,sales:6,factors:{3:1080000,12:1120000,24:930000},effects:{3:[4000,8000,10000,6000,2000]}},"+
+  "2:{pairs:0,years:0,trend:null,sales:1,factors:{3:1020000,12:1080000,24:910000},effects:{3:[0,-8000,-10000,-10000,-2000]}}};setMode(6,3)");
+ assert.equal(exec('values.get(0)'),86400);
+ assert.equal(exec('values.get(2)'),81600);
+ assert.equal(exec('values.get(3)'),84000);
+ assert.match(exec('unitRow(0)'),/8.6억/);
+ assert.match(exec('forecastSteps(0,80000,12,"calcstep")'),/8억 9,600만원/);
+ assert.match(exec('complexDetails(0,80000,3)'),/전년 대비 \+3.20%/);
+ assert.match(exec('complexDetails(0,80000,3)'),/송파구 기준 <b>\+5.00%/);
+ assert.match(exec('complexDetails(2,80000,3)'),/실거래 추이는 반영하지/);
+ exec('rangeFilters.budget=makeRange(null,8.3);render()');
+ assert.equal(exec('values.has(0)'),false);
+ assert.equal(exec('values.has(2)'),true);
+ assert.equal(exec('countRange(rangePopulation("budget"),rangeFilters.budget)'),2);
+ exec('setMode(6,0)');
+ assert.equal(exec('values.get(0)'),80000);
+ assert.equal(exec('values.get(2)'),80000);
+ exec('setMode(4)');
+ assert.equal(exec('values.get(0)'),70000);
+});
