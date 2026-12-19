@@ -253,5 +253,5 @@ function typeDetail(id,queryText=$('utQuery')?.value||'',knownOnly=$('utKnown')?
     form.onsubmit=e=>{e.preventDefault();if(field.value.trim())save(field.value)};
     $('utNoteClear').onclick=()=>save('');
   }
-  $('utOpen').onclick=()=>{clearFilters();districtMode=false;model=E[id]?6:liveGroups.has(id)?4:5;openApt(id,true)};
+  $('utOpen').onclick=()=>{clearFilters(id);districtMode=false;model=E[id]?6:liveGroups.has(id)?4:5;openApt(id,true)};
 }

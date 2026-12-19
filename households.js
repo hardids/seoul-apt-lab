@@ -1,4 +1,10 @@
 'use strict';
+function meetsHouseholdMinimum(id,minimum){
+ if(!minimum)return true;
+ const row=D.households?.[id];
+ // A combined count cannot establish the size of an individual complex.
+ return !!row&&row[3]!=='통합'&&Number.isSafeInteger(row[0])&&row[0]>=minimum;
+}
 function householdText(id){
  const row=D.households?.[id];
  return row&&Number.isSafeInteger(row[0])&&row[0]>0?(row[3]==='통합'?'통합 ':'')+num(row[0])+'세대':'세대수 미확인';

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="icon.svg"><title>서울아파트랩 · 서울 아파트 가격 지도</title>
-<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css?v=11"><meta name="description" content="서울 아파트 단지별 세대수와 전용면적, 타입, 추정가와 실거래가를 지도에서 확인하세요."></head>
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css?v=12"><meta name="description" content="서울 아파트 단지별 세대수와 전용면적, 타입, 추정가와 실거래가를 지도에서 확인하세요."></head>
 <body>
 <header>
 <button id="brand" aria-label="서울아파트랩 홈"><svg width="35" height="35" viewBox="0 0 36 36" fill="#245af3"><path d="M2 14 18 2l16 12v19h-8V17l-8-6-8 6v16H2Z"/><path d="M14 20l8-6v19h-8Z"/></svg><span>서울아파트랩<small>Built with PriorLabs-TabPFN</small></span></button>
@@ -12,8 +12,20 @@
 <div id="finder"><i data-i="search"></i><input id="query" placeholder="단지명, 자치구, 동 검색" autocomplete="off" aria-label="단지 및 지역 검색"><button id="clear" aria-label="검색 취소" hidden><i data-i="x"></i></button><div id="matches" hidden></div></div>
 <div class="filters">
 <label><i data-i="pin"></i><select id="gu" aria-label="자치구 선택"></select></label>
-<label><select id="area" aria-label="전용면적 선택"><option value="">전용면적</option><option value="0">40㎡ 미만</option><option value="1">40~60㎡ 미만</option><option value="2">60~85㎡ 미만</option><option value="3">85~102㎡ 미만</option><option value="4">102㎡ 이상</option></select></label>
+<label class="areaFilter"><select id="area" aria-label="전용면적 선택"><option value="">전용면적</option><option value="0">40㎡ 미만</option><option value="1">40~60㎡ 미만</option><option value="2">60~85㎡ 미만</option><option value="3">85~102㎡ 미만</option><option value="4">102㎡ 이상</option></select></label>
 <label><select id="budget" aria-label="예측가 상한"><option value="">예산</option><option value="5">예측 5억 이하</option><option value="7">예측 7억 이하</option><option value="10">예측 10억 이하</option><option value="12">예측 12억 이하</option><option value="15">예측 15억 이하</option><option value="20">예측 20억 이하</option><option value="30">예측 30억 이하</option></select></label>
+<label class="householdFilter" title="개별 단지 기준 · 최소 세대수를 선택하면 통합·미확인 단지는 제외됩니다">
+<select id="minHouseholds" aria-label="최소 세대수 선택">
+<option value="">세대수 전체</option>
+<option value="100">100세대 이상</option>
+<option value="300">300세대 이상</option>
+<option value="500">500세대 이상</option>
+<option value="1000">1,000세대 이상</option>
+<option value="1500">1,500세대 이상</option>
+<option value="2000">2,000세대 이상</option>
+<option value="3000">3,000세대 이상</option>
+<option value="5000">5,000세대 이상</option>
+</select></label>
 <button id="reset" title="필터 초기화" aria-label="필터 초기화"><i data-i="reset"></i></button>
 <label class="date"><i data-i="calendar"></i><select id="period" aria-label="가격 기준 기간"></select></label></div>
 </section>
@@ -29,6 +41,6 @@
 </main>
 <dialog id="overlay"><div class="dh"><h2 id="dt"></h2><button id="close" aria-label="닫기"><i data-i="x"></i></button></div><div id="content"></div></dialog>
 <div id="message" role="status" hidden></div>
-<script src="leaflet.js"></script><script src="households.js?v=1"></script><script src="unit-types.js?v=3"></script><script src="map.js?v=11"></script><script src="accuracy.js?v=5"></script><script src="market.js?v=10"></script><script src="app.js?v=12"></script>
+<script src="leaflet.js"></script><script src="households.js?v=2"></script><script src="unit-types.js?v=4"></script><script src="map.js?v=11"></script><script src="accuracy.js?v=5"></script><script src="market.js?v=10"></script><script src="app.js?v=13"></script>
 
 </body></html>
