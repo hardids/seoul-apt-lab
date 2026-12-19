@@ -1,40 +1,40 @@
 {
-  "first": 20251220,
-  "last": 20261219,
+  "first": 20251221,
+  "last": 20261220,
   "latest": 20261218,
-  "updated": "2026-12-19T23:23:14+09:00",
+  "updated": "2026-12-20T07:25:40+09:00",
   "counts": {
-    "종로구": 518,
-    "중구": 807,
-    "용산구": 908,
-    "성동구": 1425,
-    "광진구": 898,
-    "동대문구": 3043,
-    "중랑구": 2717,
-    "성북구": 3638,
-    "강북구": 1475,
-    "도봉구": 2807,
-    "노원구": 7538,
-    "은평구": 3165,
-    "서대문구": 2425,
-    "마포구": 1742,
-    "양천구": 2305,
-    "강서구": 4279,
-    "구로구": 3813,
-    "금천구": 1448,
-    "영등포구": 2751,
-    "동작구": 2085,
-    "관악구": 2248,
-    "서초구": 2164,
-    "강남구": 2398,
-    "송파구": 3818,
-    "강동구": 3139
+    "종로구": 515,
+    "중구": 804,
+    "용산구": 905,
+    "성동구": 1420,
+    "광진구": 896,
+    "동대문구": 3028,
+    "중랑구": 2712,
+    "성북구": 3616,
+    "강북구": 1465,
+    "도봉구": 2805,
+    "노원구": 7516,
+    "은평구": 3151,
+    "서대문구": 2412,
+    "마포구": 1736,
+    "양천구": 2301,
+    "강서구": 4269,
+    "구로구": 3791,
+    "금천구": 1440,
+    "영등포구": 2741,
+    "동작구": 2078,
+    "관악구": 2239,
+    "서초구": 2160,
+    "강남구": 2395,
+    "송파구": 3804,
+    "강동구": 3118
   },
-  "cancelled": 2036,
-  "total": 63554,
-  "historyFirst": 20230922,
-  "older": 131295,
-  "run": "50497970782",
+  "cancelled": 2028,
+  "total": 63317,
+  "historyFirst": 20230923,
+  "older": 131429,
+  "run": "50547225659",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -46,22 +46,22 @@
     "direct": 0,
     "n": 0
   },
-  "trained": 129582,
-  "estimates": 5713,
-  "mapped": 5713,
+  "trained": 129470,
+  "estimates": 5709,
+  "mapped": 5708,
   "model": "TabPFN-v2-LightGBM-auto-v7",
   "validation": [
-    20261021,
-    20261119,
-    129923
+    20261022,
+    20261120,
+    129952
   ],
   "score": [
-    3878,
-    3069,
-    5305
+    3872,
+    2986,
+    5213
   ],
-  "mape": 4.3319,
-  "eligibleRecent": 59743,
+  "mape": 4.2934,
+  "eligibleRecent": 59508,
   "market": {
     "rateMonth": 202610,
     "ratePublished": 20261125,
@@ -69,108 +69,108 @@
     "rateId": 11066953,
     "week": 20261214,
     "weekPublished": 20261217,
-    "volumeFirst": 20261021,
-    "volumeLast": 20261119,
-    "jeonseFirst": 20260124,
+    "volumeFirst": 20261022,
+    "volumeLast": 20261120,
+    "jeonseFirst": 20260125,
     "districts": {
       "강남구": {
-        "volume": 178,
+        "volume": 173,
         "index": 94.366722,
         "weekPct": -0.4534,
         "fourWeekPct": -1.5159
       },
       "강동구": {
-        "volume": 215,
+        "volume": 218,
         "index": 102.374291,
         "weekPct": -0.1327,
         "fourWeekPct": -0.298
       },
       "강북구": {
-        "volume": 91,
+        "volume": 93,
         "index": 107.156056,
         "weekPct": 0.032,
         "fourWeekPct": 0.4743
       },
       "강서구": {
-        "volume": 294,
+        "volume": 299,
         "index": 105.829825,
         "weekPct": 0.021,
         "fourWeekPct": 0.3513
       },
       "관악구": {
-        "volume": 142,
+        "volume": 138,
         "index": 106.062855,
         "weekPct": 0.0702,
         "fourWeekPct": 0.3971
       },
       "광진구": {
-        "volume": 45,
+        "volume": 46,
         "index": 102.253173,
         "weekPct": -0.0408,
         "fourWeekPct": -0.0466
       },
       "구로구": {
-        "volume": 217,
+        "volume": 214,
         "index": 106.243922,
         "weekPct": 0.0825,
         "fourWeekPct": 0.449
       },
       "금천구": {
-        "volume": 107,
+        "volume": 105,
         "index": 106.495307,
         "weekPct": 0.022,
         "fourWeekPct": 0.4757
       },
       "노원구": {
-        "volume": 493,
+        "volume": 505,
         "index": 107.370538,
         "weekPct": 0.0932,
         "fourWeekPct": 0.7739
       },
       "도봉구": {
-        "volume": 187,
+        "volume": 183,
         "index": 106.660543,
         "weekPct": 0.0815,
         "fourWeekPct": 0.5319
       },
       "동대문구": {
-        "volume": 163,
+        "volume": 161,
         "index": 106.51679,
         "weekPct": 0.0153,
         "fourWeekPct": 0.4187
       },
       "동작구": {
-        "volume": 114,
+        "volume": 113,
         "index": 102.030669,
         "weekPct": -0.0757,
         "fourWeekPct": -0.1947
       },
       "마포구": {
-        "volume": 111,
+        "volume": 106,
         "index": 104.310406,
         "weekPct": -0.0636,
         "fourWeekPct": -0.087
       },
       "서대문구": {
-        "volume": 142,
+        "volume": 148,
         "index": 108.170444,
         "weekPct": 0.0403,
         "fourWeekPct": 0.5637
       },
       "서울": {
-        "volume": 3994,
+        "volume": 3983,
         "index": 103.161895,
         "weekPct": -0.0973,
         "fourWeekPct": -0.1442
       },
       "서초구": {
-        "volume": 129,
+        "volume": 127,
         "index": 95.481783,
         "weekPct": -0.2705,
         "fourWeekPct": -1.0822
       },
       "성동구": {
-        "volume": 83,
+        "volume": 85,
         "index": 101.942159,
         "weekPct": -0.0722,
         "fourWeekPct": -0.2002
@@ -182,37 +182,37 @@
         "fourWeekPct": 0.6226
       },
       "송파구": {
-        "volume": 259,
+        "volume": 258,
         "index": 96.773358,
         "weekPct": -0.7567,
         "fourWeekPct": -2.3828
       },
       "양천구": {
-        "volume": 171,
+        "volume": 166,
         "index": 102.116906,
         "weekPct": 0.0051,
         "fourWeekPct": 0.0678
       },
       "영등포구": {
-        "volume": 158,
+        "volume": 156,
         "index": 103.900828,
         "weekPct": 0.004,
         "fourWeekPct": -0.0069
       },
       "용산구": {
-        "volume": 62,
+        "volume": 61,
         "index": 101.11747,
         "weekPct": -0.0754,
         "fourWeekPct": -0.1678
       },
       "은평구": {
-        "volume": 225,
+        "volume": 223,
         "index": 104.199197,
         "weekPct": 0.013,
         "fourWeekPct": 0.2055
       },
       "종로구": {
-        "volume": 22,
+        "volume": 23,
         "index": 105.565158,
         "weekPct": 0.0714,
         "fourWeekPct": 0.32
@@ -224,7 +224,7 @@
         "fourWeekPct": 0.045
       },
       "중랑구": {
-        "volume": 144,
+        "volume": 140,
         "index": 108.276987,
         "weekPct": 0.0584,
         "fourWeekPct": 0.5488
@@ -1416,66 +1416,66 @@
       "draws": 10000,
       "confidence": 95,
       "seed": 20261219,
-      "start": 20251220,
-      "end": 20261119,
-      "asof": 20261219,
+      "start": 20251221,
+      "end": 20261120,
+      "asof": 20261220,
       "matched": 0,
       "candidates": [],
       "changed": []
     },
     "active": "RW",
-    "ratioComplexes": 3885,
-    "rents": 452052,
+    "ratioComplexes": 3879,
+    "rents": 451577,
     "latestRent": 20261218,
     "report": 5615
   },
   "componentMAPE": {
-    "lightGBM": 4.3307,
-    "tabPFN": 4.5673,
-    "blend": 4.3319,
-    "uniform": 4.3319,
-    "previous": 4.4615
+    "lightGBM": 4.2928,
+    "tabPFN": 4.5755,
+    "blend": 4.2934,
+    "uniform": 4.2934,
+    "previous": 4.4287
   },
   "training": {
     "serving": {
       "days": 730,
-      "first": 20241220,
-      "last": 20261219,
-      "trained": 129582,
-      "recent": 57958,
-      "older": 71624,
+      "first": 20241221,
+      "last": 20261220,
+      "trained": 129470,
+      "recent": 57728,
+      "older": 71742,
       "tabSamples": 2400,
-      "seconds": 253.3,
-      "lightSeconds": 71.19,
-      "tabSeconds": 176.14
+      "seconds": 123.84,
+      "lightSeconds": 57.53,
+      "tabSeconds": 60.98
     },
     "validation": {
       "days": 730,
-      "first": 20241021,
-      "last": 20261020,
-      "trained": 129923,
-      "recent": 59181,
-      "older": 70742,
+      "first": 20241022,
+      "last": 20261021,
+      "trained": 129952,
+      "recent": 59260,
+      "older": 70692,
       "tabSamples": 2400,
-      "seconds": 48.24,
-      "lightSeconds": 10.99,
-      "tabSeconds": 31.75
+      "seconds": 25.33,
+      "lightSeconds": 9.37,
+      "tabSeconds": 10.84
     },
     "baseline": {
       "days": 365,
-      "first": 20251021,
-      "last": 20261020,
-      "trained": 59181,
-      "recent": 59181,
+      "first": 20251022,
+      "last": 20261021,
+      "trained": 59260,
+      "recent": 59260,
       "older": 0,
       "tabSamples": 800,
-      "seconds": 22.04,
-      "lightSeconds": 5.23,
-      "tabSeconds": 12.55,
+      "seconds": 15.07,
+      "lightSeconds": 4.39,
+      "tabSeconds": 6.77,
       "componentMAPE": {
-        "lightGBM": 4.3101,
-        "tabPFN": 4.5865,
-        "blend": 4.3075
+        "lightGBM": 4.2918,
+        "tabPFN": 4.4922,
+        "blend": 4.2655
       }
     },
     "historyDays": 1185,
@@ -1487,7 +1487,7 @@
     "weight": 20,
     "context": 800,
     "contexts": 3,
-    "pool": 129582,
+    "pool": 129470,
     "recentPool": 8000,
     "samples": 2400,
     "contextWeights": [
@@ -1496,15 +1496,15 @@
       0.2
     ],
     "sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
-    "prices": 25249
+    "prices": 25186
   },
-  "complexes": 5872,
+  "complexes": 5868,
   "households": {
-    "complexes": 5872,
-    "matched": 5872,
+    "complexes": 5868,
+    "matched": 5868,
     "grouped": 4,
-    "trades": 63554,
-    "estimated": 5713
+    "trades": 63317,
+    "estimated": 5709
   },
   "subway": {
     "source": "OA-21232",
@@ -1512,34 +1512,34 @@
     "stationPoints": 783,
     "all": {
       "total": 6060,
-      "mapped": 6060,
-      "within500m": 3347,
-      "within1km": 5521
+      "mapped": 6059,
+      "within500m": 3346,
+      "within1km": 5520
     },
     "live": {
-      "total": 5872,
-      "mapped": 5872,
-      "within500m": 3252,
-      "within1km": 5347
+      "total": 5868,
+      "mapped": 5867,
+      "within500m": 3247,
+      "within1km": 5342
     },
     "estimates": {
-      "total": 5713,
-      "mapped": 5713,
-      "within500m": 3151,
-      "within1km": 5205
+      "total": 5709,
+      "mapped": 5708,
+      "within500m": 3146,
+      "within1km": 5200
     }
   },
   "outlook": {
     "version": "REB-direct-ridge-v1",
     "scale": 1000000,
-    "asof": 20261219,
+    "asof": 20261220,
     "weeks": 760,
     "firstWeek": 20120507,
     "lastWeek": 20261214,
     "published": 20261217,
     "periods": {
       "3": {
-        "target": 20270319,
+        "target": 20270320,
         "trainedWeeks": 692,
         "trainThrough": 20261130,
         "first": 20180101,
@@ -1701,7 +1701,7 @@
         }
       },
       "12": {
-        "target": 20271219,
+        "target": 20271220,
         "trainedWeeks": 653,
         "trainThrough": 20261130,
         "first": 20180101,
@@ -1863,7 +1863,7 @@
         }
       },
       "24": {
-        "target": 20281219,
+        "target": 20281220,
         "trainedWeeks": 603,
         "trainThrough": 20261130,
         "first": 20180101,
