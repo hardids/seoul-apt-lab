@@ -2,7 +2,7 @@
   "first": 20251220,
   "last": 20261219,
   "latest": 20261218,
-  "updated": "2026-12-19T10:21:21+09:00",
+  "updated": "2026-12-19T10:36:34+09:00",
   "counts": {
     "종로구": 518,
     "중구": 807,
@@ -34,7 +34,7 @@
   "total": 63554,
   "historyFirst": 20240921,
   "older": 82863,
-  "run": "50424189156",
+  "run": "50425856075",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -49,7 +49,7 @@
   "trained": 57958,
   "estimates": 5713,
   "mapped": 5713,
-  "model": "comparable-lgbm-v2",
+  "model": "TabPFN-v2-LightGBM-v3",
   "validation": [
     20261021,
     20261119,
@@ -57,10 +57,23 @@
   ],
   "score": [
     3878,
-    3220,
-    5536
+    3164,
+    5447
   ],
-  "mape": 4.446,
+  "mape": 4.4071,
   "eligibleRecent": 59743,
+  "componentMAPE": {
+    "lightGBM": 4.4463,
+    "tabPFN": 4.5868,
+    "blend": 4.4071
+  },
+  "tabPFN": {
+    "version": "v2",
+    "weight": 20,
+    "context": 800,
+    "pool": 8000,
+    "sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+    "prices": 25249
+  },
   "complexes": 5872
 }
