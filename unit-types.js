@@ -35,8 +35,8 @@ function apartmentAliases(catalog,id){
   const entries=catalog?.byApt?.[id];
   if(!entries)return [];
   const refs=new Set(Object.values(entries).flat().map(row=>row[2]));
-  return [...refs].filter(r=>r.startsWith('ref-')).map(r=>
-    catalog.sources[r][1].replace(/ 공급면적별 평형 안내$| 전용 \d+㎡ 평형 안내$/,''));
+  return [...new Set([...refs].filter(r=>r.startsWith('ref-')).map(r=>
+    catalog.sources[r][1].replace(/ 공급면적별 평형 안내$| 전용면적별 타입 안내$| 전용 \d+㎡ 평형 안내$/,'')))];
 }
 function describeType(catalog,id,area){
   const rows=unitRows(catalog,id,area);
@@ -105,7 +105,7 @@ function unitCoverageText(){
 function typeHelp(){
   return '<h3>전용면적과 타입</h3><p>한국부동산원 청약홈의 아파트·도시형생활주택 분양 자료와 무순위·재공급 공고에서 같은 단지의 주택형을 찾습니다. 서울시 실거래 자료에 맞춰 공고 면적의 소수 셋째 자리까지 대조합니다. 이름이 비슷한 단지나 가까운 면적으로 대신하지 않습니다.</p>'+
     '<p>숫자로만 된 주택형은 별도 문자가 없습니다. 같은 면적에 여러 타입이 있으면 후보를 모두 보여 줍니다. 공고에는 일부 세대만 포함될 수 있어 한 가지 이름이 표시되어도 동·호수별 타입은 확정할 수 없습니다.</p>'+
-    '<p>‘참고’는 알동산 등 별도 평형 안내의 이름입니다. 공급면적이나 평수 기준으로 표기해 분양 당시 이름과 다를 수 있습니다. 기존 단지는 지번과 전용면적을 확인하고, 대표 지번이 다르면 <a href="https://www.data.go.kr/data/15106861/fileData.do" target="_blank" rel="noopener noreferrer">한국부동산원 단지 식별정보</a>의 도로명주소나 세대수 등과 대조합니다.</p>'+
+    '<p>‘참고’는 단지 평면도, 서울시 공급 안내, 부동산지인·알동산 등의 명칭입니다. ‘공급’은 공급면적 기준의 이름이라 전용면적과 숫자가 다를 수 있습니다. 단지의 지번과 전용면적을 확인하고, 대표 지번이 다르면 <a href="https://www.data.go.kr/data/15106861/fileData.do" target="_blank" rel="noopener noreferrer">한국부동산원 단지 식별정보</a>의 도로명주소나 세대수 등과 대조합니다.</p>'+
     '<p>‘미확인’은 연결할 자료가 없다는 뜻입니다. ‘내 기록’은 이 브라우저에 직접 입력한 값입니다. 타입은 학습이나 가격 산출에 쓰지 않습니다.</p>';
 }
 function typeEvidence(id,area){
@@ -118,11 +118,15 @@ function typeEvidence(id,area){
     bySource.get(key).labels.push(label);
   }
   const lines=[...bySource.values()].map(({labels,official,ref})=>{
-    const [kind,title,link,shared,check]=D.unitTypes.sources[ref];
-    const source=ref.startsWith('ref-')?(link.startsWith('https://www.aldongsan.com/')?'알동산 · ':'')+title:kind+' · 공고 '+ref;
+    const [kind,title,link,shared,check,guide]=D.unitTypes.sources[ref];
+    const provider=link.startsWith('https://www.aldongsan.com/')?'알동산 · ':
+      link.startsWith('https://aptgin.com/')?'부동산지인 · ':'';
+    const source=ref.startsWith('ref-')?provider+(guide?'전용면적 확인':title):kind+' · 공고 '+ref;
     const note=check?'<small>'+esc(check)+'</small>':'';
+    const typeLink=guide?'<a target="_blank" rel="noopener noreferrer" href="'+esc(guide[1])+'">'+
+      esc(guide[0])+' ↗</a> ':'';
     return '<li><b>'+esc(labels.join(' / '))+'</b> 전용 '+esc(official.replace(/0+$/,'').replace(/\.$/,''))+
-      '㎡ <a target="_blank" rel="noopener noreferrer" href="'+esc(link)+'" title="'+esc(title)+'">'+
+      '㎡ '+typeLink+'<a target="_blank" rel="noopener noreferrer" href="'+esc(link)+'" title="'+esc(title)+'">'+
       esc(source)+' ↗</a>'+note+(shared?'여러 단지에 연결된 공고입니다. 단지별 구성은 다를 수 있습니다.':'')+'</li>';
   });
   return '<ul class="utRefs">'+lines.join('')+'</ul>';
@@ -209,7 +213,7 @@ function typeDetail(id,queryText=$('utQuery')?.value||'',knownOnly=$('utKnown')?
   const examples=areas.filter(a=>unitRows(D.unitTypes,id,a).length).length;
   const missing=areas.filter(a=>!unitRows(D.unitTypes,id,a).length);
   const note=examples?(areas.some(a=>describeType(D.unitTypes,id,a).reference)?
-    '참고 표기는 공급면적이나 평수 기준입니다. 분양 당시의 이름과 다를 수 있습니다.':
+    '참고 명칭은 평면도나 평형 안내를 따릅니다. ‘공급’은 공급면적을 기준으로 붙인 이름입니다.':
     '분양 공고에 나온 타입입니다. 같은 면적에 여러 후보가 있으면 계약한 세대의 타입을 특정할 수 없습니다.')+
     ' 타입을 누르면 출처와 원래 면적이 보입니다.':
     '이 단지의 타입 자료는 아직 없습니다. 면적별로 평면도를 검색해 보세요.';

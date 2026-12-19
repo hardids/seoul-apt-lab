@@ -51,6 +51,21 @@ test('supply references never become a private-area letter, unknown is explicit'
   assert.equal(w.typeText(0,45.984),'타입 미확인');
 });
 
+test('a floor plan and its precise private area have separate sources',()=>{
+  const w=browser(), c=w.D.unitTypes;
+  c.sources['ref-plan']=['평면도 참고','서초네이처힐5단지 전용면적별 타입 안내',
+    'https://aptgin.com/home/popup/pp_danji/apt/am16913em0',false,'지번 일치',
+    ['평면도 18~19쪽','https://example.org/plan.pdf#page=18']];
+  c.byApt[2]={114950:[['114A','114.9500','ref-plan']],114980:[['114B','114.9800','ref-plan']]};
+  assert.equal(w.unitText(2,114.95),'114.95㎡ · 참고 · 114A');
+  assert.equal(w.typeText(2,114.98),'참고 · 114B');
+  assert.equal(w.typeText(2,114.96),'타입 미확인');
+  assert.deepEqual(Array.from(w.apartmentAliases(c,2)),['서초네이처힐5단지']);
+  const evidence=w.typeEvidence(2,114.95);
+  assert.match(evidence,/plan\.pdf#page=18.+평면도 18~19쪽/);
+  assert.match(evidence,/aptgin\.com.+부동산지인 · 전용면적 확인/);
+});
+
 test('verified alternate names are searchable, independent of the price index',()=>{
   const w=browser();
   w.D.unitTypes.sources['ref-100692'][1]='상계주공6단지 공급면적별 평형 안내';

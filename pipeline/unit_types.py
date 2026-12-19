@@ -173,6 +173,85 @@ def add_existing(links, catalog, path=HERE / 'unit_existing.json'):
                             units=[(x+'00', y) for x, y in sorted(units)], check=note)
 
 
+def profile_check(home, area_count):
+    """Compare each reviewed profile with the transaction or public building register."""
+    gu, dong, _, lot, year = home['apt']
+    prefix = f'서울 {gu} {dong} '
+    address = home['address']
+    if not address.startswith(prefix) or not address[len(prefix):].strip():
+        raise ValueError(f'Wrong neighborhood for {address}')
+    same_lot = address == prefix + lot
+    move_in = home['moveIn']
+    if not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', move_in):
+        raise ValueError(f'Invalid move-in date for {address}')
+    year_delta = abs(int(move_in[:4]) - year)
+    road, register_road = home.get('roads', ('', ''))
+    count, register_count = home.get('households', (0, 0))
+    same_road = road.startswith(f'서울 {gu} ') and road == register_road
+    same_count = isinstance(count, int) and count > 0 and count == register_count
+    if 'typeCounts' in home:
+        counts = dict(home['typeCounts'])
+        if (not home.get('group') or len(counts) != len(home['typeCounts'])
+                or not all(isinstance(n, int) and n > 0 for n in counts.values())
+                or not {area for area, _ in home['units']} <= counts.keys()
+                or sum(counts.values()) != count):
+            raise ValueError(f'Inconsistent household breakdown for {address}')
+    if ('roads' in home and not same_road) or ('households' in home and not same_count):
+        raise ValueError(f'Inconsistent profile evidence for {address}')
+    if not year_delta and same_lot:
+        return '지번 일치 · 입주연도와 준공연도 일치'
+    if not year_delta and same_road:
+        return '도로명주소 일치 · 입주연도와 준공연도 일치'
+    if not year_delta and same_count and area_count >= 2:
+        scope = '해당 평형의 합산 세대수' if 'typeCounts' in home else '세대수'
+        return f'대표 지번이 달라 준공연도와 {scope}({count:,}세대), 전용면적 {area_count}개를 대조했습니다.'
+    if year_delta == 1 and same_lot and same_road and same_count and area_count >= 2:
+        return (f"입주 {move_in} · 준공 {year}년. 지번, 도로명주소, 세대수({count:,}세대), "
+                f"전용면적 {area_count}개를 대조했습니다.")
+    raise ValueError(f'Insufficient profile evidence for {address}')
+
+
+def add_profiles(links, catalog, path=HERE / 'unit_profiles.json'):
+    """Retain source precision and all named candidates for the selected private areas."""
+    seen = set()
+    for home in json.loads(path.read_text(encoding='utf8')):
+        key = tuple(home['apt'])
+        code = home['code']
+        if (len(key) != 5 or not all(key) or not isinstance(key[4], int)
+                or not re.fullmatch(r'am\d+em\d+', code) or not home['name'].strip()):
+            raise ValueError(f'Invalid profile for {key}')
+        ref = 'ref-profile-' + code
+        if home.get('group'):
+            ref += '-' + str(home['group'])
+        if ref in catalog or key in seen or not re.fullmatch(r'ref-profile-am\d+em\d+(-[1-9]\d*)?', ref):
+            raise ValueError(f'Duplicate or invalid profile {ref}')
+        seen.add(key)
+        units = set()
+        for area, label in home['units']:
+            if (not re.fullmatch(r'\d{1,3}\.\d{4}', area) or not LABEL.fullmatch(label)
+                    or (area, label) in units):
+                raise ValueError(f'Invalid profile entry in {ref}')
+            units.add((area, label))
+        if not units:
+            raise ValueError(f'Empty profile {ref}')
+        note = profile_check(home, len({int(Decimal(x) * 1000) for x, _ in units}))
+        if home.get('group'):
+            note += ' · 통합 단지 자료'
+        entry = dict(kind='공급형 참고', district=key[0], title=home['name']+' 공급면적별 평형 안내',
+                     url='https://aptgin.com/home/popup/pp_danji/apt/'+code,
+                     units=sorted(units), check=note)
+        if 'guide' in home:
+            title, url = home['guide']
+            parsed = urlsplit(url)
+            if (not title.strip() or parsed.scheme != 'https' or not parsed.hostname
+                    or parsed.username or parsed.password):
+                raise ValueError(f'Invalid type guide for {ref}')
+            entry.update(kind='평면도 참고', title=home['name']+' 전용면적별 타입 안내',
+                         guide=[title, url])
+        links.setdefault(key, []).append(ref)
+        catalog[ref] = entry
+
+
 def index_notices(links, catalog):
     """Index candidate types using the full complex identity and reported precision."""
     index, sources = {}, {}
@@ -187,6 +266,8 @@ def index_notices(links, catalog):
         sources[ref] = [item['kind'], item['title'], url, usage[ref] > 1]
         if item.get('check'):
             sources[ref].append(item['check'])
+            if item.get('guide'):
+                sources[ref].append(item['guide'])
     for key, refs in links.items():
         types = defaultdict(list)
         for ref in refs:
@@ -234,6 +315,7 @@ def build_unit_types(apts):
     catalog = json.loads((HERE / 'unit_notices.json').read_text(encoding='utf8'))
     add_references(links, catalog)
     add_existing(links, catalog)
+    add_profiles(links, catalog)
     return resolve(apts, links, catalog)
 
 

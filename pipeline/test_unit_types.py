@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from preview_types import annotate
-from unit_types import (REFERENCE_FIELDS, add_existing, add_references, area_status, build_unit_types,
+from unit_types import (REFERENCE_FIELDS, add_existing, add_profiles, add_references, area_status, build_unit_types,
                         coverage, export_missing, parse_unit, publication_report, read_csv, resolve)
 
 SEUN = ['중구', '입정동', '힐스테이트세운센트럴2단지', '280', 2023]
@@ -39,6 +39,61 @@ class UnitTypes(unittest.TestCase):
         self.assertEqual(report['live']['notice'],1)
         self.assertEqual(report['live']['reference'],1)
         self.assertEqual(report['byDistrict']['중구']['withLetter'],1)
+
+    def test_profile_keeps_thousandths_and_all_candidates(self):
+        homes = [['강동구','고덕동','고덕그라시움','693',2019],
+                 ['금천구','독산동','금천롯데캐슬골드파크3차','1155',2018],
+                 ['서초구','우면동','서초네이처힐5단지','730',2011]]
+        profiles = build_unit_types(homes)
+        by = profiles['byApt']
+        self.assertEqual(by['0']['84240'][0][0], '115D')
+        self.assertEqual(by['0']['84244'][0][0], '114A')
+        self.assertEqual(area_status(profiles, 0, 84.242), 'unknown')
+        self.assertEqual([row[0] for row in by['1']['59968']], ['84B', '85A', '85A-1'])
+        self.assertEqual(area_status(profiles, 1, 59.967), 'unknown')
+        self.assertEqual(by['2']['114950'][0][0], '114A')
+        self.assertEqual(by['2']['114980'][0][0], '114B')
+        source = profiles['sources'][by['2']['114950'][0][2]]
+        self.assertEqual(source[0], '평면도 참고')
+        self.assertIn('평면도', source[5][0])
+        self.assertFalse(build_unit_types([homes[0][:3]+['694',2019]])['byApt'])
+
+    def test_profile_requires_independent_evidence_for_a_different_year(self):
+        road = '서울 동대문구 사가정로 65'
+        template = dict(apt=['동대문구','전농동','래미안크레시티','690',2014],
+                        name='래미안크레시티', code='am16949em0', address='서울 동대문구 전농동 690',
+                        moveIn='2013-04', roads=[road,road], households=[2397,2397],
+                        units=[['59.9900','84C'],['84.9800','113B']])
+        with TemporaryDirectory() as temp:
+            path = Path(temp)/'profiles.json'
+            path.write_text(json.dumps([template]), encoding='utf8')
+            add_profiles({}, {}, path)
+            for update in (dict(moveIn='2012-04'), dict(roads=[road, '']),
+                           dict(households=[2397,2398]), dict(address='서울 동대문구 답십리동 690'),
+                           dict(units=[['59.9900','84C'],['59.9904','85A']]),
+                           dict(units=[['59.9900','84C'],['59.9900','84C']]),
+                           dict(guide=['평면도','javascript:void(0)'])):
+                path.write_text(json.dumps([{**template, **update}]), encoding='utf8')
+                with self.assertRaises(ValueError):
+                    add_profiles({}, {}, path)
+
+    def test_combined_profile_requires_matching_households_and_observed_sizes(self):
+        home = ['강북구', '미아동', '삼각산아이원', '1357', 2003]
+        profiles = build_unit_types([home])
+        self.assertEqual(profiles['byApt']['0']['84705'][0][0], '105')
+        self.assertEqual(area_status(profiles, 0, 24.053), 'unknown')
+        ref = profiles['byApt']['0']['84705'][0][2]
+        self.assertIn('1,344세대', profiles['sources'][ref][4])
+        template = dict(apt=home, name=home[2], code='am14176em0', group=1,
+                        address='서울 강북구 미아동 1357-3', moveIn='2003-12', households=[1344,1344],
+                        units=[['59.7580','79'],['84.7050','105']])
+        with TemporaryDirectory() as temp:
+            path = Path(temp)/'combined.json'
+            for counts in ([['59.7580',214],['84.7050',805]],
+                           [['59.7580',214],['114.8800',1130]]):
+                path.write_text(json.dumps([dict(template, typeCounts=counts)]), encoding='utf8')
+                with self.assertRaises(ValueError):
+                    add_profiles({}, {}, path)
 
     def test_reject_weak_evidence(self):
         template = dict(apt=['중구','예시동','예시','123',1991], year=1991, id='ref-old-1',
