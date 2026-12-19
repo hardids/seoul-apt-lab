@@ -1,0 +1,89 @@
+'use strict';
+let map,pins,outline,tiles,visible=[],chosen=new Map,values=new Map,city={},redrawId=0;
+const modeName=()=>model===6?'12월 추정가':model===5?'과거 예측가':'실거래가';
+const sizeOK=a=>$('area').value===''||+$('area').value===[40,60,85,102,Infinity].findIndex(l=>a<l);
+function mapEvents(){
+ map=L.map('street',{zoomControl:false,attributionControl:false,zoomSnap:.25,zoomDelta:1,minZoom:9.5,maxZoom:19,zoomAnimation:false,markerZoomAnimation:false,maxBounds:[[37.235,126.54],[37.89,127.44]],maxBoundsViscosity:1});
+ L.control.attribution({prefix:false}).addTo(map);
+ tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
+ let ok=0;tiles.on('tileload',()=>ok++).on('load',()=>{if(!ok)toast('배경지도를 불러오지 못했습니다. 인터넷 연결을 확인하세요.')});
+ outline=L.layerGroup().addTo(map);pins=L.layerGroup().addTo(map);
+ for(let f of D.districts.features)city[f.properties.SIG_KOR_NM]=f;
+ map.on('moveend resize',()=>{cancelAnimationFrame(redrawId);redrawId=requestAnimationFrame(paint)});
+ $('plus').onclick=()=>map.zoomIn();$('minus').onclick=()=>map.zoomOut();$('fit').onclick=()=>{apt=null;$('gu').value='';render();overview()};
+ $('fit').title='서울 전체 보기';
+ $('visibleList').onclick=()=>showUnits(visible,'지도 안의 단지');
+ $('street').addEventListener('click',e=>{let b=e.target.closest('[data-pin],[data-pack],[data-city]');if(!b)return;
+ if(b.dataset.pin!=null)openApt(+b.dataset.pin,false,true);
+ if(b.dataset.pack)showUnits(b.dataset.pack.split(',').map(Number),'가까운 단지');
+ if(b.dataset.city)district(b.dataset.city)
+ });
+}
+function overview(){map.fitBounds([[37.424,126.763],[37.704,127.19]],{padding:[26,46],maxZoom:11.75,animate:false})}
+function initialView(){map.setView([37.5108,127.0882],15,{animate:false});paint()}
+function focusArea(gu){if(!gu){overview();return}
+ let bounds=L.geoJSON(city[gu]).getBounds();map.setView(bounds.getCenter(),13.75,{animate:false});paint()}
+function focusUnit(id,keep){
+ let pt=D.coords[id];
+ if(!pt){focusArea(A[id][0]);toast('위치가 확인되지 않아 단지 정보만 표시합니다.');return}
+ map.setView(pt,Math.max(map.getZoom(),keep?15:16.25),{animate:false});paint()
+}
+function drawMap(){
+ values.clear();
+ if(model===6){for(let [id,r] of chosen)values.set(id,r[5])}
+ else for(let [id,rows] of by(filtered,r=>r[0]))values.set(id,med(rows,model));
+ document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('on',+b.dataset.mode===model);b.setAttribute('aria-pressed',+b.dataset.mode===model)});
+ if(map.getZoom()!=null)paint()
+}
+function pin(pt,html,cls,z){
+ L.marker(pt,{keyboard:false,interactive:false,zIndexOffset:z,icon:L.divIcon({className:'apt-marker '+cls,iconSize:[0,0],html})}).addTo(pins)
+}
+function paint(){
+ if(!map||map.getZoom()==null)return;
+ pins.clearLayers();outline.clearLayers();
+ let wide=map.getZoom()<12.5,bounds=map.getBounds(),gu=$('gu').value;
+ let all=[...values.keys()].filter(i=>D.coords[i]&&(!gu||A[i][0]===gu));
+ visible=all.filter(i=>bounds.contains(D.coords[i])).sort((a,b)=>groups.get(b).length-groups.get(a).length);
+ $('visibleList').textContent='이 지역 단지 '+num(visible.length)+'곳 보기';
+ $('visibleList').disabled=!visible.length;
+ $('status').textContent=wide?'자치구를 누르면 단지가 표시됩니다':model===6?'거래가 가장 많은 면적·층 기준':'단지별 거래 중앙값';
+ $('street').classList.toggle('wide',wide);
+ if(wide){
+  let grouped=by(model===6?[...chosen.keys()]:filtered,r=>A[model===6?r:r[0]][0]);
+  for(let g of gus){
+   let rs=grouped.get(g)||[],v=model===6?median(rs.map(id=>values.get(id))):med(rs,model),[x,y]=centers[g];
+   let poly=L.geoJSON(city[g],{style:{color:'white',weight:1.7,fillColor:v===null?'#ccd3db':colors[[7,10,15,20,Infinity].findIndex(t=>v<10000*t)],fillOpacity:.78}});
+   poly.on('click',()=>district(g));outline.addLayer(poly);
+   pin([37.71-y/2010,126.75+x/1600],'<button class="guPin" data-city="'+g+'">'+g+'<strong>'+short(v)+'</strong></button>','',0)
+  }
+  return
+ }
+ if(gu)L.geoJSON(city[gu],{interactive:false,style:{color:'#3d6ae0',weight:2,dashArray:'6 8',fillOpacity:0}}).addTo(outline);
+ let points=[],narrow=map.getSize().x<570;
+ const w=narrow?91:111,h=narrow?63:70;
+ let sorted=visible.slice().sort((i,j)=>(i===apt?-1:j===apt?1:0));
+ for(let id of sorted){
+  let p=map.latLngToContainerPoint(D.coords[id]);
+  let coll=points.find(q=>Math.abs(q.p.x-p.x)<w&&Math.abs(q.p.y-p.y)<h);
+  if(coll){coll.ids.push(id);continue}
+  points.push({id,p,ids:[id]})
+ }
+ for(let {id,ids} of points){
+  let name=esc(A[id][2]),v=short(values.get(id)),more=ids.length-1;
+  let extra=more?'<button class="pack" data-pack="'+ids.join(',')+'" title="주변 단지 '+more+'곳 더 보기" aria-label="주변 단지 '+more+'곳 더 보기">+'+more+'</button>':'';
+  let label=model===6?chosen.get(id)[0]+'㎡ · '+bands[chosen.get(id)[1]]:'거래 중앙값';
+  pin(D.coords[id],'<div class="flag"><button class="aprice" title="'+name+' · '+label+' · '+v+'" data-pin="'+id+'" aria-label="'+name+' '+modeName()+' '+v+'"><b>'+v+'</b><span>'+name+'</span></button>'+extra+'</div>',(id===apt?'selected ':'')+(model===4?'actual':''),id===apt?3000:0)
+ }
+ if(!visible.length)$('status').textContent='표시할 단지가 없습니다. 위치나 필터를 변경하세요.'
+}
+function showUnits(ids,title){
+ modal(title+' '+num(ids.length)+'곳','<p>'+modeName()+' · '+(model===6?'가장 많이 거래된 면적과 층 구간':'선택한 조건의 거래 중앙값')+'</p><div id="mapUnits"></div><button class="primary" id="nextUnits">더 보기</button>');
+ let i=0;function next(){
+ $('mapUnits').insertAdjacentHTML('beforeend',ids.slice(i,i+60).map(unitRow).join(''));
+ i+=60;$('nextUnits').hidden=i>=ids.length}
+ $('nextUnits').onclick=next;next()
+}
+function unitRow(id){
+ let a=A[id],u=chosen.get(id);
+ return '<button class="row" data-place="'+id+'"><span class="name">'+esc(a[2])+'<small>'+esc(a[0]+' '+a[1])+(model===6?' · '+u[0]+'㎡ · '+bands[u[1]]:'')+'</small></span><span class="tail blue">'+short(values.get(id))+'</span>'+icon('right')+'</button>'
+}
