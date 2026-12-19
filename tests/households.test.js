@@ -97,3 +97,32 @@ test('search and selected complex follow the minimum and reset restores the full
   assert.equal(controls.period.value,'dec');
   assert.equal(exec('values.size'),7);
 });
+
+test('nearby pin groups and the visible list only offer qualifying complexes',()=>{
+  const {controls,exec}=filterFixture();
+  controls.minHouseholds.value='500';
+  controls.street={classList:{toggle(){}}};
+  controls.status={};controls.visibleList={};
+  controls.mapUnits={insertAdjacentHTML(){}};controls.nextUnits={};
+  exec(`
+    D.coords=order.map(()=>[37.5,127]);
+    map={getZoom:()=>15,getBounds:()=>({contains:()=>true}),getSize:()=>({x:375}),
+      latLngToContainerPoint:()=>({x:100,y:100})};
+    let marker='',caption='';
+    pins={clearLayers(){marker=''}};outline={clearLayers(){}};
+    pin=(point,html)=>{marker+=html};
+    modal=(title,text)=>{caption=text};
+    setMode(4);showUnits(visible,'지도 안의 단지');
+  `);
+  assert.match(exec('marker'),/data-pack="1,2,3"/);
+  assert.match(exec('caption'),/500세대 이상/);
+  assert.equal(controls.visibleList.textContent,'이 지역 단지 3곳 보기');
+  controls.minHouseholds.value='1000';
+  exec('render()');
+  assert.match(exec('marker'),/data-pin="3"/);
+  assert.doesNotMatch(exec('marker'),/data-pack/);
+  controls.minHouseholds.value='2000';
+  exec('render()');
+  assert.equal(exec('marker'),'');
+  assert.equal(controls.visibleList.disabled,true);
+});

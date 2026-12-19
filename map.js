@@ -78,7 +78,9 @@ function paint(){
  if(!visible.length)$('status').textContent='표시할 단지가 없습니다. 위치나 필터를 변경하세요.'
 }
 function showUnits(ids,title){
- modal(title+' '+num(ids.length)+'곳','<p>'+modeName()+' · '+(model===6?'가장 많이 거래된 면적과 층 구간':'선택한 조건의 거래 중앙값')+'</p><div id="mapUnits"></div><button class="primary" id="nextUnits">더 보기</button>');
+ const minimum=+$('minHouseholds').value;
+ const scope=minimum?num(minimum)+'세대 이상 · ':'';
+ modal(title+' '+num(ids.length)+'곳','<p>'+modeName()+' · '+scope+(model===6?'가장 많이 거래된 면적과 층 구간':'선택한 조건의 거래 중앙값')+'</p><div id="mapUnits"></div><button class="primary" id="nextUnits">더 보기</button>');
  let i=0;function next(){
  $('mapUnits').insertAdjacentHTML('beforeend',ids.slice(i,i+60).map(unitRow).join(''));
  i+=60;$('nextUnits').hidden=i>=ids.length}
