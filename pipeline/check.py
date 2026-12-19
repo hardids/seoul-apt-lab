@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 from collections import Counter
 from build import read_gzip, ROOT, VERSION
+from blend import WEIGHT,CHECKSUM,CONTEXT
 
 out = ROOT / '_site'
 data = read_gzip(out/'prices.bin')
@@ -20,6 +21,12 @@ assert len(est) == meta['estimates'] and meta['mapped'] >= len(est)*.85
 assert sum(not r[6] and r[3]>0 for r in live) == meta['eligibleRecent']
 assert meta['model']==VERSION and 10000<=data['count']==meta['trained']<=meta['eligibleRecent']
 assert 0<meta['mape'] and meta['older']>0
+assert meta['componentMAPE']['blend']==meta['mape']
+assert all(0<v<100 for v in meta['componentMAPE'].values())
+assert meta['tabPFN']['weight']==WEIGHT and meta['tabPFN']['sha256']==CHECKSUM
+assert meta['tabPFN']['context']==CONTEXT and meta['tabPFN']['prices']==sum(map(len,est.values()))
+assert all(len(u)==8 and min(u[6:])>0 and u[5]==((100-WEIGHT)*u[6]+WEIGHT*u[7]+50)//100
+           for units in est.values() for u in units)
 assert sum(u[2] for units in est.values() for u in units)==meta['eligibleRecent']
 assert all(u[5]>0 and u[2]>0 and 0<=u[1]<=3 for units in est.values() for u in units)
 assert all(0<=int(i)<len(a) for i in est)

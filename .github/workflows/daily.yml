@@ -24,6 +24,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 28
+    env:
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      HF_HUB_OFFLINE: '1'
+      TABPFN_DISABLE_TELEMETRY: '1'
     outputs:
       ready: ${{ steps.check.outputs.ready }}
     steps:
@@ -56,8 +61,17 @@ jobs:
           node --check app.js
           node --check map.js
           node --check accuracy.js
+          python -m pip install --only-binary=:all: 'torch @ https://download.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d'
           python -m pip install --only-binary=:all: -r pipeline/requirements.txt
           python -m unittest discover -s pipeline -p 'test_*.py'
+      - uses: actions/cache@v5
+        if: steps.check.outputs.ready == 'true'
+        with:
+          path: .weights/tabpfn-v2-regressor.ckpt
+          key: tabpfn-v2-reg-2ab5a07d5c41dfe6
+      - name: Download and verify the TabPFN v2 checkpoint
+        if: steps.check.outputs.ready == 'true'
+        run: python pipeline/blend.py
       - name: Collect Seoul transactions and reconcile cancellations
         if: steps.check.outputs.ready == 'true'
         run: python pipeline/collect.py
@@ -67,6 +81,7 @@ jobs:
           python pipeline/build.py
           python pipeline/check.py
           echo '### Seoul update (KST)' >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"- Model \(.model)\n- TabPFN prices \(.tabPFN.prices) at \(.tabPFN.weight)%\n- Holdout MAPE (%) \(.componentMAPE)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
           jq -r '"- Latest contract \(.latest)\n- Active transactions \(.total)\n- Training rows \(.trained)\n- Estimated complexes \(.estimates)\n- Located complexes \(.mapped)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
       - if: steps.check.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v5

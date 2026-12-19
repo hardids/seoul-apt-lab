@@ -159,7 +159,7 @@ def predict(x,anchor,y,training,targets,rounds=145):
     return np.rint(np.exp(anchor[targets]+np.clip(residual,-.7,.7))).astype(int)
 
 
-def forecast(apts, sales, requested, cutoff):
+def inputs(apts, sales, requested, cutoff):
     """Fit on 365 days preceding cutoff. No transaction on or after cutoff is read."""
     end=dt.date.fromordinal(ordinal(cutoff))
     def before(days):
@@ -174,4 +174,9 @@ def forecast(apts, sales, requested, cutoff):
     train=np.flatnonzero(known[:n] & np.array([r[1]>=fit_from for r in history]))
     if len(train)<10000 or not known[n:].all():
         raise ValueError('Insufficient prior sales for training or prediction')
-    return predict(x,anchor,y,train,np.arange(n,len(x))).tolist(),len(train)
+    return x,anchor,y,train,np.arange(n,len(x))
+
+
+def forecast(apts, sales, requested, cutoff):
+    data=inputs(apts,sales,requested,cutoff)
+    return predict(*data).tolist(),len(data[3])

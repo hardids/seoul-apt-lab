@@ -12,8 +12,8 @@ import re
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / 'forecasts'
-VERSION = 'comparable-lgbm-v2'
-SUPPORTED = {'lgbm-365-band-v1', VERSION}
+VERSION = 'TabPFN-v2-LightGBM-v3'
+SUPPORTED = {'lgbm-365-band-v1','comparable-lgbm-v2',VERSION}
 
 
 def ymd(t):
@@ -38,16 +38,20 @@ def snapshot(data, published, attempt):
     for idx, units in data['est'].items():
         # Numeric apartment IDs can change between builds, so persist all key fields.
         key = data['apts'][int(idx)]
-        prices = sorted([a,b,p] for a,b,_,_,_,p in units)
-        if (not prices or len({(a,b) for a,b,p in prices}) != len(prices)
-            or any(a<=0 or b not in range(4) or p<=0 for a,b,p in prices)):
+        prices = sorted([u[0],u[1],*u[5:]] for u in units)
+        if (not prices or len({(a,b) for a,b,*_ in prices}) != len(prices)
+                or any(a<=0 or b not in range(4) or min(values)<=0 for a,b,*values in prices)):
             raise ValueError('Invalid price table')
+        if 'tabPFN' in meta:
+            weight=meta['tabPFN']['weight']
+            if any(len(u)!=5 or u[2]!=((100-weight)*u[3]+weight*u[4]+50)//100 for u in prices):
+                raise ValueError('Blend differs from its published components')
         rows.append([key,prices])
     if len(rows) != meta['estimates'] or len({tuple(k) for k,p in rows}) != len(rows):
         raise ValueError('Unexpected number of apartment keys')
     if meta.get('model',VERSION)!=VERSION:
         raise ValueError('Unexpected model version')
-    return dict(version=VERSION,run=meta['run'],attempt=attempt,
+    return dict(version=VERSION,tabPFN=meta.get('tabPFN'),run=meta['run'],attempt=attempt,
                 published=published.isoformat(),collected=meta['updated'],
                 end=meta['last'],count=sum(len(u) for _,u in rows),rows=sorted(rows))
 
@@ -90,7 +94,8 @@ def read_prices(path):
     if (path.name != expected or item['end']>ymd(pub) or item['version'] not in SUPPORTED
         or dt.datetime.fromisoformat(item['collected'])>pub):
         raise ValueError('Invalid snapshot metadata')
-    lookup={(tuple(key),area,band):price for key,units in item['rows'] for area,band,price in units}
+    # Previous publications have three fields. New rows also keep both inputs.
+    lookup={(tuple(key),area,band):price for key,units in item['rows'] for area,band,price,*_ in units}
     if len(lookup)!=item['count']:
         raise ValueError('Incomplete forecast snapshot')
     return lookup, item['published']
