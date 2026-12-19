@@ -4,6 +4,8 @@ import json
 from collections import Counter
 from build import read_gzip, ROOT, VERSION
 from district_selection import load_plan
+from auto_selection import select_defaults
+from forecast_log import evaluate
 from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS
 
 out = ROOT / '_site'
@@ -34,7 +36,14 @@ assert all(0<=int(i)<len(a) for i in est)
 assert meta['validation'][1] < meta['last']
 assert all(v>0 for v in meta['score'])
 m=meta['market']
-assert m['plan']==load_plan() and set(m['plan'])==set(meta['counts'])
+# Replay the archive against this exact release, including corrected deals.
+history=[[i,20000000+d,area,f,price,direct] for i,d,area,f,price,_,direct in live]
+evidence=[]
+assert json.loads(json.dumps(evaluate(a,history,evidence=evidence)))==data['audit']
+prior=json.loads((ROOT/'last-published.json').read_text(encoding='utf8'))
+plan,selection=select_defaults(load_plan(),evidence,meta['last'],prior)
+assert m['plan']==plan and m['selection']==selection and set(plan)==set(meta['counts'])
+assert meta['componentMAPE']['uniform']==meta['mape']
 for i,units in est.items():
     rule=m['plan'][a[int(i)][0]]
     assert rule['active'] in (MARKET_GROUPS,rule['best'])

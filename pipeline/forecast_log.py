@@ -9,11 +9,12 @@ from pathlib import Path
 from statistics import mean
 import re
 
+from auto_selection import VERSION
+
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / 'forecasts'
-VERSION = 'TabPFN-v2-LightGBM-district-v5'
-SUPPORTED = {'lgbm-365-band-v1','comparable-lgbm-v2','TabPFN-v2-LightGBM-v3','TabPFN-v2-LightGBM-market-v4',VERSION}
+SUPPORTED = {'lgbm-365-band-v1','comparable-lgbm-v2','TabPFN-v2-LightGBM-v3','TabPFN-v2-LightGBM-market-v4','TabPFN-v2-LightGBM-district-v5',VERSION}
 
 
 def ymd(t):
@@ -105,8 +106,10 @@ def read_prices(path,paired=False):
     for key,units in item['rows']:
         for area,band,price,*rest in units:
             pair=None
-            if paired and len(rest)==4:
+            if paired and len(rest)==4 and item['version'] in ('TabPFN-v2-LightGBM-district-v5',VERSION):
                 rule=item['market']['plan'][key[0]]
+                if price!=rest[2 if rule['active']=='RW' else 3]:
+                    raise ValueError('Stored forecast does not match its default')
                 pair=(rule['best'],rest[2],rest[3])
             lookup[tuple(key),area,band]=(price,pair) if paired else price
     if len(lookup)!=item['count']:
@@ -123,7 +126,7 @@ def metrics(pairs):
                 within5=sum(r<=.05 for r in rates),within10=sum(r<=.10 for r in rates))
 
 
-def evaluate(apts, live, store=STORE):
+def evaluate(apts, live, store=STORE, evidence=None):
     """Rebuild from active sales, preserving repeat sales and removing cancellations.
 
     live is in build.py's full-date format. Match indices refer to the same live
@@ -156,6 +159,8 @@ def evaluate(apts, live, store=STORE):
             if trial and not direct:
                 code,base,alt=trial
                 experiments[apts[aid][0],code].append((actual,base,alt))
+                if evidence is not None:
+                    evidence.append((apts[aid][0],code,date,aid,actual,base,alt))
             results.append([idx,day,price])
             by_id[aid].append((actual,price))
         del lookup

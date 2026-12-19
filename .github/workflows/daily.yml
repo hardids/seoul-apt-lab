@@ -86,7 +86,8 @@ jobs:
           python pipeline/build.py
           python pipeline/check.py
           echo '### Seoul update (KST)' >> "$GITHUB_STEP_SUMMARY"
-          jq -r '"- Rent contracts \(.market.rents)\n- BOK release \(.market.ratePublished)\n- REB release \(.market.weekPublished)\n- Active groups \(.market.active)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"- Rent contracts \(.market.rents)\n- BOK release \(.market.ratePublished)\n- REB release \(.market.weekPublished)\n- Common groups \(.market.active)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"- Matched trades eligible for selection \(.market.selection.matched)\n- District candidates active \(.market.selection.candidates)\n- Changed districts \(.market.selection.changed)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
           jq -r '"- Model \(.model)\n- TabPFN prices \(.tabPFN.prices) at \(.tabPFN.weight)%\n- Holdout MAPE (%) \(.componentMAPE)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
           jq -r '"- Latest contract \(.latest)\n- Active transactions \(.total)\n- Training rows \(.trained)\n- Estimated complexes \(.estimates)\n- Located complexes \(.mapped)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
       - if: steps.check.outputs.ready == 'true'

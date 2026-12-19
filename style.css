@@ -249,3 +249,15 @@ th:first-child,td:first-child{text-align:left}
 @media(max-width:1000px){.seg button{padding:7px 10px;font-size:12px}}
 @media(max-width:450px){.seg{max-width:calc(100% - 24px);width:fit-content;gap:1px}.seg button{justify-content:center;padding:8px clamp(4px,2.4vw,11px);font-size:12px}.guTable th,.guTable td{font-size:12px}}
 @media(max-width:355px){.seg button{font-size:11px;padding:7px 5px}.guTable th,.guTable td{font-size:11px}}
+.autoCounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.autoCounts small,.autoCounts span{display:block;font-size:12px;color:#526984}
+.autoCounts b{display:block;font-size:18px;margin:4px 0;font-variant-numeric:tabular-nums;color:#142d4d}
+.autoCounts progress{appearance:none;display:block;width:100%;height:5px;border:0;border-radius:6px;overflow:hidden;margin-top:8px;background:#e3ebf4;color:#156a60}
+.autoCounts progress::-webkit-progress-bar{background:#e3ebf4}
+.autoCounts progress::-webkit-progress-value{background:#156a60}
+.autoCounts progress::-moz-progress-bar{background:#156a60}
+#content p.autoBadge{color:#146657;font-weight:650;background:#e9f6f2;display:inline-block;padding:5px 10px;border-radius:7px;margin-top:9px}
+#content p.autoPeriod{font-size:13px;color:#536983}
+.autoRules{padding:12px 0;border-block:1px solid #dfe8f3;margin:15px 0 20px}
+.autoRules summary{color:#194d9e;font-size:14px;font-weight:660;cursor:pointer}
+.autoReport h2{line-height:1.4}

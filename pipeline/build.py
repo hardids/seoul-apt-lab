@@ -11,7 +11,8 @@ from statistics import median
 
 from blend import ensemble,WEIGHT,CONTEXT,POOL,CHECKSUM,MARKET_GROUPS
 from signals import Signals
-from district_selection import load_plan
+from district_selection import BASE,load_plan
+from auto_selection import select_defaults
 import math
 from forecast_log import evaluate, VERSION
 
@@ -47,7 +48,7 @@ def prepare(base, records):
     return sorted(live,key=lambda r:(-r[1],r[0],r[2],r[3],r[4]))
 
 
-def estimate(apts, live, older, asof, rents, macro):
+def estimate(apts, live, older, asof, rents, macro, plan, selection):
     """Fit on recent examples and use older sales only for their reference prices."""
     # Do not publish historical-only buildings or alter the IDs used in the map.
     catalog=apts.copy()
@@ -64,7 +65,9 @@ def estimate(apts, live, older, asof, rents, macro):
     history.extend(recent)
     signals=Signals(catalog,history,rents,macro)
 
-    plan=load_plan()
+    # Keep the separate retrospective holdout fixed to the common model.
+    # The live choice can use contracts in that period, so never backfill it here.
+    holdout={gu:dict(active=BASE) for gu in plan}
     # Match v1's eligibility. Hide the whole test window, including its first day.
     first=int((day(asof)-dt.timedelta(days=59)).strftime('%Y%m%d'))
     last=int((day(asof)-dt.timedelta(days=30)).strftime('%Y%m%d'))
@@ -73,7 +76,7 @@ def estimate(apts, live, older, asof, rents, macro):
     if len(test)<100:
         raise ValueError('Insufficient holdout')
     results,light,tab,trained,uniform,reference=ensemble(
-        catalog,history,[(r[0],r[2],band(r[3])) for r in test],first,signals,plan,compare=True)
+        catalog,history,[(r[0],r[2],band(r[3])) for r in test],first,signals,holdout,compare=True)
     errors=[abs(r[4]-p) for r,p in zip(test,results)]
     score=[len(test),round(median(errors)),round(sum(errors)/len(errors))]
     def mape(prices):
@@ -91,7 +94,7 @@ def estimate(apts, live, older, asof, rents, macro):
         ratio=signals.ratio(gid,area,cutoff)
         if math.isfinite(ratio):
             ratios[gid][int(area)]=round(100*ratio,2)
-    market.update(plan=plan,active=MARKET_GROUPS,ratioComplexes=len(ratios),rents=len(rents),
+    market.update(plan=plan,selection=selection,active=MARKET_GROUPS,ratioComplexes=len(ratios),rents=len(rents),
                   latestRent=max(r[5] for r in rents),report=macro['report'])
     estimates=defaultdict(list)
     for ((gid,area,b),rows),price,lgb,pfn,ref,alt in zip(buckets.items(),predictions,light,tab,uniform,trial,strict=True):
@@ -122,9 +125,12 @@ def build(window, dest):
     macro=json.loads((window.parent/'market-series.json').read_text(encoding='utf8'))
     if stamp!=meta['last'] or {r[0] for r in rents}!=set(meta['counts']):
         raise ValueError('Missing rental districts or wrong collection date')
+    evidence=[]
+    audit=evaluate(base['apts'],live,evidence=evidence)
+    published=json.loads((ROOT/'last-published.json').read_text(encoding='utf8'))
+    plan,selection=select_defaults(load_plan(),evidence,meta['last'],published)
     est,count,score,validation,comparison,recent,market,ratios=estimate(
-        base['apts'],live,older,meta['last'],rents,macro)
-    audit=evaluate(base['apts'],live)
+        base['apts'],live,older,meta['last'],rents,macro,plan,selection)
     meta.update(run=os.getenv('GITHUB_RUN_ID','local'),attempt=int(os.getenv('GITHUB_RUN_ATTEMPT','1')),
                 forward=audit['summary'],trained=count,estimates=len(est),mapped=sum(bool(base['coords'][i]) for i in est),
                 model=VERSION,validation=validation,score=score,mape=comparison['blend'],eligibleRecent=recent,
