@@ -2,7 +2,7 @@
   "first": 20251220,
   "last": 20261219,
   "latest": 20261218,
-  "updated": "2026-12-19T13:54:39+09:00",
+  "updated": "2026-12-19T14:10:33+09:00",
   "counts": {
     "종로구": 518,
     "중구": 807,
@@ -34,7 +34,7 @@
   "total": 63554,
   "historyFirst": 20240921,
   "older": 82863,
-  "run": "50445449744",
+  "run": "50446954338",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -49,7 +49,7 @@
   "trained": 57958,
   "estimates": 5713,
   "mapped": 5713,
-  "model": "TabPFN-v2-LightGBM-district-v5",
+  "model": "TabPFN-v2-LightGBM-auto-v6",
   "validation": [
     20261021,
     20261119,
@@ -57,10 +57,10 @@
   ],
   "score": [
     3878,
-    3028,
-    5240
+    3032,
+    5241
   ],
-  "mape": 4.3072,
+  "mape": 4.3085,
   "eligibleRecent": 59743,
   "market": {
     "rateMonth": 202610,
@@ -264,7 +264,19 @@
           79,
           3.285752,
           3.294584
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "강동구": {
         "candidate": "JRW",
@@ -299,7 +311,19 @@
           91,
           3.121147,
           3.121727
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "강북구": {
         "candidate": "JRVW",
@@ -334,7 +358,19 @@
           37,
           4.674709,
           4.58917
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "강서구": {
         "candidate": "JVW",
@@ -369,7 +405,19 @@
           155,
           3.516773,
           3.516102
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "관악구": {
         "candidate": "VW",
@@ -404,7 +452,19 @@
           63,
           3.969759,
           4.308587
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "광진구": {
         "candidate": "RW",
@@ -439,7 +499,19 @@
           12,
           3.731829,
           3.704213
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "구로구": {
         "candidate": "VW",
@@ -474,7 +546,19 @@
           91,
           4.303514,
           4.326666
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "금천구": {
         "candidate": "VW",
@@ -509,7 +593,19 @@
           49,
           4.153041,
           4.285397
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "노원구": {
         "candidate": "JVW",
@@ -544,7 +640,19 @@
           275,
           4.429374,
           4.507397
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "도봉구": {
         "candidate": "JRW",
@@ -579,7 +687,19 @@
           81,
           3.95414,
           3.987456
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "동대문구": {
         "candidate": "JVW",
@@ -614,7 +734,19 @@
           78,
           3.28869,
           3.322551
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "동작구": {
         "candidate": "JRVW",
@@ -649,7 +781,19 @@
           44,
           3.522077,
           3.612104
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "마포구": {
         "candidate": "RV",
@@ -684,7 +828,19 @@
           47,
           3.598956,
           3.601844
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "서대문구": {
         "candidate": "RVW",
@@ -719,7 +875,19 @@
           68,
           4.772192,
           4.754185
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "서초구": {
         "candidate": "RW",
@@ -754,7 +922,19 @@
           38,
           3.997848,
           4.005927
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "성동구": {
         "candidate": "JRVW",
@@ -789,7 +969,19 @@
           34,
           2.569373,
           2.4898
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "성북구": {
         "candidate": "W",
@@ -824,7 +1016,19 @@
           104,
           3.456368,
           3.414977
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "송파구": {
         "candidate": "RW",
@@ -859,7 +1063,19 @@
           107,
           3.432909,
           3.432909
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "identical",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "양천구": {
         "candidate": "VW",
@@ -894,7 +1110,19 @@
           56,
           3.617957,
           3.632209
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "영등포구": {
         "candidate": "RV",
@@ -929,7 +1157,19 @@
           71,
           5.461325,
           5.503612
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "용산구": {
         "candidate": "JRW",
@@ -964,7 +1204,19 @@
           20,
           3.318563,
           3.43287
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "은평구": {
         "candidate": "RVW",
@@ -999,7 +1251,19 @@
           93,
           4.326216,
           4.352031
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "종로구": {
         "candidate": "JV",
@@ -1034,7 +1298,19 @@
           8,
           3.415149,
           3.506854
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "중구": {
         "candidate": "JV",
@@ -1069,7 +1345,19 @@
           26,
           3.612937,
           3.703622
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       },
       "중랑구": {
         "candidate": "W",
@@ -1104,8 +1392,36 @@
           57,
           4.300295,
           4.387479
-        ]
+        ],
+        "decision": {
+          "n": 0,
+          "complexes": 0,
+          "weeks": 0,
+          "commonMAPE": null,
+          "candidateMAPE": null,
+          "interval": null,
+          "reason": "collecting",
+          "previous": "RW",
+          "changed": false,
+          "lastChange": null
+        }
       }
+    },
+    "selection": {
+      "days": 365,
+      "lag": 30,
+      "minTrades": 100,
+      "minComplexes": 10,
+      "minWeeks": 8,
+      "draws": 10000,
+      "confidence": 95,
+      "seed": 20261219,
+      "start": 20251220,
+      "end": 20261119,
+      "asof": 20261219,
+      "matched": 0,
+      "candidates": [],
+      "changed": []
     },
     "active": "RW",
     "ratioComplexes": 3892,
@@ -1115,10 +1431,10 @@
   },
   "componentMAPE": {
     "lightGBM": 4.3101,
-    "tabPFN": 4.5868,
-    "blend": 4.3072,
-    "uniform": 4.3072,
-    "previous": 4.4071
+    "tabPFN": 4.5884,
+    "blend": 4.3085,
+    "uniform": 4.3085,
+    "previous": 4.4087
   },
   "tabPFN": {
     "version": "v2",
