@@ -198,6 +198,7 @@ class UnitTypes(unittest.TestCase):
         self.assertEqual(result['estimates']['single'], 1)
         self.assertEqual(result['history']['single'], 1)
         del annotated['unitTypes']
+        del annotated['households']
         self.assertEqual(data, annotated)
         with self.assertRaises(ValueError):
             annotate(bundle, dict(status, run='another'))

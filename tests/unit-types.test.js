@@ -17,6 +17,7 @@ function browser(localStorage) {
   }};
   const ctx = vm.createContext({D:{unitTypes},localStorage,icon:()=>'',esc:x=>String(x).replaceAll('<','&lt;')});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../unit-types.js'),'utf8'),ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../households.js'),'utf8'),ctx);
   return ctx;
 }
 
@@ -91,6 +92,7 @@ test('directory links prices by actual area only, including index zero',()=>{
   assert.doesNotMatch(el.content,/data-sqm="49\.984"/);
   assert.match(el.content,/44\.99㎡/);
   assert.match(el.content,/타입 미확인/);
+  assert.match(el.content,/세대수 미확인/);
   assert.match(el.content,/49I/);
 });
 

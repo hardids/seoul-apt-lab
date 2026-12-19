@@ -17,6 +17,7 @@ from auto_selection import select_defaults
 import math
 from forecast_log import evaluate, VERSION
 from unit_types import build_unit_types, write_report
+from households import build_households, coverage as household_coverage
 from site_assets import STATIC
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -154,6 +155,8 @@ def build(window, dest):
     base.update(live=[[i,d%1000000,a,f,p,None,direct] for i,d,a,f,p,direct in live],
                 est=est,count=count,score=score,meta=meta,audit=audit,jeonse=ratios)
     base['unitTypes'] = build_unit_types(base['apts'])
+    base['households'] = build_households(base['apts'])
+    meta['households'] = household_coverage(base)
     dest.mkdir(parents=True,exist_ok=True)
     write_report(base, dest)
     shutil.copyfile(window.parent/'market-series.json',dest/'market-series.json')

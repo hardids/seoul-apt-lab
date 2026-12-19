@@ -67,6 +67,17 @@ h3{font-size:16px;font-weight:680}
 .muted,small,.meta,.note{color:var(--muted)}
 small,.meta{font-size:13px;font-weight:500}
 .meta{margin-top:6px}
+.hhDetails,.hhMissing{margin:5px 0 8px}
+.hhFacts{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-height:32px;font-size:13px;color:var(--muted);list-style:none}
+summary.hhFacts{cursor:pointer}
+.hhFacts::-webkit-details-marker{display:none}
+.hhFacts strong{color:var(--ink);font-size:16px;font-weight:710;font-variant-numeric:tabular-nums}
+.hhFacts small{display:inline-flex;align-items:center;margin-left:auto;gap:2px;font-size:12px;color:#415b86}
+.hhFacts i svg{width:14px;height:14px}
+.hhDetails[open] summary i{transform:rotate(90deg)}
+.hhSource{padding:9px 0 10px;border-top:1px solid var(--line);font-size:13px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.hhSource small{font-size:12px}
+summary.hhFacts:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .pill{font-size:12px;border-radius:6px;padding:5px 9px;font-weight:630;color:#3d5c8a;background:#eff4fb;white-space:nowrap}
 .pricebox{margin:23px 0 0;align-items:stretch}
 .pricebox>div{flex:1}

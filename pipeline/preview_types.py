@@ -8,6 +8,7 @@ import re
 import shutil
 
 from site_assets import STATIC
+from households import build_households
 from unit_types import build_unit_types, coverage, write_report
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,6 +19,7 @@ def annotate(bundle, status):
     if data['meta'] != status or not status['run'] or len(status['counts']) != 25:
         raise ValueError('The supplied data does not match the deployment record')
     data['unitTypes'] = build_unit_types(data['apts'])
+    data['households'] = build_households(data['apts'])
     raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()
     return gzip.compress(raw, compresslevel=6, mtime=0), coverage(data)
 

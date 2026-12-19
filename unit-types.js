@@ -153,7 +153,7 @@ function typeDirectory(initial='',verifiedOnly=false){
     list.insertAdjacentHTML('beforeend',batch.map(id=>{
       const [g,d,n,b]=A[id], has=D.unitTypes?.byApt?.[id];
       return '<button class="row" data-unit-types="'+id+'"><span class="name">'+esc(n)+'<small>'+
-        esc(g+' '+d+' '+b)+'</small></span><small class="utResult">'+(has?'면적별 보기':'미확인')+'</small>'+icon('right')+'</button>';
+        esc(g+' '+d+' '+b)+' · '+householdText(id)+'</small></span><small class="utResult">'+(has?'면적별 보기':'미확인')+'</small>'+icon('right')+'</button>';
     }).join(''));
     offset+=batch.length;
     next.hidden=offset>=found.length;
@@ -218,7 +218,7 @@ function typeDetail(id,queryText=$('utQuery')?.value||'',knownOnly=$('utKnown')?
     ' 타입을 누르면 출처와 원래 면적이 보입니다.':
     '이 단지의 타입 자료는 아직 없습니다. 면적별로 평면도를 검색해 보세요.';
   modal('전용면적별 타입','<button id="utBack" class="back">'+icon('back')+'다른 단지 찾기</button>'+
-    '<h2>'+esc(name)+'</h2><p>'+esc([gu,dong,lot].join(' '))+' · '+year+'년 준공</p>'+
+    '<h2>'+esc(name)+'</h2><p>'+esc([gu,dong,lot].join(' '))+'</p>'+householdFacts(id)+
     apartmentAliases(D.unitTypes,id).filter(n=>n!==name).map(n=>'<p>평형 안내 명칭 · '+esc(n)+'</p>').join('')+
     '<div class="utIntro"><p>'+note+'</p></div>'+noteForm(missing)+
     '<div class="utHead"><b>전용면적</b><b>타입</b><b>가격</b></div>'+table(observed.length?observed:other)+

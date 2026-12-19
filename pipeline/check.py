@@ -7,6 +7,7 @@ from district_selection import load_plan
 from auto_selection import select_defaults
 from forecast_log import evaluate
 from unit_types import build_unit_types, publication_report
+from households import build_households, coverage as household_coverage
 from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS,CONTEXT_WEIGHTS,RECENT_POOL
 from training import FIT_DAYS,RECENT_DAYS,OLDER_WEIGHT,HISTORY_DAYS,HOLDOUT_OFFSET,before
 
@@ -16,6 +17,11 @@ meta = json.loads((out/'status.json').read_text(encoding='utf8'))
 a, live, est = data['apts'], data['live'], data['est']
 assert meta == data['meta']
 assert data['unitTypes'] == build_unit_types(a)
+assert data['households']==build_households(a)
+assert meta['households']==household_coverage(data)
+assert meta['households']['complexes']==meta['complexes']
+assert all(0<=int(i)<len(a) and type(r[0]) is int and r[0]>0 for i,r in data['households'].items())
+print('Household coverage',meta['households'])
 types = json.loads((out/'unit-coverage.json').read_text(encoding='utf8'))
 assert types == publication_report(data)
 assert {gu: r['total'] for gu, r in types['byDistrict'].items()} == meta['counts']

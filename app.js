@@ -29,7 +29,7 @@ function safeStored(k){try{return localStorage.getItem(k)}catch{return null}}
 function toggleFav(id){fav.has(id)?fav.delete(id):fav.add(id);try{localStorage.setItem('aptFavKeys',JSON.stringify([...fav].map(i=>JSON.stringify(A[i]))))}catch{toast('이 창에서만 관심 단지를 저장합니다.')};$('likesN').textContent=fav.size||'';side()}
 const norm=s=>s.toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
 function match(s,calc=false){let q=norm(s);return order.filter(id=>(!calc||E[id])&&(!q||terms[id].includes(q)||norm(A[id][2]).includes(q)))}
-function item(id,action='open'){let [g,d,n,b]=A[id];return '<button class="row" data-'+action+'="'+id+'"><span class="name">'+esc(n)+'<small>'+esc(g+' '+d+' '+b)+'</small></span>'+icon('right')+'</button>'}
+function item(id,action='open'){let [g,d,n,b]=A[id];return '<button class="row" data-'+action+'="'+id+'"><span class="name">'+esc(n)+'<small>'+esc(g+' '+d+' '+b)+' · '+householdText(id)+'</small></span>'+icon('right')+'</button>'}
 function query(){
  let q=norm($('query').value);$('clear').hidden=!$('query').value;$('matches').hidden=!q;if(!q)return;
  let list=gus.filter(g=>g.includes(q)).map(g=>'<button class="row" data-gu="'+g+'">'+icon('pin')+g+' 전체</button>').join('')+match(q).slice(0,50).map(id=>item(id)).join('');
@@ -87,16 +87,16 @@ function decSide(){
  let title=unit?u[2]:g||'서울 전체';
  let back=(unit||g)?'<button class="back" id="back">'+icon('back')+(unit&&g?g:'서울 전체')+' 보기</button>':'';
  let action=unit?'<button id="fav" aria-label="관심 단지 전환" aria-pressed="'+fav.has(apt)+'" class="fav '+(fav.has(apt)?'saved':'')+'">'+icon('heart')+'</button>':'<span class="pill">'+modeName()+'</span>';
- let meta=unit?esc(u[0]+' '+u[1]+' '+u[3])+(u[4]?' · '+u[4]+'년 준공':'')+(!D.coords[apt]?' · 위치 미확인':''):'추정 가능 단지 '+num(ids.length)+'곳';
+ let meta=unit?esc(u[0]+' '+u[1]+' '+u[3])+(!D.coords[apt]?' · 위치 미확인':''):'추정 가능 단지 '+num(ids.length)+'곳';
  let html='<section class="block">'+back+'<div class="between"><h1>'+esc(title)+'</h1>'+action+'</div><p class="meta">'+meta+'</p>'+stamp();
  if(unit&&r){
   html+='<div class="box unitbox"><small>'+fullDay(D.meta.last)+(trialMode()?' 구별 후보 · 비교용':' 혼합 추정가')+'</small><strong class="hero blue">'+money(selectedPrice(r))+'원</strong><div class="meta">전용 '+sqmText(r[0])+'㎡ '+typeMarkup(apt,r[0],true)+' · '+bands[r[1]]+' · 비교 거래 '+r[2]+'건</div>'+(trialMode()?'':mixPrices(r[6],r[7]))+trialPrices(u[0],r[8],r[9])+'</div>'+
   '<div class="between"><small>동일 면적·층 구간 실거래 중앙값</small><b>'+money(r[3])+'</b></div><p class="meta">최근 계약 '+date(r[4])+(r[2]<3?' · 비교 거래 부족':'')+(Math.abs(selectedPrice(r)/r[3]-1)>.3?' · 중앙값과 30% 이상 차이':'')+'</p><button class="primary" id="estimate">면적·층별 예측가 보기</button></section>';
   html+=marketPanel(u[0],apt,r[0]);
   let info=D.info[apt];
-  if(info){
-   let [road,n,b,heat,park]=info;
-   html+='<section class="block"><h2>단지 정보</h2><p class="meta">'+esc(road)+'</p><div class="details">'+[['세대수',n,'세대'],['동수',b,'개 동'],['난방',heat,''],['주차',park,'대']].filter(t=>t[1]).map(([k,v,l])=>'<div><small>'+k+'</small><b>'+esc(v)+l+'</b></div>').join('')+'</div></section>'
+  if(info&&info[0].includes(u[0])){
+   let [road,,b,heat,park]=info;
+   html+='<section class="block"><h2>단지 정보</h2><p class="meta">'+esc(road)+'</p><div class="details">'+[['동수',b,'개 동'],['난방',heat,''],['주차',park,'대']].filter(t=>t[1]&&t[1]!=='0').map(([k,v,l])=>'<div><small>'+k+'</small><b>'+esc(v)+l+'</b></div>').join('')+'</div></section>'
   }
   html+='<section class="block"><div class="between"><h2>최근 실거래 내역</h2><button id="history" class="more">전체 보기'+icon('right')+'</button></div><p class="meta">최근 365일 · 면적 필터 적용</p>'+(local.length?liveTable(local.slice(0,8)):'<p class="empty">해당 기간에 거래가 없습니다.</p>')+'</section>'
  }else if(!unit&&ids.length){
@@ -207,7 +207,7 @@ function decStats(){
 }
 
 
-function guide(){return '<h3>'+fullDay(D.meta.last)+' 추정가</h3><p>최근 '+num(D.meta.training?.serving.days||365)+'일의 지상층 중개거래로 학습한 모델입니다. 같은 단지의 비슷한 면적 거래를 기준으로 지역별 시세 변동과 층 구간을 반영합니다. 서울 공통 모델은 '+marketLabel()+'를 사용합니다. 구별로 계약 전 예측 성과를 확인해 기본 모델을 자동 선택합니다. 매일 두 모델의 예측을 계산한 뒤 '+mixLabel()+'로 합산합니다. <a href="tabpfn-LICENSE.txt" target="_blank" rel="noopener">Built with PriorLabs-TabPFN</a> 예산과 면적 조건을 만족하는 조합 중 거래가 가장 많았던 전용면적과 층 구간을 표시하며, 동률이면 최근 계약을 우선합니다. 신고 시차로 최근 거래는 추후 수정될 수 있습니다.</p>'+trainingInfo(D.meta)+'<h3>단지 위치와 상세 정보</h3><p>지도 핀은 <a target="_blank" rel="noopener" href="https://data.seoul.go.kr/dataList/OA-15818/S/1/datasetView.do">서울시 공동주택 아파트 정보</a> 또는 <a target="_blank" rel="noopener" href="https://github.com/gisman/geocoder-kr">geocoder-kr</a>의 단지·지번 대표점입니다. 추가 25곳은 <a href="https://heyzip.kr/" target="_blank" rel="noopener">헤이집</a>에 공개된 해당 지번의 건물 좌표와 대조했습니다. 개별 동의 위치와 다를 수 있습니다. 이름과 주소를 대조한 단지에 한해 서울시 공개 단지 정보를 추가했습니다. 지도의 +숫자는 겹쳐 있는 주변 단지 수입니다.</p>'}
+function guide(){return '<h3>'+fullDay(D.meta.last)+' 추정가</h3><p>최근 '+num(D.meta.training?.serving.days||365)+'일의 지상층 중개거래로 학습한 모델입니다. 같은 단지의 비슷한 면적 거래를 기준으로 지역별 시세 변동과 층 구간을 반영합니다. 서울 공통 모델은 '+marketLabel()+'를 사용합니다. 구별로 계약 전 예측 성과를 확인해 기본 모델을 자동 선택합니다. 매일 두 모델의 예측을 계산한 뒤 '+mixLabel()+'로 합산합니다. <a href="tabpfn-LICENSE.txt" target="_blank" rel="noopener">Built with PriorLabs-TabPFN</a> 예산과 면적 조건을 만족하는 조합 중 거래가 가장 많았던 전용면적과 층 구간을 표시하며, 동률이면 최근 계약을 우선합니다. 신고 시차로 최근 거래는 추후 수정될 수 있습니다.</p>'+trainingInfo(D.meta)+'<h3>단지 세대수</h3><p>단지명 아래의 세대수를 누르면 출처가 열립니다. <a href="https://www.data.go.kr/data/15106861/fileData.do" target="_blank" rel="noopener">한국부동산원 공동주택 단지 식별정보</a>에서 주소·단지명·준공연도를 대조하고 서울시 자료, 건축물대장과 단지별 안내로 보완했습니다. 여러 단지의 합계만 확인한 경우 ‘통합’으로 표시합니다. 동·호별 거주 여부나 매매 건수는 반영하지 않습니다.</p><h3>단지 위치와 상세 정보</h3><p>지도 핀은 <a target="_blank" rel="noopener" href="https://data.seoul.go.kr/dataList/OA-15818/S/1/datasetView.do">서울시 공동주택 아파트 정보</a> 또는 <a target="_blank" rel="noopener" href="https://github.com/gisman/geocoder-kr">geocoder-kr</a>의 단지·지번 대표점입니다. 추가 25곳은 <a href="https://heyzip.kr/" target="_blank" rel="noopener">헤이집</a>에 공개된 해당 지번의 건물 좌표와 대조했습니다. 개별 동의 위치와 다를 수 있습니다. 이름과 주소를 대조한 단지에 한해 서울시 공개 단지 정보를 추가했습니다. 지도의 +숫자는 겹쳐 있는 주변 단지 수입니다.</p>'}
 
 
 function chart(a){
@@ -232,12 +232,13 @@ function chart(a){
  return '<div class="graph"><svg viewBox="0 0 356 169" aria-label="월별 거래 중앙값" preserveAspectRatio="none">'+s+pts.map((p,i)=>'<rect data-point="'+i+'" x="'+(X(i)-13.8)+'" y="0" width="27.6" height="169" fill="transparent" data-value="'+ym(months[i])+' · '+(data.get(months[i])||[]).length+'건|AI 예측가 '+money(p[0])+'|실거래가 '+money(p[1])+'"/>').join('')+'</svg><div class="bubble" hidden></div></div>'
 }
 function pricebox(a){return '<div class="pricebox"><div><small><b class="dot"></b>AI 예측가 중앙값</small><strong class="blue">'+money(med(a,5))+'</strong></div><div><small><b class="dot green"></b>실거래가 중앙값</small><strong>'+money(med(a,4))+'</strong></div></div>'}
-function listRows(start=0,limit=5){return ranked.slice(start,start+limit).map(([id,a],i)=>'<button class="row" data-unit="'+id+'"><span class="rank">'+(i+start+1)+'</span><span class="name">'+esc(A[id][2])+'<small>'+esc(A[id][0]+' '+A[id][1])+' · '+num(a.length)+'건</small></span><span class="tail">'+short(med(a,model))+'<small>'+(model===5?'예측':'실거래')+' 중앙값</small></span>'+icon('right')+'</button>').join('')}
+function listRows(start=0,limit=5){return ranked.slice(start,start+limit).map(([id,a],i)=>'<button class="row" data-unit="'+id+'"><span class="rank">'+(i+start+1)+'</span><span class="name">'+esc(A[id][2])+'<small>'+esc(A[id][0]+' '+A[id][1])+' · '+householdText(id)+' · '+num(a.length)+'건</small></span><span class="tail">'+short(med(a,model))+'<small>'+(model===5?'예측':'실거래')+' 중앙값</small></span>'+icon('right')+'</button>').join('')}
 function tx(a){return '<table><thead><tr><th>계약일</th><th>전용㎡ · 타입</th><th>층</th><th>예측가</th><th>실거래가</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+date(r[1]).slice(2)+(r[6]?'*':'')+'</td>'+typeCell(r[0],r[2])+'<td>'+r[3]+'</td><td class="blue">'+short(r[5])+'</td><td>'+short(r[4])+'</td></tr>').join('')+'</tbody></table><p class="meta">* 표시된 계약은 직거래 · 가격은 0.1억 단위 반올림</p>'}
 function side(){
  renderSide();
  if(apt!==null){
   const head=$('side').querySelector('.block');
+  head.querySelector('p.meta').insertAdjacentHTML('afterend',householdFacts(apt));
   const entry=head.querySelector('#estimate');
   if(entry)entry.insertAdjacentHTML('beforebegin',unitButton(apt));
   else head.insertAdjacentHTML('beforeend',unitButton(apt));
@@ -251,7 +252,7 @@ function renderSide(){
  let g=$('gu').value,unit=apt!==null,u=A[apt],title=unit?u[2]:g||'서울 전체',act=unit||g;
  let back=act?'<button class="back" id="back">'+icon('back')+(unit&&g?g:'서울 전체')+' 보기</button>':'';
  let extra=unit?'<button id="fav" aria-label="관심 단지 전환" aria-pressed="'+fav.has(apt)+'" class="fav '+(fav.has(apt)?'saved':'')+'">'+icon('heart')+'</button>':'<span class="pill">'+(g?'서울특별시':new Set(local.map(r=>A[r[0]][0])).size+'개 자치구')+'</span>';
- let meta=(unit?esc(u[0]+' '+u[1]+' '+u[3])+(u[4]?' · '+u[4]+'년 준공':''):'단지 '+num(ranked.length)+'곳')+' · 거래 '+num(local.length)+'건';
+ let meta=(unit?esc(u[0]+' '+u[1]+' '+u[3]):'단지 '+num(ranked.length)+'곳')+' · 거래 '+num(local.length)+'건';
  let scope=$('period').value?H.filter(r=>(!g||A[r[0]][0]===g)&&(!unit||r[0]===apt)&&(!$('budget').value||r[5]<=+$('budget').value*10000)&&($('area').value===''||+$('area').value===[40,60,85,102,Infinity].findIndex(l=>r[2]<l))):local;
  $('side').innerHTML='<section class="block">'+back+'<div class="between"><h1>'+esc(title)+'</h1>'+extra+'</div><p class="meta">'+meta+'</p>'+
  (local.length?pricebox(local):'<p class="empty">선택한 조건에 맞는 거래가 없습니다.</p><button class="more" id="again">필터 초기화</button>')+
@@ -272,7 +273,7 @@ function calculator(id,requestedArea){
   $('findCalc').oninput();$('findCalc').focus();return
  }
  let u=A[id],units=E[id],areas=[...new Set(units.map(r=>r[0]))];
- modal('AI 가격 예측','<button class="back" id="change">'+icon('back')+'다른 단지 선택</button><h2>'+esc(u[2])+'</h2><p>'+esc(u[0]+' '+u[1]+' '+u[3])+'</p><div class="choice"><label>전용면적 · 타입<select id="size">'+areas.map(a=>opt(a,unitText(id,a,true))).join('')+'</select></label><label>층 구간<select id="band"></select></label></div><div id="utCalcInfo"></div><div id="result"></div><p>추가 반영 지표 · '+marketLabel(u[0])+'<br>LightGBM은 '+spanLabel()+' 지상층 중개거래 '+num(D.count)+'건을 학습했습니다. TabPFN v2는 이 중 최근 '+num(D.meta.tabPFN.pool)+'건에서 고른 '+num(D.meta.tabPFN.context)+'건으로 예측합니다. 신고 지연 또는 해제에 따라 값이 바뀔 수 있습니다.</p><h3>서울 공통 모델 검증 결과</h3><p>'+fullDay(D.meta.validation[0])+'~'+fullDay(D.meta.validation[1])+' 중개거래 중 학습 이력이 있는 단지의 '+num(D.score[0])+'건을 검증했습니다. 절대오차 중앙값은 '+num(D.score[1])+'만원입니다. 개별 주택의 향·조망·수리 상태는 반영하지 않습니다.</p><button class="primary" data-history="'+id+'">이 단지 거래 내역 보기</button>');
+ modal('AI 가격 예측','<button class="back" id="change">'+icon('back')+'다른 단지 선택</button><h2>'+esc(u[2])+'</h2><p>'+esc(u[0]+' '+u[1]+' '+u[3])+'</p>'+householdFacts(id)+'<div class="choice"><label>전용면적 · 타입<select id="size">'+areas.map(a=>opt(a,unitText(id,a,true))).join('')+'</select></label><label>층 구간<select id="band"></select></label></div><div id="utCalcInfo"></div><div id="result"></div><p>추가 반영 지표 · '+marketLabel(u[0])+'<br>LightGBM은 최근 '+num(D.meta.training?.serving.days||365)+'일의 지상층 중개거래 '+num(D.count)+'건을 학습했습니다. TabPFN v2는 이 중 '+num(D.meta.tabPFN.samples||D.meta.tabPFN.context)+'건을 참조합니다. 신고 지연 또는 해제에 따라 값이 바뀔 수 있습니다.</p><h3>서울 공통 모델 검증 결과</h3><p>'+fullDay(D.meta.validation[0])+'~'+fullDay(D.meta.validation[1])+' 중개거래 중 학습 이력이 있는 단지의 '+num(D.score[0])+'건을 검증했습니다. 절대오차 중앙값은 '+num(D.score[1])+'만원입니다. 개별 주택의 향·조망·수리 상태는 반영하지 않습니다.</p><button class="primary" data-history="'+id+'">이 단지 거래 내역 보기</button>');
  $('change').onclick=()=>calculator();
  let best=units.find(u=>u[0]===requestedArea)||(model===6&&chosen.get(id))||units.slice().sort((a,b)=>b[2]-a[2])[0];$('size').value=best[0];
  let result=()=>{let [a,b,n,m,last,p,light,tab,base,alt]=units.find(r=>r[0]===+$('size').value&&r[1]===+$('band').value);
@@ -295,7 +296,7 @@ function info(){
 }
 function reset(){clearFilters();districtMode=false;model=6;render();overview()}
 async function init(){
- const resp=await fetch('prices.bin?v=11',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
+ const resp=await fetch('prices.bin?v=12',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
  D=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json();
  A=D.apts;H=D.hist;E=D.est;histGroups=by(H,r=>r[0]);liveGroups=by(D.live,r=>r[0]);groups=liveGroups;
  order=A.map((_,id)=>id).sort((a,b)=>(liveGroups.get(b)?.length||0)-(liveGroups.get(a)?.length||0));
