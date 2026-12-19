@@ -2,7 +2,7 @@
   "first": 20251220,
   "last": 20261219,
   "latest": 20261218,
-  "updated": "2026-12-19T10:36:34+09:00",
+  "updated": "2026-12-19T11:00:24+09:00",
   "counts": {
     "종로구": 518,
     "중구": 807,
@@ -34,7 +34,7 @@
   "total": 63554,
   "historyFirst": 20240921,
   "older": 82863,
-  "run": "50425856075",
+  "run": "50428352091",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -49,7 +49,7 @@
   "trained": 57958,
   "estimates": 5713,
   "mapped": 5713,
-  "model": "TabPFN-v2-LightGBM-v3",
+  "model": "TabPFN-v2-LightGBM-market-v4",
   "validation": [
     20261021,
     20261119,
@@ -57,15 +57,190 @@
   ],
   "score": [
     3878,
-    3164,
-    5447
+    3032,
+    5241
   ],
-  "mape": 4.4071,
+  "mape": 4.3085,
   "eligibleRecent": 59743,
+  "market": {
+    "rateMonth": 202610,
+    "ratePublished": 20261125,
+    "rate": 4.98,
+    "rateId": 11066953,
+    "week": 20261214,
+    "weekPublished": 20261217,
+    "volumeFirst": 20261021,
+    "volumeLast": 20261119,
+    "jeonseFirst": 20260124,
+    "districts": {
+      "강남구": {
+        "volume": 178,
+        "index": 94.366722,
+        "weekPct": -0.4534,
+        "fourWeekPct": -1.5159
+      },
+      "강동구": {
+        "volume": 215,
+        "index": 102.374291,
+        "weekPct": -0.1327,
+        "fourWeekPct": -0.298
+      },
+      "강북구": {
+        "volume": 91,
+        "index": 107.156056,
+        "weekPct": 0.032,
+        "fourWeekPct": 0.4743
+      },
+      "강서구": {
+        "volume": 294,
+        "index": 105.829825,
+        "weekPct": 0.021,
+        "fourWeekPct": 0.3513
+      },
+      "관악구": {
+        "volume": 142,
+        "index": 106.062855,
+        "weekPct": 0.0702,
+        "fourWeekPct": 0.3971
+      },
+      "광진구": {
+        "volume": 45,
+        "index": 102.253173,
+        "weekPct": -0.0408,
+        "fourWeekPct": -0.0466
+      },
+      "구로구": {
+        "volume": 217,
+        "index": 106.243922,
+        "weekPct": 0.0825,
+        "fourWeekPct": 0.449
+      },
+      "금천구": {
+        "volume": 107,
+        "index": 106.495307,
+        "weekPct": 0.022,
+        "fourWeekPct": 0.4757
+      },
+      "노원구": {
+        "volume": 493,
+        "index": 107.370538,
+        "weekPct": 0.0932,
+        "fourWeekPct": 0.7739
+      },
+      "도봉구": {
+        "volume": 187,
+        "index": 106.660543,
+        "weekPct": 0.0815,
+        "fourWeekPct": 0.5319
+      },
+      "동대문구": {
+        "volume": 163,
+        "index": 106.51679,
+        "weekPct": 0.0153,
+        "fourWeekPct": 0.4187
+      },
+      "동작구": {
+        "volume": 114,
+        "index": 102.030669,
+        "weekPct": -0.0757,
+        "fourWeekPct": -0.1947
+      },
+      "마포구": {
+        "volume": 111,
+        "index": 104.310406,
+        "weekPct": -0.0636,
+        "fourWeekPct": -0.087
+      },
+      "서대문구": {
+        "volume": 142,
+        "index": 108.170444,
+        "weekPct": 0.0403,
+        "fourWeekPct": 0.5637
+      },
+      "서울": {
+        "volume": 3994,
+        "index": 103.161895,
+        "weekPct": -0.0973,
+        "fourWeekPct": -0.1442
+      },
+      "서초구": {
+        "volume": 129,
+        "index": 95.481783,
+        "weekPct": -0.2705,
+        "fourWeekPct": -1.0822
+      },
+      "성동구": {
+        "volume": 83,
+        "index": 101.942159,
+        "weekPct": -0.0722,
+        "fourWeekPct": -0.2002
+      },
+      "성북구": {
+        "volume": 190,
+        "index": 108.881983,
+        "weekPct": 0.0444,
+        "fourWeekPct": 0.6226
+      },
+      "송파구": {
+        "volume": 259,
+        "index": 96.773358,
+        "weekPct": -0.7567,
+        "fourWeekPct": -2.3828
+      },
+      "양천구": {
+        "volume": 171,
+        "index": 102.116906,
+        "weekPct": 0.0051,
+        "fourWeekPct": 0.0678
+      },
+      "영등포구": {
+        "volume": 158,
+        "index": 103.900828,
+        "weekPct": 0.004,
+        "fourWeekPct": -0.0069
+      },
+      "용산구": {
+        "volume": 62,
+        "index": 101.11747,
+        "weekPct": -0.0754,
+        "fourWeekPct": -0.1678
+      },
+      "은평구": {
+        "volume": 225,
+        "index": 104.199197,
+        "weekPct": 0.013,
+        "fourWeekPct": 0.2055
+      },
+      "종로구": {
+        "volume": 22,
+        "index": 105.565158,
+        "weekPct": 0.0714,
+        "fourWeekPct": 0.32
+      },
+      "중구": {
+        "volume": 52,
+        "index": 105.668317,
+        "weekPct": -0.039,
+        "fourWeekPct": 0.045
+      },
+      "중랑구": {
+        "volume": 144,
+        "index": 108.276987,
+        "weekPct": 0.0584,
+        "fourWeekPct": 0.5488
+      }
+    },
+    "active": "RW",
+    "ratioComplexes": 3892,
+    "rents": 301312,
+    "latestRent": 20261218,
+    "report": 5615
+  },
   "componentMAPE": {
-    "lightGBM": 4.4463,
-    "tabPFN": 4.5868,
-    "blend": 4.4071
+    "lightGBM": 4.3101,
+    "tabPFN": 4.5884,
+    "blend": 4.3085,
+    "previous": 4.4087
   },
   "tabPFN": {
     "version": "v2",
