@@ -186,7 +186,7 @@ class UnitTypes(unittest.TestCase):
 
     def test_preview_uses_identical_price_and_history_fields(self):
         status = dict(run='test', counts=dict.fromkeys(map(str,range(25)),0))
-        data = dict(apts=[SEUN], meta=status, live=[[0, 1, 45.984],[0, 2, 45.984],[0, 2, 45.98]],
+        data = dict(apts=[SEUN], coords=[[37.567,126.994]], meta=status, live=[[0, 1, 45.984],[0, 2, 45.984],[0, 2, 45.98]],
                     est={'0': [[49.99, 1, 3]]}, hist=[[0, 1, 49.984]], audit={'rows': []})
         bundle = gzip.compress(json.dumps(data).encode())
         blob, result = annotate(bundle, status)
@@ -199,6 +199,7 @@ class UnitTypes(unittest.TestCase):
         self.assertEqual(result['history']['single'], 1)
         del annotated['unitTypes']
         del annotated['households']
+        self.assertEqual(len(annotated.pop('subway')['nearest']), 1)
         self.assertEqual(data, annotated)
         with self.assertRaises(ValueError):
             annotate(bundle, dict(status, run='another'))

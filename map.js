@@ -38,6 +38,24 @@ function focusUnit(id,keep){
  if(!pt){focusArea(A[id][0]);toast('위치가 확인되지 않아 단지 정보만 표시합니다.');return}
  map.setView(pt,Math.max(map.getZoom(),keep?15:16.25),{animate:false});paint()
 }
+function focusStation(id){
+ const info=subwayInfo(id),origin=D.coords[id];
+ if(!origin||!info)return;
+ const size=map.getSize(),x=Math.min(106,size.x*.24),y=Math.min(145,size.y*.34);
+ map.fitBounds([origin,info.point],{paddingTopLeft:[x,y],paddingBottomRight:[x,y*.8],maxZoom:18,animate:false});
+ paint();
+ if(innerWidth<=920)$('street').scrollIntoView({block:'center'});
+}
+function paintStation(id,bounds){
+ const info=subwayInfo(id);
+ if(!info||!bounds.contains(info.point))return;
+ const pos=map.latLngToContainerPoint(info.point),origin=map.latLngToContainerPoint(D.coords[id]);
+ const above=pos.y<origin.y-28;
+ L.polyline([D.coords[id],info.point],{interactive:false,weight:6,color:'#fff',opacity:.94}).addTo(outline);
+ L.polyline([D.coords[id],info.point],{interactive:false,weight:3,color:'#00655b',dashArray:'6 6'}).addTo(outline);
+ pin(info.point,'<div class="stationPin'+(above?' above':'')+'"><div>'+icon('train')+
+  '<span>'+esc(info.name)+'<small>직선 '+num(info.meters)+'m</small></span></div></div>','',4000);
+}
 function drawMap(){
  values.clear();
  if(model===6){for(let [id,r] of chosen)values.set(id,selectedPrice(r))}
@@ -52,6 +70,8 @@ function paint(){
  if(!map||map.getZoom()==null)return;
  pins.clearLayers();outline.clearLayers();
  let wide=map.getZoom()<12.5,bounds=map.getBounds(),gu=$('gu').value;
+ // A longer station link may need a slightly wider view on phones.
+ if(apt!==null&&D.coords[apt]&&map.getZoom()>=11.75&&bounds.contains(D.coords[apt]))wide=false;
  const all=filteredLocations(),constrained=Object.values(rangeFilters).some(Boolean);
  if(constrained&&all.length<=40)wide=false;
  visible=all.filter(i=>bounds.contains(D.coords[i])).sort((a,b)=>(groups.get(b)?.length||0)-(groups.get(a)?.length||0));
@@ -84,9 +104,10 @@ function paint(){
   let name=esc(A[id][2]),v=short(values.get(id)),more=ids.length-1;
   let extra=more?'<button class="pack" data-pack="'+ids.join(',')+'" title="주변 단지 '+more+'곳 더 보기" aria-label="주변 단지 '+more+'곳 더 보기">+'+more+'</button>':'';
   let label=model===6?esc(unitText(id,chosen.get(id)[0],true))+' · '+bands[chosen.get(id)[1]]:'거래 중앙값';
-  label=complexFacts(id)+' · '+label;
+  label=complexFacts(id)+' · '+esc(subwayText(id))+' · '+label;
   pin(D.coords[id],'<div class="flag"><button class="aprice" title="'+name+' · '+label+' · '+v+'" data-pin="'+id+'" aria-label="'+name+' '+label+' '+modeName()+' '+v+'"><b>'+v+'</b><span>'+name+'</span></button>'+extra+'</div>',(id===apt?'selected ':'')+(model===4?'actual':''),id===apt?3000:0)
  }
+ if(apt!==null&&visible.includes(apt))paintStation(apt,bounds);
  if(!visible.length)$('status').textContent='표시할 단지가 없습니다. 위치나 필터를 변경하세요.'
 }
 function showUnits(ids,title){
@@ -100,5 +121,5 @@ function showUnits(ids,title){
 }
 function unitRow(id){
  let a=A[id],u=chosen.get(id);
- return '<button class="row" data-place="'+id+'"><span class="name">'+esc(a[2])+'<small>'+esc(a[0]+' '+a[1])+' · '+complexFacts(id)+'</small>'+(model===6?'<small>'+esc(unitText(id,u[0],true))+' · '+bands[u[1]]+'</small>':'')+'</span><span class="tail blue">'+short(values.get(id))+'</span>'+icon('right')+'</button>'
+ return '<button class="row" data-place="'+id+'"><span class="name">'+esc(a[2])+'<small>'+esc(a[0]+' '+a[1])+' · '+complexFacts(id)+'</small>'+subwayRow(id)+(model===6?'<small>'+esc(unitText(id,u[0],true))+' · '+bands[u[1]]+'</small>':'')+'</span><span class="tail blue">'+short(values.get(id))+'</span>'+icon('right')+'</button>'
 }

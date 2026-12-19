@@ -18,6 +18,7 @@ function browser(localStorage) {
   const ctx = vm.createContext({D:{unitTypes},localStorage,icon:()=>'',esc:x=>String(x).replaceAll('<','&lt;')});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../unit-types.js'),'utf8'),ctx);
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../households.js'),'utf8'),ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../subway.js'),'utf8'),ctx);
   return ctx;
 }
 

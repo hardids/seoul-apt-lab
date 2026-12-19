@@ -7,6 +7,7 @@ const ctx=vm.createContext({document:{querySelectorAll:()=>[]}});
 const run=s=>vm.runInContext(s,ctx);
 run(fs.readFileSync('map.js','utf8'));
 run(fs.readFileSync('households.js','utf8'));
+run(fs.readFileSync('subway.js','utf8'));
 const app=fs.readFileSync('app.js','utf8');
 run(app.slice(0,app.lastIndexOf('init().catch(')));
 run("A=[['송파구','가락동','헬리오시티','913',2018],['성북구','장위동','장위자이레디언트(1단지)','62-1',2025]]");
@@ -36,13 +37,13 @@ test('missing or zero counts never become 0 households',()=>{
 });
 
 function filterFixture(){
-  const fields=['gu','area','budget','period','households','year','side','query','matches','clear'];
+  const fields=['gu','area','budget','period','households','year','subway','side','query','matches','clear'];
   const controls=Object.fromEntries(fields.map(k=>[k,{value:'',options:[],dataset:{},setAttribute(){},
     classList:{toggle(){}},querySelector(){return {}},
     parentNode:{classList:{toggle(){}}}}]));
   const c=vm.createContext({document:{querySelectorAll:()=>[],getElementById:k=>controls[k]}});
   const exec=s=>vm.runInContext(s,c);
-  for(const file of ['map.js','market.js','households.js','ranges.js'])exec(fs.readFileSync(file,'utf8'));
+  for(const file of ['map.js','market.js','households.js','subway.js','ranges.js'])exec(fs.readFileSync(file,'utf8'));
   exec(app.slice(0,app.lastIndexOf('init().catch(')));
   exec(`
     map={getZoom:()=>null};side=()=>{};overview=()=>{};
@@ -171,7 +172,7 @@ test('bar counts ignore repeat sales and the open filter, but honor other filter
 
 test('slider ticks round trip through the price and size scales including the tail',()=>{
   const {exec}=filterFixture();
-  for(const k of ['area','budget','year','households']){
+  for(const k of ['area','budget','year','households','subway']){
     assert.equal(exec('(()=>{const s=rangeScale("'+k+'",[]);return s.ticks.every(t=>scaleValue(s,scalePosition(s.ticks,t))===t)})()'),true);
   }
 });
@@ -190,4 +191,51 @@ test('reframe an empty viewport only for matching, located units in the chosen d
   assert.equal(exec('refits[0][0]===D.coords[1]'),true);
   exec('visible=[1];focusFilteredResults();visible=[];values.clear();focusFilteredResults()');
   assert.equal(exec('refits.length'),1);
+});
+
+test('nearest station and straight-line meters are escaped and stay consistent across views',()=>{
+  run("D={subway:{stations:{'0320':['을지로3가역','3호선',37.5,127]},nearest:[['0320',180]]}};model=4");
+  for(const view of ['item(0)','unitRow(0)','listRows()','subwayFacts(0,true)']){
+    assert.match(run(view),/을지로3가역/);
+    assert.match(run(view),/직선 180m/);
+  }
+  assert.match(run('subwayFacts(0,true)'),/역 위치 보기/);
+  assert.doesNotMatch(run('subwayFacts(0)'),/역 위치 보기/);
+  run("D.subway.stations['0320'][0]='<역명>';D.subway.nearest[0][1]=0");
+  assert.match(run('subwayRow(0)'),/&lt;역명&gt; · 직선 0m/);
+  assert.equal(run('subwayMeters(1)'),null);
+  for(const input of ['["unknown",0]','["0320",-1]','["0320","350"]','["0320",null]']){
+    assert.equal(run('D.subway.nearest[0]='+input+';subwayMeters(0)'),null);
+  }
+});
+
+test('every price mode includes exact 500m and 1km limits, excludes unknowns and resets',()=>{
+  const {exec,controls}=filterFixture();
+  exec("D.subway={stations:{a:['역명','3호선',37.5,127]},nearest:[499,500,501,999,1000,1001].map(n=>['a',n])}");
+  for(const mode of [6,7,4,5]){
+    exec('resetRanges();setMode('+mode+')');
+    for(const [label,expected] of [['500m 이내',[0,1]],['1km 이내',[0,1,2,3,4]]]){
+      exec('rangeFilters.subway=shortcuts("subway").find(x=>x[0]==="'+label+'")[1];render()');
+      assert.deepEqual(Array.from(exec('[...values.keys()]')),expected);
+      assert.equal(exec('countRange(rangePopulation("subway"),rangeFilters.subway)'),expected.length);
+      assert.equal(exec('rangeSummary()'),'역까지 '+label);
+    }
+    exec('rangeFilters.subway=makeRange(500,999);rangeFilters.households=makeRange(500);render()');
+    assert.deepEqual(Array.from(exec('[...values.keys()]')),[1,2,3]);
+    controls.gu.value='송파구';
+    assert.equal(exec('countRange(rangePopulation("subway"),rangeFilters.subway)'),2);
+    assert.equal(exec('reset();values.size'),7);
+  }
+});
+
+test('distance filter also limits search and clears an excluded selected apartment',()=>{
+  const {exec,controls}=filterFixture();
+  controls.query.value='단지';
+  exec("D.subway={stations:{a:['역','노선',37.5,127]},nearest:[['a',500],['a',501]]};"+
+       "rangeFilters.subway=makeRange(null,500);apt=1;render();query()");
+  assert.equal(exec('apt'),null);
+  assert.match(controls.matches.innerHTML,/단지0/);
+  assert.doesNotMatch(controls.matches.innerHTML,/단지[1-6]/);
+  assert.equal(exec("resetRanges(0);rangeFilters.subway.high"),500);
+  assert.equal(exec("toast=()=>{};resetRanges(1);rangeFilters.subway"),null);
 });

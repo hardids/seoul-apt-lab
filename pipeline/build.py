@@ -18,6 +18,8 @@ import math
 from forecast_log import evaluate, VERSION
 from unit_types import build_unit_types, write_report
 from households import build_households, coverage as household_coverage
+from subway import build_subway, coverage as subway_coverage
+from locations import apply_locations
 from site_assets import STATIC
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,13 +41,12 @@ def band(floor):
 def prepare(base, records):
     ids={tuple(v):i for i,v in enumerate(base['apts'])}
     coords={tuple(v[:4]):base['coords'][i] for i,v in enumerate(base['apts'])}
-    for entry in json.loads((ROOT/'pipeline'/'locations.json').read_text(encoding='utf8')):
-        coords[tuple(entry[:4])]=entry[4:]
     # Reserve the original IDs for the frozen backtest. New IDs are local to one build.
     for key in sorted({tuple(r[:5]) for r in records}-set(ids)):
         ids[key]=len(base['apts'])
         base['apts'].append(list(key))
         base['coords'].append(coords.get(key[:4]))
+    apply_locations(base)
     live=[[ids[tuple(r[:5])],*r[5:]] for r in records]
     return sorted(live,key=lambda r:(-r[1],r[0],r[2],r[3],r[4]))
 
@@ -157,6 +158,8 @@ def build(window, dest):
     base['unitTypes'] = build_unit_types(base['apts'])
     base['households'] = build_households(base['apts'])
     meta['households'] = household_coverage(base)
+    base['subway'] = build_subway(base['coords'])
+    meta['subway'] = subway_coverage(base)
     dest.mkdir(parents=True,exist_ok=True)
     write_report(base, dest)
     shutil.copyfile(window.parent/'market-series.json',dest/'market-series.json')

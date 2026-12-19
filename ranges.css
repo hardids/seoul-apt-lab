@@ -19,7 +19,7 @@ body:has(#rangeDialog[open]){overflow:hidden}
 #rangeClose:hover{background:#f2f6fc}
 #rangeCaption,#rangeRegion,#rangeHint,#rangeTicks{color:#596a84;font-size:13px}
 #rangePresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:17px 0 22px}
-#rangePresets.presets-year,#rangePresets.presets-area{grid-template-columns:repeat(3,minmax(0,1fr))}
+#rangePresets.presets-year,#rangePresets.presets-area,#rangePresets.presets-subway{grid-template-columns:repeat(3,minmax(0,1fr))}
 #rangePresets button{min-height:36px;border:1px solid #dce3ed;border-radius:8px;font-size:13px;font-weight:580;word-break:keep-all;color:#405372}
 #rangePresets.presets-households button{font-size:12px}
 #rangePresets button:hover{border-color:#89acfa}
@@ -75,12 +75,12 @@ body:has(#rangeDialog[open]){overflow:hidden}
  .filters label i+select{padding-left:9px}
 }
 @media(min-width:921px) and (max-width:1050px){
- #finder{width:clamp(165px,calc(100vw - 761px),230px)}
+ #finder{width:clamp(160px,calc(100vw - 801px),230px)}
  #finder input{font-size:13px}
  #finder{padding-inline:8px;gap:5px}
 }
 @media(min-width:1151px) and (max-width:1250px){
- #finder{width:250px}
+ #finder{width:215px}
  .rangeTrigger.active{gap:5px;padding-inline:6px;font-size:12px}
  .filters .date.asof select{padding-right:6px}
 }
@@ -88,14 +88,18 @@ body:has(#rangeDialog[open]){overflow:hidden}
  .rangeTrigger{height:36px;border-radius:8px}
 }
 @media(max-width:760px){
- .tools{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:8px;padding-block:10px}
+ .tools{--period-width:clamp(98px,29vw,132px);--pad:16px;display:grid;grid-template-columns:minmax(0,1fr) calc(44px + var(--period-width));gap:8px;padding-block:10px}
+ #finder{padding-inline:9px;gap:5px}
+ #finder input{font-size:13px}
  .filters{grid-column:1/-1;padding:0}
+ .filters .date{position:absolute;right:calc(var(--pad) + 44px);top:10px;width:var(--period-width);height:43px;justify-content:center}
+ .filters .date:after{top:15px}
  .filters #reset{position:absolute;right:16px;top:10px;height:43px}
  .rangeTrigger{min-width:0;max-width:none;gap:4px;padding:0 9px}
  .filters .date i{display:none}
  .filters .date select{padding:0 16px 0 6px;font-size:clamp(11px,3vw,13px);letter-spacing:-.04em}
  .filters .date.asof select{padding-inline:3px;text-align:center}
- #matches{width:calc(100% + 44px)}
+ #matches{width:calc(100% + 52px + var(--period-width))}
 }
 @media(max-width:560px){
  #rangeDialog{width:100%;max-height:94dvh;margin:auto 0 0;inset:auto 0 0;border-radius:20px 20px 0 0;--gutter:20px}
@@ -106,6 +110,8 @@ body:has(#rangeDialog[open]){overflow:hidden}
  #rangePresets.presets-households{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:420px){
+ .tools{--pad:10px}
+ #finder input{font-size:12px}
  .filters #reset{right:10px}
  .rangeTrigger.active{font-size:11px;padding-inline:3px;gap:2px;justify-content:center}
  .rangeTrigger.active:after{display:none}
@@ -115,6 +121,9 @@ body:has(#rangeDialog[open]){overflow:hidden}
  #rangeTicks{font-size:10px}
 }
 @media(max-width:370px){
+ .tools{--pad:8px}
+ #finder{padding-inline:6px;gap:3px}
+ #finder>i svg{width:16px}
  .filters #reset{right:8px}
  .rangeTrigger{font-size:12px;padding-inline:6px}
  #rangeDialog{--gutter:15px}

@@ -8,6 +8,8 @@ from auto_selection import select_defaults
 from forecast_log import evaluate
 from unit_types import build_unit_types, publication_report
 from households import build_households, coverage as household_coverage
+from subway import build_subway, coverage as subway_coverage
+from locations import fixes
 from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS,CONTEXT_WEIGHTS,RECENT_POOL
 from training import FIT_DAYS,RECENT_DAYS,OLDER_WEIGHT,HISTORY_DAYS,HOLDOUT_OFFSET,before
 
@@ -22,6 +24,13 @@ assert meta['households']==household_coverage(data)
 assert meta['households']['complexes']==meta['complexes']
 assert all(0<=int(i)<len(a) and type(r[0]) is int and r[0]>0 for i,r in data['households'].items())
 print('Household coverage',meta['households'])
+assert data['subway'] == build_subway(data['coords'])
+reviewed = fixes()
+assert all(data['coords'][i]==reviewed[tuple(apt)] for i,apt in enumerate(a) if tuple(apt) in reviewed)
+assert meta['subway'] == subway_coverage(data)
+assert meta['subway']['estimates']['mapped'] == meta['mapped']
+assert meta['subway']['live']['total'] == meta['complexes']
+print('Subway coverage', meta['subway'])
 types = json.loads((out/'unit-coverage.json').read_text(encoding='utf8'))
 assert types == publication_report(data)
 assert {gu: r['total'] for gu, r in types['byDistrict'].items()} == meta['counts']

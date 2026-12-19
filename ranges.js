@@ -1,9 +1,9 @@
 'use strict';
 
 // Empty bounds are genuinely open. Years use the published data date, including on past-price maps.
-const rangeNames={area:'전용면적',budget:'예산',households:'세대수',year:'준공연도'};
-const rangeUnits={area:'㎡',budget:'억',households:'세대',year:'년'};
-const rangeFilters={area:null,budget:null,households:null,year:null};
+const rangeNames={area:'전용면적',budget:'예산',households:'세대수',year:'준공연도',subway:'역세권'};
+const rangeUnits={area:'㎡',budget:'억',households:'세대',year:'년',subway:'m'};
+const rangeFilters={area:null,budget:null,households:null,year:null,subway:null};
 function makeRange(low=null,high=null,exclusive=false){
  return low==null&&high==null?null:{low,high,exclusive:exclusive&&high!=null};
 }
@@ -19,7 +19,8 @@ function builtYear(id){
 }
 function complexMatches(id,filters=rangeFilters){
  return (!filters.households||inRange(individualHouseholds(id),filters.households))&&
-  (!filters.year||inRange(builtYear(id),filters.year));
+  (!filters.year||inRange(builtYear(id),filters.year))&&
+  (!filters.subway||inRange(subwayMeters(id),filters.subway));
 }
 function matchesUnit(area,price,filters=rangeFilters){
  return inRange(area,filters.area)&&inRange(price/10000,filters.budget);
@@ -50,7 +51,7 @@ function resetRanges(forId=null){
  let removed=[];
  for(const key of Object.keys(rangeFilters)){
   if(!rangeFilters[key])continue;
-  if(forId!=null&&(key==='year'||key==='households')){
+  if(forId!=null&&['year','households','subway'].includes(key)){
    if(complexMatches(forId,{[key]:rangeFilters[key]}))continue;
    removed.push(rangeNames[key]);
   }
@@ -63,6 +64,7 @@ function yearShortcuts(year){
 }
 function shortcuts(key){
  if(key==='year')return yearShortcuts(baseYear());
+ if(key==='subway')return [300,500,700,1000,1500,2000].map(v=>[subwayLimit(v),makeRange(null,v)]);
  if(key==='area')return [['40㎡ 미만',makeRange(null,40,true)],['40~60㎡ 미만',makeRange(40,60,true)],
   ['60~85㎡ 미만',makeRange(60,85,true)],['85~102㎡ 미만',makeRange(85,102,true)],['102㎡ 이상',makeRange(102)]];
  if(key==='budget')return [5,7,10,12,15,20,30].map(v=>[v+'억 이하',makeRange(null,v)]);
@@ -73,6 +75,7 @@ function rangeText(key,r,short=false){
  if(!r)return rangeNames[key]+' 전체';
  const unit=rangeUnits[key],fmt=v=>key==='households'&&!(short&&r.low!=null&&r.high!=null)?num(v):String(v);
  const {low,high,exclusive}=r;
+ if(key==='subway'&&low==null)return subwayLimit(high);
  if(short&&key==='year'){
   const entry=yearShortcuts(baseYear()).find(([,v])=>sameRange(r,v));
   if(entry)return entry[0].split(' ').slice(0,2).join(' ');
@@ -83,7 +86,7 @@ function rangeText(key,r,short=false){
  return fmt(low)+'~'+fmt(high)+unit+(exclusive?' 미만':'');
 }
 function rangeSummary(){
- return Object.keys(rangeNames).filter(k=>rangeFilters[k]).map(k=>rangeText(k,rangeFilters[k])).join(' · ');
+ return Object.keys(rangeNames).filter(k=>rangeFilters[k]).map(k=>(k==='subway'?'역까지 ':'')+rangeText(k,rangeFilters[k])).join(' · ');
 }
 function renderRangeButtons(){
  for(const [key,name] of Object.entries(rangeNames)){
@@ -105,6 +108,7 @@ function rangePopulation(key){
    groups.set(id,values=[]);
    if(key==='year')values.push(builtYear(id));
    if(key==='households')values.push(individualHouseholds(id));
+   if(key==='subway')values.push(subwayMeters(id));
   }
   if(key==='area')values.push(area);
   if(key==='budget')values.push(price);
@@ -126,6 +130,7 @@ function rangeScale(key,groups){
  const last=(min,unit)=>Math.max(min,Math.ceil(top/unit)*unit);
  if(key==='budget')return {ticks:[0,5,10,20,30,50,last(300,50)],step:0.1,decimals:2};
  if(key==='households')return {ticks:[0,500,1000,2000,5000,last(15000,1000)],step:10,decimals:0};
+ if(key==='subway')return {ticks:[0,250,500,1000,2000,last(5000,1000)],step:1,decimals:0};
  if(key==='area'){
   const max=last(300,60);
   return {ticks:Array.from({length:6},(_,i)=>max*i/5),step:1,decimals:4};
@@ -150,7 +155,7 @@ function histogram(groups,scale,key){
  for(const values of groups){
   const seen=new Set();
   for(const v of values)if(Number.isFinite(v)){
-   const index=key==='year'?v-scale.ticks[0]:Math.min(n-1,Math.floor(scalePosition(scale.ticks,v)*n));
+   const index=key==='year'?v-scale.ticks[0]:Math.min(n-1,Math.floor(scalePosition(scale.ticks,v)*n+1e-10));
    if(!seen.has(index)){seen.add(index);counts[index]++}
   }
  }
@@ -177,6 +182,7 @@ function initRangeFilters(){
    area:'전용면적을 ㎡ 단위로 선택하세요.',
    budget:modeName()+' 기준으로 가격 범위를 선택하세요.',
    households:'개별 단지의 총세대수를 기준으로 합니다.',
+   subway:'단지 대표 위치에서 가장 가까운 지하철역까지의 직선거리입니다.',
    year:'연식은 '+baseYear()+'년에서 준공연도를 빼서 계산합니다.'
   }[key];
   $('lowName').textContent=year?'시작 연도':'최소';
@@ -216,6 +222,7 @@ function initRangeFilters(){
    area:rule?.exclusive?'선택한 구간의 끝값은 제외됩니다. 숫자를 직접 입력하면 양끝값을 포함합니다.':'직접 입력한 양끝값을 포함합니다. 한 단지가 여러 면적 구간에 집계될 수 있습니다.',
    budget:'1억은 10,000만원입니다. 가격대별로 눈금 간격이 다르며 한 단지가 여러 구간에 포함될 수 있습니다.',
    households:'구간마다 눈금 간격이 다릅니다. 범위를 정하면 통합 집계와 세대수 미확인 단지는 제외됩니다.',
+   subway:'서울시 역사 좌표 기준으로 1m 단위로 올림합니다. 출입구까지의 도보 거리와 다르며, 거리 미확인 단지는 조건 적용 시 제외됩니다.',
    year:'시작과 종료 연도를 모두 포함합니다. 한쪽을 비워 두면 해당 방향으로 제한이 없습니다.'
   }[key];
   const n=error?0:countRange(groups,rule);
@@ -259,7 +266,7 @@ function initRangeFilters(){
   let text=(first+index)+'년';
   if(key!=='year'){
    const lo=scaleValue(scale,index/bars.length),hi=scaleValue(scale,(index+1)/bars.length);
-   text=key==='households'?num(lo)+'~'+num(index===bars.length-1?hi:hi-1)+'세대':
+   text=key==='households'||key==='subway'?num(lo)+'~'+num(index===bars.length-1?hi:hi-1)+rangeUnits[key]:
     lo+'~'+hi+rangeUnits[key]+(index===bars.length-1?'':' 미만');
   }
   $('rangeRegion').textContent=text+' · '+num(counts[index])+'곳';
