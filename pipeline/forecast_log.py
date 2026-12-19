@@ -14,7 +14,8 @@ from auto_selection import VERSION
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / 'forecasts'
-SUPPORTED = {'lgbm-365-band-v1','comparable-lgbm-v2','TabPFN-v2-LightGBM-v3','TabPFN-v2-LightGBM-market-v4','TabPFN-v2-LightGBM-district-v5',VERSION}
+SUPPORTED = {'lgbm-365-band-v1','comparable-lgbm-v2','TabPFN-v2-LightGBM-v3','TabPFN-v2-LightGBM-market-v4',
+             'TabPFN-v2-LightGBM-district-v5','TabPFN-v2-LightGBM-auto-v6',VERSION}
 
 
 def ymd(t):
@@ -58,7 +59,8 @@ def snapshot(data, published, attempt):
         raise ValueError('Unexpected number of apartment keys')
     if meta.get('model',VERSION)!=VERSION:
         raise ValueError('Unexpected model version')
-    return dict(version=VERSION,market=meta.get('market'),tabPFN=meta.get('tabPFN'),run=meta['run'],attempt=attempt,
+    return dict(version=VERSION,market=meta.get('market'),tabPFN=meta.get('tabPFN'),training=meta.get('training'),
+                run=meta['run'],attempt=attempt,
                 published=published.isoformat(),collected=meta['updated'],
                 end=meta['last'],count=sum(len(u) for _,u in rows),rows=sorted(rows))
 
@@ -106,7 +108,7 @@ def read_prices(path,paired=False):
     for key,units in item['rows']:
         for area,band,price,*rest in units:
             pair=None
-            if paired and len(rest)==4 and item['version'] in ('TabPFN-v2-LightGBM-district-v5',VERSION):
+            if paired and len(rest)==4 and item['version']==VERSION:
                 rule=item['market']['plan'][key[0]]
                 if price!=rest[2 if rule['active']=='RW' else 3]:
                     raise ValueError('Stored forecast does not match its default')

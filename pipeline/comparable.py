@@ -3,7 +3,8 @@ import datetime as dt
 import warnings
 
 import numpy as np
-import lightgbm as lgb
+
+from training import COMPARABLE_DAYS, FIT_DAYS, MONTH_BUFFER, OLDER_WEIGHT, RECENT_DAYS, before
 
 
 def ordinal(date):
@@ -55,7 +56,7 @@ def prices_index(group, gu, days, month, value, limit):
     return table,mi
 
 
-def design(apts, history, query=(), cutoff=None, limit=365):
+def design(apts, history, query=(), cutoff=None, limit=COMPARABLE_DAYS):
     """Chronological brokered sales, followed by optional queries. Query prices unused.
 
     Each historical row is reconstructed at the beginning of its contract month.
@@ -149,9 +150,10 @@ def design(apts, history, query=(), cutoff=None, limit=365):
     return x,anchor+level,np.log(amount)-anchor-level,has_complex
 
 
-def predict(x,anchor,y,training,targets,rounds=145):
+def predict(x,anchor,y,training,targets,rounds=145,*,weights=None):
+    import lightgbm as lgb
     # Absolute error in log price downweights unusual deals.
-    ds=lgb.Dataset(x[training],label=y[training],categorical_feature=[3])
+    ds=lgb.Dataset(x[training],label=y[training],weight=weights,categorical_feature=[3])
     model=lgb.train(dict(objective='regression_l1',learning_rate=.055,num_leaves=31,
                          min_data_in_leaf=45,feature_fraction=.85,num_threads=4,verbosity=-1,
                          seed=2,deterministic=True,force_col_wise=True),ds,num_boost_round=rounds)
@@ -159,12 +161,10 @@ def predict(x,anchor,y,training,targets,rounds=145):
     return np.rint(np.exp(anchor[targets]+np.clip(residual,-.7,.7))).astype(int)
 
 
-def inputs(apts, sales, requested, cutoff, market_rows=None):
-    """Fit on 365 days preceding cutoff. No transaction on or after cutoff is read."""
-    end=dt.date.fromordinal(ordinal(cutoff))
-    def before(days):
-        return int((end-dt.timedelta(days=days)).strftime('%Y%m%d'))
-    start,fit_from=before(760),before(365)
+def inputs(apts, sales, requested, cutoff, market_rows=None, *, fit_days=FIT_DAYS, training_dates=None):
+    """Use earlier comparables for features only. Labels must precede the cutoff."""
+    start=before(cutoff,fit_days+COMPARABLE_DAYS+MONTH_BUFFER)
+    fit_from=before(cutoff,fit_days)
     history=sorted((r for r in sales if start<=r[1]<cutoff and r[3]>0 and not r[5]),
                    key=lambda r:(r[1],r[0],r[2],r[3],r[4]))
     # Construct a fresh query. Do not pass target amount, day or exact floor to the model.
@@ -174,6 +174,8 @@ def inputs(apts, sales, requested, cutoff, market_rows=None):
     train=np.flatnonzero(known[:n] & np.array([r[1]>=fit_from for r in history]))
     if len(train)<10000 or not known[n:].all():
         raise ValueError('Insufficient prior sales for training or prediction')
+    if training_dates is not None:
+        training_dates.extend(history[i][1] for i in train)
     if market_rows is not None:
         # Historical comparable rows are evaluated on the first day of their month.
         market_rows.extend((history[i][0],history[i][2],history[i][1]//100*100+1) for i in train)
@@ -181,6 +183,11 @@ def inputs(apts, sales, requested, cutoff, market_rows=None):
     return x,anchor,y,train,np.arange(n,len(x))
 
 
+def training_weights(dates,cutoff):
+    return np.where(np.asarray(dates)>=before(cutoff,RECENT_DAYS),1.,OLDER_WEIGHT)
+
+
 def forecast(apts, sales, requested, cutoff):
-    data=inputs(apts,sales,requested,cutoff)
-    return predict(*data).tolist(),len(data[3])
+    dates=[]
+    data=inputs(apts,sales,requested,cutoff,training_dates=dates)
+    return predict(*data,weights=training_weights(dates,cutoff)).tolist(),len(data[3])

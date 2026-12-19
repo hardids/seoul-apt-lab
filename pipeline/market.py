@@ -8,11 +8,9 @@ import re
 import time
 from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup
-import openpyxl
-from pypdf import PdfReader
 import requests
-import xlrd
+
+from training import before
 
 ROOT=Path(__file__).resolve().parent.parent
 BOK='https://www.bok.or.kr'
@@ -26,6 +24,7 @@ def ymd(date):
 
 def parse_rents(blob,gu,first,last):
     """The workbook uses continuation rows for the same unit across years."""
+    import xlrd
     sheet=xlrd.open_workbook(file_contents=blob,on_demand=True).sheet_by_index(0)
     if sheet.row_values(0)[1:6]!=['지번','전용면적','계약일','계약기간','보증금']:
         raise ValueError(f'{gu}: unexpected rent workbook')
@@ -44,12 +43,14 @@ def parse_rents(blob,gu,first,last):
             if not first<=d<=last or price<=0 or not 0<prev[4]<1500:
                 raise ValueError(f'{gu}: invalid rent observation')
             rows.append([*prev,d,price])
-    if len(rows)<100 or len({r[5]//100 for r in rows})<12:
+    if (len(rows)<100 or len({r[5]//100 for r in rows})<12
+            or min(r[5] for r in rows)>before(first,-31)):
         raise ValueError(f'{gu}: incomplete jeonse workbook')
     return rows
 
 
 def rate_links(html):
+    from bs4 import BeautifulSoup
     result={}
     for li in BeautifulSoup(html,'html.parser').select('li.bbsRowCls'):
         title=li.select_one('a.title')
@@ -65,6 +66,7 @@ def rate_links(html):
 
 
 def rate_value(blob,ym):
+    from pypdf import PdfReader
     # Table I, deposit banks, loans newly originated. Last level precedes MoM delta.
     doc=PdfReader(BytesIO(blob))
     for page in list(doc.pages)[:4]:
@@ -92,6 +94,7 @@ def release_calendar(data):
 
 
 def parse_weekly(blob,calendar,districts):
+    import openpyxl
     workbook=openpyxl.load_workbook(BytesIO(blob),read_only=True,data_only=True)
     try:
         rows=workbook['매매지수'].iter_rows(values_only=True)
@@ -128,6 +131,7 @@ def fetch(session,url,params=None):
 
 
 def macro(session,districts,seed):
+    from bs4 import BeautifulSoup
     releases=rate_links(fetch(session,BOK+'/portal/singl/newsData/listCont.do',
         dict(menuNo=201263,searchKwd='금융기관 가중평균금리',pageUnit=50,pageIndex=1,searchCnd=1)))
     prior={r[0]:r for r in seed.get('rates',[])}

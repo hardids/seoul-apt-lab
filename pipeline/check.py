@@ -7,7 +7,8 @@ from district_selection import load_plan
 from auto_selection import select_defaults
 from forecast_log import evaluate
 from unit_types import build_unit_types, publication_report
-from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS
+from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS,CONTEXT_WEIGHTS,RECENT_POOL
+from training import FIT_DAYS,RECENT_DAYS,OLDER_WEIGHT,HISTORY_DAYS,HOLDOUT_OFFSET,before
 
 out = ROOT / '_site'
 data = read_gzip(out/'prices.bin')
@@ -28,7 +29,24 @@ assert max(r[1] for r in live) == meta['latest'] % 1000000
 assert all(meta['first'] % 1000000 <= r[1] <= meta['last'] % 1000000 and r[4]>0 for r in live)
 assert len(est) == meta['estimates'] and meta['mapped'] >= len(est)*.85
 assert sum(not r[6] and r[3]>0 for r in live) == meta['eligibleRecent']
-assert meta['model']==VERSION and 10000<=data['count']==meta['trained']<=meta['eligibleRecent']
+training=meta['training']
+current,test,old=(training[k] for k in ('serving','validation','baseline'))
+assert meta['model']==VERSION and 10000<=data['count']==meta['trained']==current['trained']
+assert training['historyDays']==HISTORY_DAYS and training['recentDays']==RECENT_DAYS
+assert training['olderWeight']==OLDER_WEIGHT and meta['historyFirst']==before(meta['last'],HISTORY_DAYS-1)
+assert 0<current['recent']<=meta['eligibleRecent'] and 0<current['older']<=meta['older']
+assert current['last']==meta['last'] and test['last']==old['last']==before(meta['validation'][0],1)
+assert meta['validation']==[before(meta['last'],HOLDOUT_OFFSET),before(meta['last'],30),test['trained']]
+assert old['trained']==old['recent']==test['recent'] and old['older']==0 and old['tabSamples']==CONTEXT
+assert old['days']==RECENT_DAYS and old['first']==before(old['last'],RECENT_DAYS-1)
+assert all(0<v<100 for v in old['componentMAPE'].values())
+for fit in (current,test):
+    assert fit['days']==FIT_DAYS and fit['first']==before(fit['last'],FIT_DAYS-1)
+    assert fit['trained']==fit['recent']+fit['older'] and fit['older']>=CONTEXT
+    assert fit['recent']>=RECENT_POOL+CONTEXT and fit['tabSamples']==CONTEXT*len(CONTEXT_WEIGHTS)
+tab=meta['tabPFN']
+assert tab['pool']==current['trained'] and tab['recentPool']==RECENT_POOL and tab['samples']==current['tabSamples']
+assert tab['contexts']==len(CONTEXT_WEIGHTS) and tab['contextWeights']==list(CONTEXT_WEIGHTS)
 assert 0<meta['mape'] and meta['older']>0
 assert meta['componentMAPE']['blend']==meta['mape']
 assert all(0<v<100 for v in meta['componentMAPE'].values())

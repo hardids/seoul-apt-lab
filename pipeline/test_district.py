@@ -41,7 +41,7 @@ class DistrictTest(unittest.TestCase):
     def test_district_prices_and_reuse(self):
         plan={'A':dict(active='JRW',best='JRW'),'B':dict(active=BASE,best='')}
         fake=(np.zeros((4,112)),None,None,np.arange(1),np.arange(1,4))
-        def answer(x,*rest):
+        def answer(x,*rest,weights=None):
             return np.arange(3)+x.shape[1]
         with patch('blend.predict',side_effect=answer) as mocked:
             active,base,trial=district_prices(fake,np.ones((4,11)),['B','A','A'],plan,False)

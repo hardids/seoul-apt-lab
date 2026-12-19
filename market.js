@@ -91,7 +91,7 @@ function coverage(d,p){
 }
 function autoReport(gu){
  const m=D.meta.market,p=m.selection,s=m.plan[gu];
- const rules='<details class="autoRules"><summary>자동 전환 기준</summary><p>같은 단지·면적·층 구간의 계약일 직전 두 예측을 비교합니다. 최근 '+p.days+'일 중 계약 후 '+p.lag+'일 이상 지난 지상층 중개거래만 사용합니다. 해제된 거래는 제외합니다.</p>'+
+ const rules='<details class="autoRules"><summary>자동 전환 기준</summary><p>현재 학습 방식으로 계산한 예측 중 같은 단지·면적·층 구간의 계약일 직전 두 가격을 비교합니다. 최근 '+p.days+'일 중 계약 후 '+p.lag+'일 이상 지난 지상층 중개거래만 사용합니다. 해제된 거래는 제외합니다.</p>'+
    '<p>구별 '+p.minTrades+'건, '+p.minComplexes+'개 단지, 거래가 있는 '+p.minWeeks+'주 이상이면 계약 주 단위로 '+num(p.draws)+'회 재표본 추출합니다. 두 모델의 평균 절대오차율 차이에서 가운데 '+p.confidence+'% 범위가 0을 벗어나면 오차가 낮은 쪽을 기본으로 씁니다. 우열이 불분명하면 현재 모델을 유지하고, 표본이 부족하면 서울 공통 모델을 씁니다.</p></details>';
  const period='<p class="autoPeriod">계약일 '+fullDay(p.start)+' ~ '+fullDay(p.end)+'<br>'+fullDay(p.asof)+' 집계 · 실제 공개 가격 기준</p>';
  if(!s){

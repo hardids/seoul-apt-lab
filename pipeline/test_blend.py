@@ -2,7 +2,7 @@ from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch,MagicMock
 
 import numpy as np
 
@@ -12,13 +12,25 @@ from test_forecast_log import sample
 
 
 class TestBlend(unittest.TestCase):
-    def test_recent_context_only(self):
-        sample_ids=blend.context(np.arange(0,24000,2))
+    def test_disjoint_contexts(self):
+        train=np.arange(0,24000,2)
+        sample_ids,middle,older=blend.contexts(train,10000)
         self.assertEqual(len(set(sample_ids)),800)
         self.assertEqual((sample_ids[0],sample_ids[-1]),(8000,23998))
-        self.assertTrue(np.all(np.diff(sample_ids)>0))
+        self.assertEqual((middle[0],middle[-1]),(4000,7998))
+        self.assertEqual((older[0],older[-1]),(0,3998))
+        joined=np.concatenate((older,middle,sample_ids))
+        self.assertTrue(np.all(np.diff(joined)>0))
+        self.assertTrue(np.isin(joined,train).all())
+        self.assertEqual(len(joined),2400)
+        np.testing.assert_array_equal(sample_ids,train[-8000:][np.linspace(0,7999,800,dtype=int)])
         with self.assertRaises(ValueError):
             blend.context(np.arange(50))
+        for invalid in (8200,11999):
+            with self.assertRaises(ValueError):
+                blend.contexts(train,invalid)
+        with self.assertRaises(ValueError):
+            blend.contexts(train[::-1],10000)
 
     def test_incomplete_or_bad_components(self):
         for bad in ([0],[-1],[10,20]):
@@ -48,13 +60,19 @@ class TestBlend(unittest.TestCase):
                 blend.verified(path)
 
     def test_query_labels_excluded(self):
-        data=np.arange(1400*112,dtype=np.float32).reshape(1400,112)
-        target=np.zeros(1400)
-        target[800:]=100
-        with patch('blend.checkpoint'),patch('blend.verified'),patch('tabpfn.TabPFNRegressor') as cls:
-            estimator=cls.return_value
-            estimator.predict.side_effect=lambda rows,output_type:np.zeros(len(rows))
-            prices=blend.tab_prices(data,np.full(1400,np.log(100)),target,np.arange(800),np.arange(800,1400))
-            self.assertEqual(estimator.predict.call_count,2)
-            self.assertTrue(np.all(estimator.fit.call_args.args[1]==0))
-            self.assertTrue(np.all(prices==100))
+        data=np.arange(12600*112,dtype=np.float32).reshape(12600,112)
+        target=np.zeros(12600)
+        target[12000:]=100
+        models=[MagicMock() for _ in range(3)]
+        for model,value in zip(models,[.1,0.,-.1]):
+            model.predict.side_effect=lambda rows,output_type,v=value:np.full(len(rows),v)
+        tab=MagicMock()
+        tab.TabPFNRegressor.side_effect=models
+        with patch('blend.checkpoint'),patch('blend.verified'),patch.dict('sys.modules',{'tabpfn':tab,'torch':MagicMock()}):
+            prices=blend.tab_prices(data,np.full(len(data),np.log(10000)),target,np.arange(12000),
+                                    np.arange(12000,12600),recent=10000)
+            for model in models:
+                self.assertEqual(model.predict.call_count,2)
+                self.assertEqual(model.fit.call_args.args[0].shape,(800,12))
+                self.assertTrue(np.all(model.fit.call_args.args[1]==0))
+            self.assertTrue(np.all(prices==round(10000*np.exp(.03))))

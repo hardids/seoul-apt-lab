@@ -55,6 +55,17 @@ class TestForward(unittest.TestCase):
         self.assertEqual(evaluate([A],sales,self.store)['matches'],
                          [[0,20261218,95000],[1,20261219,103000]])
 
+    def test_v6_counts_for_public_error_only(self):
+        old=snapshot(sample(),dt.datetime(2026,12,18,23,tzinfo=KST),1)
+        old['version']='TabPFN-v2-LightGBM-auto-v6'
+        old['rows'][0][1][0].extend([100000,100000,100000,99000])
+        old['market']={'plan':{A[0]:dict(active='RW',best='J')}}
+        write_snapshot(old,self.store)
+        evidence=[]
+        audit=evaluate([A],[[0,20261219,84.95,6,100000,0]],self.store,evidence)
+        self.assertEqual(audit['summary']['n'],1)
+        self.assertEqual(evidence,[])
+
     def test_corrected_cancelled_and_repeated(self):
         self.publish('2026-12-18T10:00:00+09:00')
         sale=[0,20261219,84.95,5,100000,0]

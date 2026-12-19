@@ -9,7 +9,8 @@ from pathlib import Path
 import shutil
 from statistics import median
 
-from blend import ensemble,WEIGHT,CONTEXT,POOL,CHECKSUM,MARKET_GROUPS
+from blend import ensemble,WEIGHT,CONTEXT,RECENT_POOL,CONTEXT_WEIGHTS,CHECKSUM,MARKET_GROUPS
+from training import RECENT_DAYS,HISTORY_DAYS,HOLDOUT_OFFSET,OLDER_WEIGHT,before
 from signals import Signals
 from district_selection import BASE,load_plan
 from auto_selection import select_defaults
@@ -49,7 +50,7 @@ def prepare(base, records):
 
 
 def estimate(apts, live, older, asof, rents, macro, plan, selection):
-    """Fit on recent examples and use older sales only for their reference prices."""
+    """Use an extended training history without expanding the map's display window."""
     # Do not publish historical-only buildings or alter the IDs used in the map.
     catalog=apts.copy()
     ids={tuple(v):i for i,v in enumerate(catalog)}
@@ -69,25 +70,34 @@ def estimate(apts, live, older, asof, rents, macro, plan, selection):
     # The live choice can use contracts in that period, so never backfill it here.
     holdout={gu:dict(active=BASE) for gu in plan}
     # Match v1's eligibility. Hide the whole test window, including its first day.
-    first=int((day(asof)-dt.timedelta(days=59)).strftime('%Y%m%d'))
-    last=int((day(asof)-dt.timedelta(days=30)).strftime('%Y%m%d'))
+    first=before(asof,HOLDOUT_OFFSET)
+    last=before(asof,30)
     known={r[0] for r in recent if r[1]<first}
     test=[r for r in recent if first<=r[1]<=last and r[0] in known]
     if len(test)<100:
         raise ValueError('Insufficient holdout')
-    results,light,tab,trained,uniform,reference=ensemble(
-        catalog,history,[(r[0],r[2],band(r[3])) for r in test],first,signals,holdout,compare=True)
+    queries=[(r[0],r[2],band(r[3])) for r in test]
+    def mape(prices):
+        return round(100*sum(abs(r[4]-p)/r[4] for p,r in zip(prices,test,strict=True))/len(test),4)
+    # Rebuild the one-year reference with its own index and contexts. Never
+    # select training windows or weights from the held-out contract prices.
+    old,old_light,old_tab,baseline,_,_=ensemble(
+        catalog,history,queries,first,signals,holdout,compare=True,baseline=True)
+    baseline['componentMAPE']=dict(lightGBM=mape(old_light),tabPFN=mape(old_tab),blend=mape(old))
+    results,light,tab,validation,uniform,reference=ensemble(
+        catalog,history,queries,first,signals,holdout,compare=True)
     errors=[abs(r[4]-p) for r,p in zip(test,results)]
     score=[len(test),round(median(errors)),round(sum(errors)/len(errors))]
-    def mape(prices):
-        return round(100*sum(abs(r[4]-p)/r[4] for p,r in zip(prices,test))/len(test),4)
     comparison=dict(lightGBM=mape(light),tabPFN=mape(tab),blend=mape(results),uniform=mape(uniform),previous=mape(reference))
+    print('Same-holdout MAPE, baseline vs extended:',baseline['componentMAPE'],comparison,flush=True)
 
     buckets=defaultdict(list)
     for r in recent:
         buckets[(r[0],r[2],band(r[3]))].append(r)
     cutoff=int((day(asof)+dt.timedelta(days=1)).strftime('%Y%m%d'))
-    predictions,light,tab,count,uniform,trial=ensemble(catalog,history,list(buckets),cutoff,signals,plan)
+    predictions,light,tab,serving,uniform,trial=ensemble(catalog,history,list(buckets),cutoff,signals,plan)
+    training=dict(serving=serving,validation=validation,baseline=baseline,historyDays=HISTORY_DAYS,
+                  recentDays=RECENT_DAYS,olderWeight=OLDER_WEIGHT)
     market=signals.summary(cutoff)
     ratios=defaultdict(dict)
     for gid,area,b in buckets:
@@ -106,7 +116,7 @@ def estimate(apts, live, older, asof, rents, macro, plan, selection):
         units.sort(key=lambda r:(r[0],r[1]))
     if len(estimates)<2000 or sum(u[2] for units in estimates.values() for u in units)!=len(recent):
         raise ValueError('Incomplete prediction coverage')
-    return estimates,count,score,[first,last,trained],comparison,len(recent),market,ratios
+    return estimates,training,score,[first,last,validation['trained']],comparison,len(recent),market,ratios
 
 
 def build(window, dest):
@@ -114,9 +124,9 @@ def build(window, dest):
     base=read_gzip(ROOT/'prices.bin')
     if len(meta['counts'])!=25 or sum(meta['counts'].values())!=len(records) or len(records)!=meta['total']:
         raise ValueError('Partial source')
-    if day(meta['last'])-day(meta['first'])!=dt.timedelta(days=364):
+    if day(meta['last'])-day(meta['first'])!=dt.timedelta(days=RECENT_DAYS-1):
         raise ValueError('Wrong time interval')
-    if (day(meta['last'])-day(meta['historyFirst'])!=dt.timedelta(days=819)
+    if (day(meta['last'])-day(meta['historyFirst'])!=dt.timedelta(days=HISTORY_DAYS-1)
             or not len(older)==meta['older'] or {r[0] for r in older}!=set(meta['counts'])
             or any(not meta['historyFirst']<=r[5]<meta['first'] or r[7]<=0 or r[9] for r in older)):
         raise ValueError('Invalid reference history')
@@ -129,13 +139,16 @@ def build(window, dest):
     audit=evaluate(base['apts'],live,evidence=evidence)
     published=json.loads((ROOT/'last-published.json').read_text(encoding='utf8'))
     plan,selection=select_defaults(load_plan(),evidence,meta['last'],published)
-    est,count,score,validation,comparison,recent,market,ratios=estimate(
+    est,training,score,validation,comparison,recent,market,ratios=estimate(
         base['apts'],live,older,meta['last'],rents,macro,plan,selection)
+    count=training['serving']['trained']
     meta.update(run=os.getenv('GITHUB_RUN_ID','local'),attempt=int(os.getenv('GITHUB_RUN_ATTEMPT','1')),
                 forward=audit['summary'],trained=count,estimates=len(est),mapped=sum(bool(base['coords'][i]) for i in est),
                 model=VERSION,validation=validation,score=score,mape=comparison['blend'],eligibleRecent=recent,
-                market=market,componentMAPE=comparison,tabPFN=dict(version='v2',weight=WEIGHT,context=CONTEXT,
-                    pool=POOL,sha256=CHECKSUM,prices=sum(map(len,est.values()))),
+                market=market,componentMAPE=comparison,training=training,
+                tabPFN=dict(version='v2',weight=WEIGHT,context=CONTEXT,contexts=len(CONTEXT_WEIGHTS),
+                    pool=count,recentPool=RECENT_POOL,samples=training['serving']['tabSamples'],
+                    contextWeights=list(CONTEXT_WEIGHTS),sha256=CHECKSUM,prices=sum(map(len,est.values()))),
                 complexes=len({r[0] for r in live}))
     # The original TabPFN backtest is deliberately not backfilled with fitted prices.
     base.update(live=[[i,d%1000000,a,f,p,None,direct] for i,d,a,f,p,direct in live],

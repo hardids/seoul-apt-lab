@@ -7,7 +7,7 @@ from district_selection import BASE
 
 POLICY=dict(days=365,lag=30,minTrades=100,minComplexes=10,minWeeks=8,
             draws=10000,confidence=95,seed=20261219)
-VERSION='TabPFN-v2-LightGBM-auto-v6'
+VERSION='TabPFN-v2-LightGBM-auto-v7'
 
 
 def as_date(n):

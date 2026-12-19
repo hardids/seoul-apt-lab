@@ -9,6 +9,8 @@ from pathlib import Path
 
 import xlrd
 
+from training import HISTORY_DAYS, RECENT_DAYS, FIT_DAYS, before
+
 KST = dt.timezone(dt.timedelta(hours=9))
 URL = 'https://land.seoul.go.kr/land/rtms/getRtmsTransactionList.do'
 HEADERS = ['시군구','번지','건물명','계약일','거래금액(만원)','건물전용면적(㎡)','층','계약해제일','건축년도','거래유형']
@@ -63,10 +65,10 @@ def download(code, gu, first, last, session, display_first=None):
 
 def collect(output):
     today = dt.datetime.now(KST).date()
-    first = int((today - dt.timedelta(days=364)).strftime('%Y%m%d'))
-    # One year of examples, their prior-year comparables, month boundary and holdout.
-    history_first = int((today - dt.timedelta(days=819)).strftime('%Y%m%d'))
     last = int(today.strftime('%Y%m%d'))
+    first = before(last, RECENT_DAYS-1)
+    history_first = before(last, HISTORY_DAYS-1)
+    fit_first = before(last, FIT_DAYS-1)
     with gzip.open('prices.bin', 'rt', encoding='utf8') as f:
         base = json.load(f)
     districts = {f['properties']['SIG_CD']: f['properties']['SIG_KOR_NM']
@@ -80,13 +82,15 @@ def collect(output):
             rows, cancelled = download(code, gu, history_first, last, session, first)
             current = [r for r in rows if r[5]>=first]
             past = [r for r in rows if r[5]<first and r[7]>0 and not r[9]]
-            if any(len(part)<50 or len({r[5]//100 for r in part})<10 for part in (current,past)):
+            parts = (current, [r for r in past if r[5]>=fit_first], [r for r in past if r[5]<fit_first])
+            if (any(len(part)<50 or len({r[5]//100 for r in part})<10 for part in parts)
+                    or min(r[5] for r in past)>before(history_first,-31)):
                 raise ValueError(f'{gu} incomplete training or display window')
             counts[gu] = len(current)
             records.extend(current)
             older.extend(past)
             excluded += cancelled
-            print(f'{gu} {len(current):,} (cancelled {cancelled:,}), older references {len(past):,}', flush=True)
+            print(f'{gu} {len(current):,} (cancelled {cancelled:,}), earlier sales {len(past):,}', flush=True)
             time.sleep(4)
     latest = max(r[5] for r in records)
     if latest < int((today - dt.timedelta(days=14)).strftime('%Y%m%d')) or len(records)<15000:

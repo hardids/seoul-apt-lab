@@ -3,7 +3,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from comparable import design,forecast
+from comparable import design,forecast,inputs,training_weights
+from training import before,HISTORY_DAYS,HOLDOUT_OFFSET
 
 APTS=[['A','West','I','1',2002],['B','East','II','2',2020]]
 SALES=[[0,20240107,84.92,7,89000,0],[1,20240121,59.98,8,98000,0],
@@ -12,6 +13,26 @@ SALES=[[0,20240107,84.92,7,89000,0],[1,20240121,59.98,8,98000,0],
 
 
 class TestComparables(unittest.TestCase):
+    def test_expanded_window_and_label_cutoffs(self):
+        cutoff=20260315
+        def sale(age):
+            return [0,before(cutoff,age),84.92,7,89000,0]
+        sales=[sale(i) for i in (1126,1125,820,731,730,366,365,90,0,-1)]
+        sales+=[sale(1)]*10000+[sale(10)[:5]+[1],sale(20)[:3]+[-1,90000,0]]
+        dates=[]
+        with patch('comparable.design',wraps=design) as called:
+            data=inputs(APTS,sales,[(0,84.92,1)],cutoff,training_dates=dates)
+        history=called.call_args.args[1]
+        self.assertEqual(history[0],sale(1125))
+        self.assertEqual(len(history),10007)
+        self.assertEqual(dates,[sale(i)[1] for i in (730,366,365,90)]+[sale(1)[1]]*10000)
+        np.testing.assert_allclose(training_weights(dates,cutoff)[:4],[.4,.4,1,1])
+        self.assertTrue(max(data[3])<min(data[4]))
+        baseline=[]
+        inputs(APTS,sales,[(0,84.92,1)],cutoff,fit_days=365,training_dates=baseline)
+        self.assertEqual(baseline,dates[2:])
+        self.assertEqual(before(before(20260301,HOLDOUT_OFFSET),1125),before(20260301,HISTORY_DAYS-1))
+
     def test_month_cutoff_and_band_only(self):
         # A historical sample should have the same features as a live request
         # issued before the first sale of its month, even if its exact floor differs.

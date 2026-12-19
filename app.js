@@ -122,9 +122,30 @@ function stamp(){
  const stale=Date.now()-Date.parse(m.updated)>36*3600000;
  return '<button class="sync'+(stale?' stale':'')+'" data-updates="1"><b></b>'+(stale?'갱신 지연 · ':'')+time+' 갱신 · 최신 계약 '+fullDay(m.latest).slice(5)+icon('info')+'</button>'
 }
+function trainingInfo(m){
+ const t=m.training,p=m.tabPFN;
+ if(!t)return '<p>LightGBM 학습 '+num(m.trained)+'건 · TabPFN 참조 '+num(p.context)+'건</p>';
+ const s=t.serving;
+ return '<h3>지도용 모델 학습 범위</h3><p>'+fullDay(s.first)+' – '+fullDay(s.last)+' · '+num(s.days)+'일</p>'+
+  '<div class="box"><small>LightGBM 학습 거래</small><strong class="hero blue">'+num(s.trained)+'건</strong>'+
+  '<div class="modelParts"><div><span>최근 '+t.recentDays+'일</span><b>'+num(s.recent)+'건</b></div>'+
+  '<div><span>이전 '+(s.days-t.recentDays)+'일 · 가중치 '+num(100*t.olderWeight)+'%</span><b>'+num(s.older)+'건</b></div>'+
+  '<div><span>TabPFN 참조 거래</span><b>'+num(p.samples)+'건</b></div></div></div>'+
+  '<p>같은 단지에 앞선 거래가 있는 지상층 중개거래를 사용합니다. TabPFN은 최근 '+num(p.recentPool)+'건, 최근 1년의 나머지 거래, 그 이전 1년에서 각각 '+num(p.context)+'건을 고릅니다. 세 번의 예측에 각각 '+p.contextWeights.map(w=>num(100*w)+'%').join(' · ')+'의 비중을 둡니다.</p>';
+}
+function trainingComparison(m){
+ if(!m.training)return '';
+ const a=m.training.baseline,b=m.training.validation;
+ const line=(name,old,current)=>'<div><span>'+name+'</span><b>'+old+' → '+current+'</b></div>';
+ return '<h3>학습 범위 확대 전후</h3><p>같은 '+num(m.score[0])+'건을 두 설정으로 검증했습니다. 평균 절대오차율은 낮을수록 좋습니다.</p>'+
+  '<div class="box"><small>'+a.days+'일 학습 → '+b.days+'일 학습</small><div class="modelParts">'+
+  line('LightGBM 학습',num(a.trained)+'건',num(b.trained)+'건')+line('TabPFN 참조',num(a.tabSamples)+'건',num(b.tabSamples)+'건')+
+  [['lightGBM','LightGBM'],['tabPFN','TabPFN'],['blend','혼합 모델']].map(([k,name])=>
+   line(name+' 오차율',a.componentMAPE[k].toFixed(4)+'%',m.componentMAPE[k].toFixed(4)+'%')).join('')+'</div></div>';
+}
 function details(){
  let m=D.meta;
- modal('데이터 갱신 내역','<h3>서울 25개 구 · 매일 오전 7시 17분 수집 예정</h3><p>최근 수집 '+m.updated.slice(0,16).replace('T',' ')+' (한국시간)<br>계약 기간 '+spanLabel()+'<br>가장 최근 계약일 '+fullDay(m.latest)+'</p><div class="box"><small>계약 해제 '+num(m.cancelled)+'건 제외</small><strong class="hero blue">'+num(m.total)+'건</strong><p>모델 학습 '+num(m.trained)+'건 · 추정 '+num(m.estimates)+'곳<br>지도 표시 '+num(m.mapped)+'곳 · 위치 미확인 단지는 검색으로 조회</p></div><p>매일 820일치를 조회해 최근 365일 거래를 표시합니다. 이전 거래는 학습과 검증에 쓸 비교 사례로 활용합니다. 새 자료의 검증 또는 배포에 실패하면 직전 데이터를 유지합니다. 실제 배포 시각은 달라질 수 있습니다.</p><h3>자치구별 유효 거래</h3><div class="details">'+Object.entries(m.counts).sort().map(([g,n])=>'<div><small>'+esc(g)+'</small><b>'+num(n)+'건</b></div>').join('')+'</div>')
+ modal('데이터 갱신 내역','<h3>서울 25개 구 · 매일 오전 7시 17분 수집 예정</h3><p>최근 수집 '+m.updated.slice(0,16).replace('T',' ')+' (한국시간)<br>계약 기간 '+spanLabel()+'<br>가장 최근 계약일 '+fullDay(m.latest)+'</p><div class="box"><small>계약 해제 '+num(m.cancelled)+'건 제외</small><strong class="hero blue">'+num(m.total)+'건</strong><p>추정 '+num(m.estimates)+'곳<br>지도 표시 '+num(m.mapped)+'곳 · 위치 미확인 단지는 검색으로 조회</p></div>'+trainingInfo(m)+'<p>매일 '+num(m.training?.historyDays||820)+'일치를 수집해 최근 365일 거래를 표시합니다. 학습 기간보다 앞선 거래는 비교 사례로 사용합니다. 새 자료의 검증 또는 배포에 실패하면 직전 데이터를 유지합니다. 실제 배포 시각은 달라질 수 있습니다.</p><h3>자치구별 유효 거래</h3><div class="details">'+Object.entries(m.counts).sort().map(([g,n])=>'<div><small>'+esc(g)+'</small><b>'+num(n)+'건</b></div>').join('')+'</div>')
 }
 function liveTable(rows){
  return '<table><thead><tr><th>계약일</th><th>전용㎡ · 타입</th><th>층</th><th>실거래가</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+date(r[1]).slice(2)+(r[6]?'*':'')+'</td>'+typeCell(r[0],r[2])+'<td>'+r[3]+'</td><td>'+money(r[4])+'</td></tr>').join('')+'</tbody></table><p class="meta">* 직거래 · 단위 원</p>'
@@ -173,10 +194,10 @@ function decStats(){
  modal('예측 성과',
   '<h2>서울 공통 모델 검증</h2><p>'+mixLabel()+'<br>추가 반영 · '+marketLabel()+'<br>서울 전체 · '+fullDay(from)+' ~ '+fullDay(to)+' · 지상층 중개거래</p>'+
   '<div class="box"><small>평균 절대오차율</small><strong class="hero blue">'+D.meta.mape.toFixed(3)+'%</strong>'+
-  '<p>평균 절대오차 '+num(D.score[2])+'만원 · 중앙값 '+num(D.score[1])+'만원<br>평가 '+num(D.score[0])+'건 · 학습 '+num(n)+'건</p>'+
+  '<p>평균 절대오차 '+num(D.score[2])+'만원 · 중앙값 '+num(D.score[1])+'만원<br>평가 '+num(D.score[0])+'건 · LightGBM 학습 '+num(n)+'건</p>'+
   '<div class="modelParts"><div><span>외부 지표 추가 전</span><b>'+err.previous.toFixed(3)+'%</b></div><div><span>LightGBM 단독 오차율</span><b>'+err.lightGBM.toFixed(3)+'%</b></div><div><span>TabPFN v2 단독 오차율</span><b>'+err.tabPFN.toFixed(3)+'%</b></div></div></div>'+
-  '<p>수집일 59~30일 전 거래를 따로 떼어 두고, 그보다 앞서 거래된 단지를 평가했습니다. 지도용 모델은 최근 365일 중 단지 내 비교 사례가 있는 거래로 다시 학습합니다.</p>'+
-  '<button class="primary" id="districtReport">자치구별 조합 검증 보기</button><h3>12개월 모델 비교</h3><p>2025년 11월~2026년 10월 · 동일 거래 48,428건<br>평균 절대오차율은 낮을수록 좋습니다.</p>'+
+  '<p>수집일 59~30일 전 거래를 따로 떼어 두고, 그보다 앞서 거래된 단지를 평가했습니다. 지도용 모델은 수집일까지의 거래로 다시 학습합니다.</p>'+trainingComparison(D.meta)+
+  '<button class="primary" id="districtReport">자치구별 조합 검증 보기</button><h3>학습 확대 전 12개월 연구</h3><p>2025년 11월~2026년 10월 · 동일 거래 48,428건<br>평균 절대오차율은 낮을수록 좋습니다.</p>'+
   '<div class="box">'+comparison.map(([name,value],i)=>'<div style="display:flex;justify-content:space-between;line-height:2" class="'+(i===0?'blue':'')+'"><span>'+name+'</span><b>'+value.toFixed(4)+'%</b></div>').join('')+'</div>'+
   '<p>각 지표는 이전 혼합 모델에 하나씩 추가해 비교했습니다. 서울 공통 모델에는 '+marketLabel()+'를 반영합니다. 과거 자료의 신고 시차를 모두 복원할 수 없어 실제 계약 전 예측 성과와 구분합니다.</p>'+
   '<p><a href="https://github.com/hardids/seoul-apt-lab/blob/main/validation.md" target="_blank" rel="noopener">월별·자치구별 비교 결과 보기 ↗</a></p>'+
@@ -186,7 +207,7 @@ function decStats(){
 }
 
 
-function guide(){return '<h3>'+fullDay(D.meta.last)+' 추정가</h3><p>'+spanLabel()+' 지상층 중개거래로 학습한 모델입니다. 같은 단지의 비슷한 면적 거래를 기준으로 지역별 시세 변동과 층 구간을 반영합니다. 서울 공통 모델은 '+marketLabel()+'를 사용합니다. 구별로 계약 전 예측 성과를 확인해 기본 모델을 자동 선택합니다. 매일 두 모델의 예측을 계산한 뒤 '+mixLabel()+'로 합산합니다. TabPFN은 최근 '+num(D.meta.tabPFN.pool)+'건 중 '+num(D.meta.tabPFN.context)+'건을 참조합니다. <a href="tabpfn-LICENSE.txt" target="_blank" rel="noopener">Built with PriorLabs-TabPFN</a> 예산과 면적 조건을 만족하는 조합 중 거래가 가장 많았던 전용면적과 층 구간을 표시하며, 동률이면 최근 계약을 우선합니다. 신고 시차로 최근 거래는 추후 수정될 수 있습니다.</p><h3>단지 위치와 상세 정보</h3><p>지도 핀은 <a target="_blank" rel="noopener" href="https://data.seoul.go.kr/dataList/OA-15818/S/1/datasetView.do">서울시 공동주택 아파트 정보</a> 또는 <a target="_blank" rel="noopener" href="https://github.com/gisman/geocoder-kr">geocoder-kr</a>의 단지·지번 대표점입니다. 추가 25곳은 <a href="https://heyzip.kr/" target="_blank" rel="noopener">헤이집</a>에 공개된 해당 지번의 건물 좌표와 대조했습니다. 개별 동의 위치와 다를 수 있습니다. 이름과 주소를 대조한 단지에 한해 서울시 공개 단지 정보를 추가했습니다. 지도의 +숫자는 겹쳐 있는 주변 단지 수입니다.</p>'}
+function guide(){return '<h3>'+fullDay(D.meta.last)+' 추정가</h3><p>최근 '+num(D.meta.training?.serving.days||365)+'일의 지상층 중개거래로 학습한 모델입니다. 같은 단지의 비슷한 면적 거래를 기준으로 지역별 시세 변동과 층 구간을 반영합니다. 서울 공통 모델은 '+marketLabel()+'를 사용합니다. 구별로 계약 전 예측 성과를 확인해 기본 모델을 자동 선택합니다. 매일 두 모델의 예측을 계산한 뒤 '+mixLabel()+'로 합산합니다. <a href="tabpfn-LICENSE.txt" target="_blank" rel="noopener">Built with PriorLabs-TabPFN</a> 예산과 면적 조건을 만족하는 조합 중 거래가 가장 많았던 전용면적과 층 구간을 표시하며, 동률이면 최근 계약을 우선합니다. 신고 시차로 최근 거래는 추후 수정될 수 있습니다.</p>'+trainingInfo(D.meta)+'<h3>단지 위치와 상세 정보</h3><p>지도 핀은 <a target="_blank" rel="noopener" href="https://data.seoul.go.kr/dataList/OA-15818/S/1/datasetView.do">서울시 공동주택 아파트 정보</a> 또는 <a target="_blank" rel="noopener" href="https://github.com/gisman/geocoder-kr">geocoder-kr</a>의 단지·지번 대표점입니다. 추가 25곳은 <a href="https://heyzip.kr/" target="_blank" rel="noopener">헤이집</a>에 공개된 해당 지번의 건물 좌표와 대조했습니다. 개별 동의 위치와 다를 수 있습니다. 이름과 주소를 대조한 단지에 한해 서울시 공개 단지 정보를 추가했습니다. 지도의 +숫자는 겹쳐 있는 주변 단지 수입니다.</p>'}
 
 
 function chart(a){
@@ -274,7 +295,7 @@ function info(){
 }
 function reset(){clearFilters();districtMode=false;model=6;render();overview()}
 async function init(){
- const resp=await fetch('prices.bin?v=10',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
+ const resp=await fetch('prices.bin?v=11',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
  D=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json();
  A=D.apts;H=D.hist;E=D.est;histGroups=by(H,r=>r[0]);liveGroups=by(D.live,r=>r[0]);groups=liveGroups;
  order=A.map((_,id)=>id).sort((a,b)=>(liveGroups.get(b)?.length||0)-(liveGroups.get(a)?.length||0));
