@@ -2,7 +2,7 @@
   "first": 20251220,
   "last": 20261219,
   "latest": 20261218,
-  "updated": "2026-12-19T20:54:25+09:00",
+  "updated": "2026-12-19T21:48:12+09:00",
   "counts": {
     "종로구": 518,
     "중구": 807,
@@ -34,7 +34,7 @@
   "total": 63554,
   "historyFirst": 20230922,
   "older": 131295,
-  "run": "50483786924",
+  "run": "50488853634",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -57,10 +57,10 @@
   ],
   "score": [
     3878,
-    3069,
+    3064,
     5305
   ],
-  "mape": 4.3319,
+  "mape": 4.3314,
   "eligibleRecent": 59743,
   "market": {
     "rateMonth": 202610,
@@ -1431,10 +1431,10 @@
   },
   "componentMAPE": {
     "lightGBM": 4.3307,
-    "tabPFN": 4.5673,
-    "blend": 4.3319,
-    "uniform": 4.3319,
-    "previous": 4.4615
+    "tabPFN": 4.5649,
+    "blend": 4.3314,
+    "uniform": 4.3314,
+    "previous": 4.4608
   },
   "training": {
     "serving": {
@@ -1445,9 +1445,9 @@
       "recent": 57958,
       "older": 71624,
       "tabSamples": 2400,
-      "seconds": 230.92,
-      "lightSeconds": 63.35,
-      "tabSeconds": 162.16
+      "seconds": 117.5,
+      "lightSeconds": 56.15,
+      "tabSeconds": 56.45
     },
     "validation": {
       "days": 730,
@@ -1457,9 +1457,9 @@
       "recent": 59181,
       "older": 70742,
       "tabSamples": 2400,
-      "seconds": 45.13,
-      "lightSeconds": 10.36,
-      "tabSeconds": 29.54
+      "seconds": 23.87,
+      "lightSeconds": 9.17,
+      "tabSeconds": 10.03
     },
     "baseline": {
       "days": 365,
@@ -1469,13 +1469,13 @@
       "recent": 59181,
       "older": 0,
       "tabSamples": 800,
-      "seconds": 20.46,
-      "lightSeconds": 4.65,
-      "tabSeconds": 11.84,
+      "seconds": 14.39,
+      "lightSeconds": 4.45,
+      "tabSeconds": 6.37,
       "componentMAPE": {
         "lightGBM": 4.3101,
-        "tabPFN": 4.5865,
-        "blend": 4.3075
+        "tabPFN": 4.5868,
+        "blend": 4.3072
       }
     },
     "historyDays": 1185,
