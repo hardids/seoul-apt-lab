@@ -3,10 +3,8 @@ import argparse
 import datetime as dt
 import gzip
 import json
-import subprocess
-import tempfile
+import requests
 import time
-from collections import Counter
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -49,20 +47,19 @@ def parse(blob, gu, first, last):
     return rows, cancelled
 
 
-def download(code, gu, first, last, folder):
+def download(code, gu, first, last, session):
     params = dict(sggCd=code,bjdong10Cd='',selectGubun='1',rnCd='',
                   startDate=first,endDate=last,bldgGbn='AP',rightGbnGrp='RTMS')
-    path = folder / (code + '.xls')
-    for attempt in range(3):
+    for attempt, delay in enumerate([12, 35, 75, 120, 0]):
         try:
-            subprocess.run(['curl','-fsSL','--connect-timeout','12','--max-time','70',
-                            URL+'?'+urlencode(params), '-o', str(path)], check=True)
-            return parse(path.read_bytes(),gu,first,last)
+            response = session.get(URL, params=params, timeout=(15,75))
+            response.raise_for_status()
+            return parse(response.content,gu,first,last)
         except Exception as exc:
-            if attempt == 2:
+            if not delay:
                 raise
             print(f'{gu} retry {attempt+1}: {exc}', flush=True)
-            time.sleep(4 * (attempt+1))
+            time.sleep(delay)
 
 
 def collect(output):
@@ -76,14 +73,15 @@ def collect(output):
     if len(districts) != 25:
         raise ValueError('Expected 25 Seoul districts')
     records, excluded, counts = [], 0, {}
-    with tempfile.TemporaryDirectory() as folder:
+    with requests.Session() as session:
+        session.headers.update({'User-Agent':'SeoulAptLab/1.0 (+https://github.com/hardids/seoul-apt-lab)'})
         for code, gu in sorted(districts.items()):
-            rows, cancelled = download(code, gu, first, last, Path(folder))
+            rows, cancelled = download(code, gu, first, last, session)
             counts[gu] = len(rows)
             records.extend(rows)
             excluded += cancelled
             print(f'{gu} {len(rows):,} (cancelled {cancelled:,})', flush=True)
-            time.sleep(0.4)
+            time.sleep(4)
     latest = max(r[5] for r in records)
     if latest < int((today - dt.timedelta(days=14)).strftime('%Y%m%d')) or len(records)<15000:
         raise ValueError(f'Stale or incomplete Seoul source: {latest} / {len(records)}')
