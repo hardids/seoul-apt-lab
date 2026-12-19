@@ -71,8 +71,8 @@ function paint(){
  for(let {id,ids} of points){
   let name=esc(A[id][2]),v=short(values.get(id)),more=ids.length-1;
   let extra=more?'<button class="pack" data-pack="'+ids.join(',')+'" title="주변 단지 '+more+'곳 더 보기" aria-label="주변 단지 '+more+'곳 더 보기">+'+more+'</button>':'';
-  let label=model===6?chosen.get(id)[0]+'㎡ · '+bands[chosen.get(id)[1]]:'거래 중앙값';
-  pin(D.coords[id],'<div class="flag"><button class="aprice" title="'+name+' · '+label+' · '+v+'" data-pin="'+id+'" aria-label="'+name+' '+modeName()+' '+v+'"><b>'+v+'</b><span>'+name+'</span></button>'+extra+'</div>',(id===apt?'selected ':'')+(model===4?'actual':''),id===apt?3000:0)
+  let label=model===6?esc(unitText(id,chosen.get(id)[0],true))+' · '+bands[chosen.get(id)[1]]:'거래 중앙값';
+  pin(D.coords[id],'<div class="flag"><button class="aprice" title="'+name+' · '+label+' · '+v+'" data-pin="'+id+'" aria-label="'+name+' '+label+' '+modeName()+' '+v+'"><b>'+v+'</b><span>'+name+'</span></button>'+extra+'</div>',(id===apt?'selected ':'')+(model===4?'actual':''),id===apt?3000:0)
  }
  if(!visible.length)$('status').textContent='표시할 단지가 없습니다. 위치나 필터를 변경하세요.'
 }
@@ -85,5 +85,5 @@ function showUnits(ids,title){
 }
 function unitRow(id){
  let a=A[id],u=chosen.get(id);
- return '<button class="row" data-place="'+id+'"><span class="name">'+esc(a[2])+'<small>'+esc(a[0]+' '+a[1])+(model===6?' · '+u[0]+'㎡ · '+bands[u[1]]:'')+'</small></span><span class="tail blue">'+short(values.get(id))+'</span>'+icon('right')+'</button>'
+ return '<button class="row" data-place="'+id+'"><span class="name">'+esc(a[2])+'<small>'+esc(a[0]+' '+a[1])+(model===6?' · '+esc(unitText(id,u[0],true))+' · '+bands[u[1]]:'')+'</small></span><span class="tail blue">'+short(values.get(id))+'</span>'+icon('right')+'</button>'
 }

@@ -45,8 +45,8 @@ function auditView(id=apt,kind='all',page=0){
  }else if(n){
   html+='<h3>거래별 비교</h3>';
   html+=rows.slice(page*limit,(page+1)*limit).map(([idx,day,p])=>{
-   const [,d,area,f,actual,,direct]=D.live[idx],diff=p-actual;
-   return '<div class="auditTrade"><div class="between"><b>'+area+'㎡ · '+f+'층 · '+(direct?'직거래':'중개거래')+'</b><strong class="blue">'+(diff>0?'+':'')+(diff/actual*100).toFixed(1)+'%</strong></div><div class="between"><small>'+fullDay(day)+' 예측</small><b>'+money(p)+'원</b></div><div class="between"><small>'+date(d)+' 계약</small><b>'+money(actual)+'원</b></div></div>'
+   const [homeId,d,area,f,actual,,direct]=D.live[idx],diff=p-actual;
+   return '<div class="auditTrade"><div class="between"><b>'+esc(unitText(homeId,area,true))+' · '+f+'층 · '+(direct?'직거래':'중개거래')+'</b><strong class="blue">'+(diff>0?'+':'')+(diff/actual*100).toFixed(1)+'%</strong></div><div class="between"><small>'+fullDay(day)+' 예측</small><b>'+money(p)+'원</b></div><div class="between"><small>'+date(d)+' 계약</small><b>'+money(actual)+'원</b></div></div>'
   }).join('');
   html+=auditPages(page,n,limit)
  }

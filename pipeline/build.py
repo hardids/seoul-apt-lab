@@ -15,9 +15,9 @@ from district_selection import BASE,load_plan
 from auto_selection import select_defaults
 import math
 from forecast_log import evaluate, VERSION
+from unit_types import build_unit_types, write_report
+from site_assets import STATIC
 
-STATIC = ['index.html','icon.svg','app.js','market.js','map.js','accuracy.js','style.css','font-license.txt',
-          'leaflet-LICENSE.txt','tabpfn-LICENSE.txt','font.woff2','leaflet.js','leaflet.css']
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -140,7 +140,9 @@ def build(window, dest):
     # The original TabPFN backtest is deliberately not backfilled with fitted prices.
     base.update(live=[[i,d%1000000,a,f,p,None,direct] for i,d,a,f,p,direct in live],
                 est=est,count=count,score=score,meta=meta,audit=audit,jeonse=ratios)
+    base['unitTypes'] = build_unit_types(base['apts'])
     dest.mkdir(parents=True,exist_ok=True)
+    write_report(base, dest)
     shutil.copyfile(window.parent/'market-series.json',dest/'market-series.json')
     for asset in STATIC:
         shutil.copyfile(ROOT/asset,dest/asset)

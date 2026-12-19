@@ -6,6 +6,7 @@ from build import read_gzip, ROOT, VERSION
 from district_selection import load_plan
 from auto_selection import select_defaults
 from forecast_log import evaluate
+from unit_types import build_unit_types, publication_report
 from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS
 
 out = ROOT / '_site'
@@ -13,6 +14,11 @@ data = read_gzip(out/'prices.bin')
 meta = json.loads((out/'status.json').read_text(encoding='utf8'))
 a, live, est = data['apts'], data['live'], data['est']
 assert meta == data['meta']
+assert data['unitTypes'] == build_unit_types(a)
+types = json.loads((out/'unit-coverage.json').read_text(encoding='utf8'))
+assert types == publication_report(data)
+assert {gu: r['total'] for gu, r in types['byDistrict'].items()} == meta['counts']
+print('Housing type coverage', types['live'], 'before 2020', types['before2020'])
 assert len(data['hist']) == 65383
 assert len(a) == len(data['coords'])
 assert len(live) == meta['total'] == sum(meta['counts'].values())
