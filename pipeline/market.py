@@ -124,13 +124,18 @@ def parse_weekly(blob,calendar,districts):
 
 
 def fetch(session,url,params=None):
-    for delay in (10,35,0):
+    # Seoul can close the connection between workbooks. Match the sales
+    # collector's backoff while keeping other releases on their shorter retry.
+    delays=(12,35,75,120,0) if url==SEOUL else (10,35,0)
+    for delay in delays:
         try:
             r=session.get(url,params=params,timeout=(12,120))
             r.raise_for_status()
             return r.content
-        except requests.RequestException:
+        except requests.RequestException as exc:
             if not delay:raise
+            source=(params or {}).get('sggCd',url)
+            print(f'{source} {type(exc).__name__}, retrying in {delay}s',flush=True)
             time.sleep(delay)
 
 

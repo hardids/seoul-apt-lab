@@ -1,10 +1,32 @@
 import math
 import unittest
+from unittest.mock import Mock, call, patch
 
 import numpy as np
+import requests
 
-from market import release_calendar
+from market import SEOUL, fetch, release_calendar
 from signals import Signals, augment, earlier
+
+
+class TestRentDownload(unittest.TestCase):
+    @patch('market.time.sleep')
+    def test_transient_eof_retries_same_district(self,sleep):
+        session=Mock()
+        params={'sggCd':'11110'}
+        session.get.side_effect=[requests.exceptions.SSLError('EOF')]*3+[Mock(content=b'workbook')]
+        self.assertEqual(fetch(session,SEOUL,params),b'workbook')
+        self.assertEqual(session.get.call_args_list,[call(SEOUL,params=params,timeout=(12,120))]*4)
+        self.assertEqual(sleep.call_args_list,[call(12),call(35),call(75)])
+
+    @patch('market.time.sleep')
+    def test_persistent_outage_stops_collection(self,sleep):
+        session=Mock()
+        session.get.side_effect=requests.ConnectionError('offline')
+        with self.assertRaises(requests.ConnectionError):
+            fetch(session,SEOUL,{'sggCd':'11110'})
+        self.assertEqual(session.get.call_count,5)
+        self.assertEqual(sleep.call_count,4)
 
 
 class TestMarket(unittest.TestCase):
