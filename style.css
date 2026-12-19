@@ -222,3 +222,30 @@ th:first-child,td:first-child{text-align:left}
 .marketTags{font-size:13px;font-weight:630;color:#235ab0;margin:0;line-height:1.6}
 .leaseLine{border-top:1px solid #d6e1f3;display:flex;justify-content:space-between;color:#465b78;padding-top:10px;margin:12px 0;font-size:13px}
 @media(max-width:390px){.marketGrid small{font-size:11px}.marketGrid dt{font-size:12px}.marketGrid dd{font-size:19px}}
+
+/* District candidate is a separate comparison view. */
+.seg button{white-space:nowrap}
+.seg [data-mode="7"].on{background:#146c60;color:white}
+.guPair,.guPanel{border-top:1px solid #dae4f2;margin-top:14px;padding-top:13px}
+.guPrice{display:flex;justify-content:space-between;color:#435675;font-size:13px;line-height:1.9;font-variant-numeric:tabular-nums}
+.guPrice.guFocus{font-weight:670;color:#164ab7}
+.guPair small,.guTable small,.guList small{display:block;font-size:12px;font-weight:450;color:#546983;line-height:1.55}
+.guPair small{margin-top:4px}
+.guPanel h2{font-size:16px}
+.guPanel p{color:#536983;margin:8px 0 0;font-size:13px;line-height:1.55}
+.guScore{display:grid;grid-template-columns:1fr 1fr;background:#f4f7fc;border-radius:12px;margin-top:10px;padding:12px 14px;font-size:12px;color:#536983}
+.guScore b{display:block;margin-top:4px;font-size:18px;color:#142d4d;font-variant-numeric:tabular-nums}
+.guSelect{display:flex;align-items:center;gap:12px;font-size:14px;margin:0 0 18px;color:#405371}
+.guSelect select{flex:1;min-width:0;appearance:auto;border:1px solid #d1dded;padding:10px 12px;border-radius:10px;font-size:15px;background:white;color:#152940}
+.guTable{width:100%;font-variant-numeric:tabular-nums;table-layout:auto}
+.guTable th,.guTable td{text-align:right;white-space:nowrap;font-size:13px;padding:11px 3px}
+.guTable th:first-child{text-align:left;color:#253d59}
+.guTable tbody th{font-weight:600;border-bottom:1px solid #e7eef7}
+#content .guNote{background:#f1f6fd;color:#224e90;font-size:14px;border-radius:9px;padding:11px 13px}
+.guList{width:100%;gap:8px;border-top:1px solid #e3eaf4;padding:13px 0;color:#142d4d;line-height:1.5;font-size:15px;font-weight:660}
+.guList span:first-child{flex:1;text-align:left}
+.guList span:nth-child(2){text-align:right}
+.guList:hover{background:#f5f8fd}
+@media(max-width:1000px){.seg button{padding:7px 10px;font-size:12px}}
+@media(max-width:450px){.seg{max-width:calc(100% - 24px);width:fit-content;gap:1px}.seg button{justify-content:center;padding:8px clamp(4px,2.4vw,11px);font-size:12px}.guTable th,.guTable td{font-size:12px}}
+@media(max-width:355px){.seg button{font-size:11px;padding:7px 5px}.guTable th,.guTable td{font-size:11px}}

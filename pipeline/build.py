@@ -11,6 +11,7 @@ from statistics import median
 
 from blend import ensemble,WEIGHT,CONTEXT,POOL,CHECKSUM,MARKET_GROUPS
 from signals import Signals
+from district_selection import load_plan
 import math
 from forecast_log import evaluate, VERSION
 
@@ -63,6 +64,7 @@ def estimate(apts, live, older, asof, rents, macro):
     history.extend(recent)
     signals=Signals(catalog,history,rents,macro)
 
+    plan=load_plan()
     # Match v1's eligibility. Hide the whole test window, including its first day.
     first=int((day(asof)-dt.timedelta(days=59)).strftime('%Y%m%d'))
     last=int((day(asof)-dt.timedelta(days=30)).strftime('%Y%m%d'))
@@ -70,33 +72,33 @@ def estimate(apts, live, older, asof, rents, macro):
     test=[r for r in recent if first<=r[1]<=last and r[0] in known]
     if len(test)<100:
         raise ValueError('Insufficient holdout')
-    results,light,tab,trained,reference=ensemble(
-        catalog,history,[(r[0],r[2],band(r[3])) for r in test],first,signals,compare=True)
+    results,light,tab,trained,uniform,reference=ensemble(
+        catalog,history,[(r[0],r[2],band(r[3])) for r in test],first,signals,plan,compare=True)
     errors=[abs(r[4]-p) for r,p in zip(test,results)]
     score=[len(test),round(median(errors)),round(sum(errors)/len(errors))]
     def mape(prices):
         return round(100*sum(abs(r[4]-p)/r[4] for p,r in zip(prices,test))/len(test),4)
-    comparison=dict(lightGBM=mape(light),tabPFN=mape(tab),blend=mape(results),previous=mape(reference))
+    comparison=dict(lightGBM=mape(light),tabPFN=mape(tab),blend=mape(results),uniform=mape(uniform),previous=mape(reference))
 
     buckets=defaultdict(list)
     for r in recent:
         buckets[(r[0],r[2],band(r[3]))].append(r)
     cutoff=int((day(asof)+dt.timedelta(days=1)).strftime('%Y%m%d'))
-    predictions,light,tab,count,_=ensemble(catalog,history,list(buckets),cutoff,signals)
+    predictions,light,tab,count,uniform,trial=ensemble(catalog,history,list(buckets),cutoff,signals,plan)
     market=signals.summary(cutoff)
     ratios=defaultdict(dict)
     for gid,area,b in buckets:
         ratio=signals.ratio(gid,area,cutoff)
         if math.isfinite(ratio):
             ratios[gid][int(area)]=round(100*ratio,2)
-    market.update(active=MARKET_GROUPS,ratioComplexes=len(ratios),rents=len(rents),
+    market.update(plan=plan,active=MARKET_GROUPS,ratioComplexes=len(ratios),rents=len(rents),
                   latestRent=max(r[5] for r in rents),report=macro['report'])
     estimates=defaultdict(list)
-    for ((gid,area,b),rows),price,lgb,pfn in zip(buckets.items(),predictions,light,tab,strict=True):
+    for ((gid,area,b),rows),price,lgb,pfn,ref,alt in zip(buckets.items(),predictions,light,tab,uniform,trial,strict=True):
         if not 0 < price < 100000000:
             raise ValueError('Invalid estimate')
         estimates[gid].append([area,b,len(rows),round(median(r[4] for r in rows)),
-                               rows[-1][1]%1000000,price,lgb,pfn])
+                               rows[-1][1]%1000000,price,lgb,pfn,ref,alt])
     for units in estimates.values():
         units.sort(key=lambda r:(r[0],r[1]))
     if len(estimates)<2000 or sum(u[2] for units in estimates.values() for u in units)!=len(recent):

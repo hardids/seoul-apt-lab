@@ -12,8 +12,8 @@ import re
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / 'forecasts'
-VERSION = 'TabPFN-v2-LightGBM-market-v4'
-SUPPORTED = {'lgbm-365-band-v1','comparable-lgbm-v2','TabPFN-v2-LightGBM-v3',VERSION}
+VERSION = 'TabPFN-v2-LightGBM-district-v5'
+SUPPORTED = {'lgbm-365-band-v1','comparable-lgbm-v2','TabPFN-v2-LightGBM-v3','TabPFN-v2-LightGBM-market-v4',VERSION}
 
 
 def ymd(t):
@@ -44,7 +44,13 @@ def snapshot(data, published, attempt):
             raise ValueError('Invalid price table')
         if 'tabPFN' in meta:
             weight=meta['tabPFN']['weight']
-            if any(len(u)!=5 or u[2]!=((100-weight)*u[3]+weight*u[4]+50)//100 for u in prices):
+            plan=(meta.get('market') or {}).get('plan')
+            if plan:
+                rule=plan[key[0]]
+                if any(len(u)!=7 or u[2]!=u[5 if rule['active']=='RW' else 6] or
+                       (rule['best']=='RW' and u[5]!=u[6]) for u in prices):
+                    raise ValueError('Inconsistent district prices')
+            if any(len(u)!=(7 if plan else 5) or u[2]!=((100-weight)*u[3]+weight*u[4]+50)//100 for u in prices):
                 raise ValueError('Blend differs from its published components')
         rows.append([key,prices])
     if len(rows) != meta['estimates'] or len({tuple(k) for k,p in rows}) != len(rows):
@@ -86,7 +92,7 @@ def daily_files(store):
     return files
 
 
-def read_prices(path):
+def read_prices(path,paired=False):
     with gzip.open(path,'rt',encoding='utf8') as f:
         item=json.load(f)
     pub=dt.datetime.fromisoformat(item['published']).astimezone(KST)
@@ -94,8 +100,15 @@ def read_prices(path):
     if (path.name != expected or item['end']>ymd(pub) or item['version'] not in SUPPORTED
         or dt.datetime.fromisoformat(item['collected'])>pub):
         raise ValueError('Invalid snapshot metadata')
-    # Previous publications have three fields. New rows also keep both inputs.
-    lookup={(tuple(key),area,band):price for key,units in item['rows'] for area,band,price,*_ in units}
+    # Old snapshots only contribute to the public-price audit.
+    lookup={}
+    for key,units in item['rows']:
+        for area,band,price,*rest in units:
+            pair=None
+            if paired and len(rest)==4:
+                rule=item['market']['plan'][key[0]]
+                pair=(rule['best'],rest[2],rest[3])
+            lookup[tuple(key),area,band]=(price,pair) if paired else price
     if len(lookup)!=item['count']:
         raise ValueError('Incomplete forecast snapshot')
     return lookup, item['published']
@@ -127,17 +140,22 @@ def evaluate(apts, live, store=STORE):
     eligible=defaultdict(int)
     by_id=defaultdict(list)
     used={}
+    experiments=defaultdict(list)
     missing=0
     for day,indices in batches.items():
-        lookup,stamp=read_prices(files[day])
+        lookup,stamp=read_prices(files[day],paired=True)
         used[day]=stamp
         for idx in indices:
             aid,date,area,floor,actual,direct=live[idx]
             eligible[aid]+=1
-            price=lookup.get((tuple(apts[aid]),area,floor_band(floor))) if floor>=1 else None
-            if price is None:
+            found=lookup.get((tuple(apts[aid]),area,floor_band(floor))) if floor>=1 else None
+            if found is None:
                 missing+=1
                 continue
+            price,trial=found
+            if trial and not direct:
+                code,base,alt=trial
+                experiments[apts[aid][0],code].append((actual,base,alt))
             results.append([idx,day,price])
             by_id[aid].append((actual,price))
         del lookup
@@ -148,7 +166,13 @@ def evaluate(apts, live, store=STORE):
                  days=len(dates),matchedComplexes=sum(bool(s['n']) for s in per_apt.values()),
                  eligible=sum(eligible.values()),unmatched=missing,
                  direct=sum(live[idx][5] for idx,_,_ in results),**metrics(pairs))
-    return dict(summary=summary,apartments=per_apt,matches=results,publications=used)
+    paired=defaultdict(dict)
+    for (gu,code),sample in experiments.items():
+        ref=metrics([(a,b) for a,b,_ in sample])
+        alt=metrics([(a,c) for a,_,c in sample])
+        paired[gu][code]=[len(sample),ref['mape'],alt['mape']]
+    return dict(summary=summary,apartments=per_apt,matches=results,publications=used,
+                districtTests=dict(paired))
 
 
 if __name__=='__main__':

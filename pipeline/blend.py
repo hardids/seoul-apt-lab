@@ -9,6 +9,7 @@ import numpy as np
 
 from comparable import inputs,predict
 from signals import augment
+from district_selection import BASE,CODES
 
 # Verify the exact public Prior Labs v2 regression checkpoint before opening it.
 # No remote inference, no transaction uploads. See tabpfn-LICENSE.txt.
@@ -16,7 +17,7 @@ NAME='tabpfn-v2-regressor.ckpt'
 REVISION='02a44705ff7790b50cded404bc59adb94da456a1'
 CHECKSUM='2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736'
 URL=f'https://huggingface.co/Prior-Labs/TabPFN-v2-reg/resolve/{REVISION}/{NAME}'
-MARKET_GROUPS='RW'
+MARKET_GROUPS=BASE
 WEIGHT=20
 CONTEXT=800
 POOL=8000
@@ -97,16 +98,39 @@ def combine(light,tab):
     return ((100-WEIGHT)*light+WEIGHT*tab+50)//100
 
 
-def ensemble(apts,history,requested,cutoff,signals,compare=False):
+def district_prices(data,external,districts,plan,compare):
+    """Fit on Seoul-wide rows as in the benchmark. Route only the requested outputs."""
+    if len(districts)!=len(data[4]):
+        raise ValueError('Mismatched districts and predictions')
+    base=predict(*augment(data,external,BASE))
+    active=base.copy()
+    trial=base.copy()
+    requested={plan[g]['active'] for g in set(districts)}
+    if not compare:
+        requested.update(plan[g]['best'] for g in set(districts))
+    if not requested.issubset(CODES):
+        raise ValueError('Unknown indicator group')
+    for code in sorted(requested-{BASE}):
+        candidate=predict(*augment(data,external,code))
+        for dest,field in ((active,'active'),(trial,'best')):
+            if compare and field=='best':continue
+            mask=np.array([plan[g][field]==code for g in districts],dtype=bool)
+            dest[mask]=candidate[mask]
+    return active,base,trial
+
+
+def ensemble(apts,history,requested,cutoff,signals,plan,compare=False):
     rows=[]
     data=inputs(apts,history,requested,cutoff,market_rows=rows)
-    enriched=augment(data,signals.matrix(rows),MARKET_GROUPS)
-    light=predict(*enriched)
+    districts=[apts[i][0] for i,_,_ in requested]
+    light,uniform,trial=district_prices(data,signals.matrix(rows),districts,plan,compare)
     tab=tab_prices(*data)
     prices=combine(light,tab)
-    reference=combine(predict(*data),tab).tolist() if compare else None
+    # Both paired forecasts use the same frozen TabPFN output as the displayed price.
+    extra=combine(predict(*data) if compare else trial,tab)
     print(f'Cutoff {cutoff}: {len(light)} LightGBM + {len(tab)} TabPFN predictions',flush=True)
-    return prices.tolist(),light.tolist(),tab.tolist(),len(data[3]),reference
+    return (prices.tolist(),light.tolist(),tab.tolist(),len(data[3]),
+            combine(uniform,tab).tolist(),extra.tolist())
 
 
 if __name__=='__main__':

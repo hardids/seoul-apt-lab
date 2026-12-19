@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 from collections import Counter
 from build import read_gzip, ROOT, VERSION
+from district_selection import load_plan
 from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS
 
 out = ROOT / '_site'
@@ -25,7 +26,7 @@ assert meta['componentMAPE']['blend']==meta['mape']
 assert all(0<v<100 for v in meta['componentMAPE'].values())
 assert meta['tabPFN']['weight']==WEIGHT and meta['tabPFN']['sha256']==CHECKSUM
 assert meta['tabPFN']['context']==CONTEXT and meta['tabPFN']['prices']==sum(map(len,est.values()))
-assert all(len(u)==8 and min(u[6:])>0 and u[5]==((100-WEIGHT)*u[6]+WEIGHT*u[7]+50)//100
+assert all(len(u)==10 and min(u[6:])>0 and u[5]==((100-WEIGHT)*u[6]+WEIGHT*u[7]+50)//100
            for units in est.values() for u in units)
 assert sum(u[2] for units in est.values() for u in units)==meta['eligibleRecent']
 assert all(u[5]>0 and u[2]>0 and 0<=u[1]<=3 for units in est.values() for u in units)
@@ -33,6 +34,13 @@ assert all(0<=int(i)<len(a) for i in est)
 assert meta['validation'][1] < meta['last']
 assert all(v>0 for v in meta['score'])
 m=meta['market']
+assert m['plan']==load_plan() and set(m['plan'])==set(meta['counts'])
+for i,units in est.items():
+    rule=m['plan'][a[int(i)][0]]
+    assert rule['active'] in (MARKET_GROUPS,rule['best'])
+    assert all(u[5]==u[8 if rule['active']==MARKET_GROUPS else 9] for u in units)
+    if rule['best']==MARKET_GROUPS:
+        assert all(u[8]==u[9] for u in units)
 assert len(m['districts'])==26 and m['active']==MARKET_GROUPS
 assert m['ratePublished']<=meta['last'] and m['week']<=m['weekPublished']<=meta['last']
 assert m['volumeLast']<meta['last'] and m['volumeFirst']<m['volumeLast']
