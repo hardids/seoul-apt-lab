@@ -29,23 +29,19 @@ function safeStored(k){try{return localStorage.getItem(k)}catch{return null}}
 function toggleFav(id){fav.has(id)?fav.delete(id):fav.add(id);try{localStorage.setItem('aptFavKeys',JSON.stringify([...fav].map(i=>JSON.stringify(A[i]))))}catch{toast('이 창에서만 관심 단지를 저장합니다.')};$('likesN').textContent=fav.size||'';side()}
 const norm=s=>s.toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
 function match(s,calc=false){let q=norm(s);return order.filter(id=>(!calc||E[id])&&(!q||terms[id].includes(q)||norm(A[id][2]).includes(q)))}
-function item(id,action='open'){let [g,d,n,b]=A[id];return '<button class="row" data-'+action+'="'+id+'"><span class="name">'+esc(n)+'<small>'+esc(g+' '+d+' '+b)+' · '+householdText(id)+'</small></span>'+icon('right')+'</button>'}
+function item(id,action='open'){let [g,d,n,b]=A[id];return '<button class="row" data-'+action+'="'+id+'"><span class="name">'+esc(n)+'<small>'+esc(g+' '+d+' '+b)+' · '+complexFacts(id)+'</small></span>'+icon('right')+'</button>'}
 function query(){
  let q=norm($('query').value);$('clear').hidden=!$('query').value;$('matches').hidden=!q;if(!q)return;
- const minimum=+$('minHouseholds').value;
- let list=gus.filter(g=>g.includes(q)).map(g=>'<button class="row" data-gu="'+g+'">'+icon('pin')+g+' 전체</button>').join('')+match(q).filter(id=>meetsHouseholdMinimum(id,minimum)).slice(0,50).map(id=>item(id)).join('');
- $('matches').innerHTML=list||'<p class="empty">'+(minimum?'검색어와 세대수 조건에 맞는 단지가 없습니다.':'일치하는 단지가 없습니다.')+'</p>'
+ const constrained=Object.values(rangeFilters).some(Boolean);
+ let list=gus.filter(g=>g.includes(q)).map(g=>'<button class="row" data-gu="'+g+'">'+icon('pin')+g+' 전체</button>').join('')+match(q).filter(id=>!constrained||values.has(id)).slice(0,50).map(id=>item(id)).join('');
+ $('matches').innerHTML=list||'<p class="empty">'+(constrained?'검색어와 필터 조건에 맞는 단지가 없습니다.':'일치하는 단지가 없습니다.')+'</p>'
 }
 function clearSearch(){$('query').value='';query()}
-const filterIds=['gu','area','budget','minHouseholds','period'];
+const filterIds=['gu','period'];
 function clearFilters(forId=null){
- const minimum=+$('minHouseholds').value;
+ resetRanges(forId);
  for(const k of filterIds)$(k).value='';
  if(model===6)$('period').value='dec';
- if(forId!==null&&minimum){
-  if(meetsHouseholdMinimum(forId,minimum))$('minHouseholds').value=String(minimum);
-  else toast('선택한 단지를 표시하기 위해 세대수 조건을 해제했습니다.');
- }
  apt=null;clearSearch()
 }
 function jump(){if(innerWidth<=920)$('side').scrollIntoView({block:'start'})}
@@ -54,7 +50,7 @@ function setMode(m){
  model=districtMode?6:m;
  
  if(model===6&&apt!=null&&!E[apt]){model=liveGroups.has(apt)?4:5;toast('추정 자료가 없어 거래 내역을 표시합니다.')}
- render()
+ refreshScope()
 }
 function openApt(id,fromSearch=false,keep=false){
  $('overlay').close();clearSearch();
@@ -66,24 +62,24 @@ function openApt(id,fromSearch=false,keep=false){
  }
  apt=id;render();focusUnit(id,keep);jump()
 }
-function district(g){apt=null;$('gu').value=g;clearSearch();render();focusArea(g)}
+function district(g){apt=null;$('gu').value=g;clearSearch();render();focusArea(g);focusFilteredResults()}
 function render(){
  periods();groups=model===5?histGroups:liveGroups;
- let budget=+$('budget').value,gu=$('gu').value,period=model===6?0:+$('period').value;
- const minimum=+$('minHouseholds').value;
- if(apt!==null&&!meetsHouseholdMinimum(apt,minimum))apt=null;
+ const gu=$('gu').value;
+ renderRangeButtons();
  for(const k of filterIds)$(k).parentNode.classList.toggle('active',!!$(k).value&&$(k).value!=='dec');
  chosen.clear();
+ filtered=[];
  if(model===6){
-  for(let [key,rows] of Object.entries(E)){
-   if(!meetsHouseholdMinimum(key,minimum))continue;
-   let best=null;
-   for(let u of rows)if(sizeOK(u[0])&&(!budget||selectedPrice(u)<=budget*10000)&&(!best||u[2]>best[2]||u[2]===best[2]&&u[4]>best[4]))best=u;
-   if(best)chosen.set(+key,best)
-  }
+  visitMatches(rangeFilters,(id,u)=>{
+   const best=chosen.get(id);
+   if(!best||u[2]>best[2]||u[2]===best[2]&&u[4]>best[4])chosen.set(id,u);
+  });
+  filtered=D.live.filter(r=>chosen.has(r[0])&&inRange(r[2],rangeFilters.area));
+ }else{
+  visitMatches(rangeFilters,(_,row)=>filtered.push(row));
  }
- filtered=activeRows().filter(r=>model===6?chosen.has(r[0])&&sizeOK(r[2]):
-  matchesTransaction(r,minimum,budget)&&(!period||Math.floor(r[1]/100)===period));
+ if(apt!==null&&!(model===6?chosen.has(apt):filtered.some(row=>row[0]===apt)))apt=null;
  local=filtered.filter(r=>(!gu||A[r[0]][0]===gu)&&(apt===null||r[0]===apt));
  ranked=[...by(local,r=>r[0])].sort((a,b)=>b[1].length-a[1].length);
  drawMap();side();$('side').scrollTop=0
@@ -119,10 +115,10 @@ function decSide(){
   html+='<div class="decTotal"><small><b class="dot"></b> '+(trialMode()?'구별 후보 중앙값 · 비교용':'단지별 추정가 중앙값')+'</small><strong class="hero blue">'+money(mid)+'원</strong><div class="mixNote">'+mixLabel()+'</div></div><p class="meta">선택 조건에서 가장 많이 거래된 면적·층 구간을 단지마다 하나씩 비교합니다.</p></section>';
   html+=marketPanel(g||'서울',null,null);
   html+='<section class="block"><div class="between"><h2>거래 많은 단지</h2><button id="viewall" class="more">전체 보기'+icon('right')+'</button></div><p class="meta">최근 365일 전체 거래 건수 순</p><div class="rows">'+ids.slice(0,12).map(unitRow).join('')+'</div></section>'
- }else html+='<p class="empty">선택 조건에 맞는 추정가가 없습니다.</p><button class="primary" id="again">면적·예산·세대수 초기화</button></section>';
+ }else html+='<p class="empty">선택 조건에 맞는 추정가가 없습니다.</p><button class="primary" id="again">범위 필터 초기화</button></section>';
  $('side').innerHTML=html;
  if($('back'))$('back').onclick=()=>{if(unit){apt=null;render()}else district('')};
- if($('again'))$('again').onclick=()=>{$('area').value='';$('budget').value='';$('minHouseholds').value='';render()};
+ if($('again'))$('again').onclick=()=>{resetRanges();render()};
  if($('districtCompare'))$('districtCompare').onclick=()=>districtCompare(unit?u[0]:g||'서울');
  if($('marketInfo'))$('marketInfo').onclick=()=>marketInfo(unit?u[0]:g||'서울',apt,r?.[0]);
  if($('viewall'))$('viewall').onclick=()=>showUnits(ids,title);
@@ -197,14 +193,9 @@ function periods(){
  sel.innerHTML=model===6?opt('dec',fullDay(D.meta.last)+' 기준'):model===4?opt('','최근 365일')+liveMonths.map(m=>opt(m,ym(m))).join(''):opt('','2025.11 – 2026.10')+[...months].reverse().map(m=>opt(m,ym(m))).join('');
  sel.disabled=model===6;
  sel.parentNode.classList.toggle('asof',model===6);
- $('budget').setAttribute('aria-label',model===4?'실거래가 상한':'예측가 상한');
- for(const option of $('budget').options)if(option.value)option.text=(model===4?'실거래 ':'예측 ')+option.value+'억 이하'
 }
 function activeRows(){
  return model===5?H:D.live
-}
-function matchesTransaction(row,minimum,budget){
- return meetsHouseholdMinimum(row[0],minimum)&&sizeOK(row[2])&&(!budget||row[model]<=budget*10000);
 }
 function decStats(){
  let [from,to,n]=D.meta.validation;
@@ -251,14 +242,14 @@ function chart(a){
  return '<div class="graph"><svg viewBox="0 0 356 169" aria-label="월별 거래 중앙값" preserveAspectRatio="none">'+s+pts.map((p,i)=>'<rect data-point="'+i+'" x="'+(X(i)-13.8)+'" y="0" width="27.6" height="169" fill="transparent" data-value="'+ym(months[i])+' · '+(data.get(months[i])||[]).length+'건|AI 예측가 '+money(p[0])+'|실거래가 '+money(p[1])+'"/>').join('')+'</svg><div class="bubble" hidden></div></div>'
 }
 function pricebox(a){return '<div class="pricebox"><div><small><b class="dot"></b>AI 예측가 중앙값</small><strong class="blue">'+money(med(a,5))+'</strong></div><div><small><b class="dot green"></b>실거래가 중앙값</small><strong>'+money(med(a,4))+'</strong></div></div>'}
-function listRows(start=0,limit=5){return ranked.slice(start,start+limit).map(([id,a],i)=>'<button class="row" data-unit="'+id+'"><span class="rank">'+(i+start+1)+'</span><span class="name">'+esc(A[id][2])+'<small>'+esc(A[id][0]+' '+A[id][1])+' · '+householdText(id)+' · '+num(a.length)+'건</small></span><span class="tail">'+short(med(a,model))+'<small>'+(model===5?'예측':'실거래')+' 중앙값</small></span>'+icon('right')+'</button>').join('')}
+function listRows(start=0,limit=5){return ranked.slice(start,start+limit).map(([id,a],i)=>'<button class="row" data-unit="'+id+'"><span class="rank">'+(i+start+1)+'</span><span class="name">'+esc(A[id][2])+'<small>'+esc(A[id][0]+' '+A[id][1])+' · '+complexFacts(id)+' · '+num(a.length)+'건</small></span><span class="tail">'+short(med(a,model))+'<small>'+(model===5?'예측':'실거래')+' 중앙값</small></span>'+icon('right')+'</button>').join('')}
 function tx(a){return '<table><thead><tr><th>계약일</th><th>전용㎡ · 타입</th><th>층</th><th>예측가</th><th>실거래가</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+date(r[1]).slice(2)+(r[6]?'*':'')+'</td>'+typeCell(r[0],r[2])+'<td>'+r[3]+'</td><td class="blue">'+short(r[5])+'</td><td>'+short(r[4])+'</td></tr>').join('')+'</tbody></table><p class="meta">* 표시된 계약은 직거래 · 가격은 0.1억 단위 반올림</p>'}
 function side(){
  renderSide();
- const minimum=+$('minHouseholds').value;
- if(apt===null&&minimum){
+ const summary=rangeSummary();
+ if(apt===null&&summary){
   $('side').querySelector('.block p.meta').insertAdjacentHTML('afterend',
-   '<p class="meta householdScope">'+num(minimum)+'세대 이상 · 통합·미확인 단지 제외</p>');
+   '<p class="meta filterScope">'+esc(summary)+(rangeFilters.households?' · 통합·미확인 단지 제외':'')+'</p>');
  }
  if(apt!==null){
   const head=$('side').querySelector('.block');
@@ -277,8 +268,7 @@ function renderSide(){
  let back=act?'<button class="back" id="back">'+icon('back')+(unit&&g?g:'서울 전체')+' 보기</button>':'';
  let extra=unit?'<button id="fav" aria-label="관심 단지 전환" aria-pressed="'+fav.has(apt)+'" class="fav '+(fav.has(apt)?'saved':'')+'">'+icon('heart')+'</button>':'<span class="pill">'+(g?'서울특별시':new Set(local.map(r=>A[r[0]][0])).size+'개 자치구')+'</span>';
  let meta=(unit?esc(u[0]+' '+u[1]+' '+u[3]):'단지 '+num(ranked.length)+'곳')+' · 거래 '+num(local.length)+'건';
- const minimum=+$('minHouseholds').value,budget=+$('budget').value;
- let scope=$('period').value?H.filter(r=>(!g||A[r[0]][0]===g)&&(!unit||r[0]===apt)&&matchesTransaction(r,minimum,budget)):local;
+ let scope=$('period').value?H.filter(r=>(!g||A[r[0]][0]===g)&&(!unit||r[0]===apt)&&matchesTransaction(r)):local;
  $('side').innerHTML='<section class="block">'+back+'<div class="between"><h1>'+esc(title)+'</h1>'+extra+'</div><p class="meta">'+meta+'</p>'+
  (local.length?pricebox(local):'<p class="empty">선택한 조건에 맞는 거래가 없습니다.</p><button class="more" id="again">필터 초기화</button>')+
  (unit?'<button id="estimate" class="primary" '+(E[apt]?'':'disabled')+'>'+(E[apt]?'최신 가격 예측':'추정 자료 부족')+'</button>':'')+'</section>'+
@@ -317,11 +307,11 @@ function stats(){
  modal('예측 성과','<h2>'+esc(apt!==null?A[apt][2]:$('gu').value||'서울 전체')+'</h2><p>선택 조건에서 과거 거래 '+num(a.length)+'건을 비교했습니다.</p><div class="box"><small>절대오차 중앙값</small><strong class="hero blue">'+num(median(a.map(err)))+'만원</strong><p>평균 절대오차 '+mae(a)+'만원 · 실거래가 ±10% 이내 '+(100*hit/a.length).toFixed(1)+'%</p></div><p>TabPFN Fast 회귀모형이 예측한 가격과 실거래가 차이의 절댓값입니다. 최신 추정 결과는 AI 가격 예측에서 볼 수 있습니다.</p><table><thead><tr><th>계약월</th><th>거래 수</th><th>오차 중앙값</th><th>평균 절대오차</th></tr></thead><tbody>'+months.filter(m=>groups.has(m)).map(m=>{let g=groups.get(m);return '<tr><td>'+ym(m)+'</td><td>'+num(g.length)+'</td><td>'+num(median(g.map(err)))+'만</td><td>'+mae(g)+'만</td></tr>'}).join('')+'</tbody></table>')
 }
 function info(){
- modal('자료 안내',typeHelp()+guide()+ '<h3>과거 예측 연구 자료</h3><p><a target="_blank" rel="noopener" href="https://land.seoul.go.kr/land/rtms/transactionInfo.do">서울부동산정보광장</a>의 서울 아파트 매매 자료를 활용했습니다. 2025년 11월~2026년 10월 계약 중 해제 표시를 제외한 65,383건입니다. 중개거래와 직거래를 포함합니다. 단지는 법정동·지번·건물명·건축연도로 구분합니다.</p><h3>지도 읽는 법</h3><p>실거래가는 최근 365일, 과거 예측은 기존 연구 기간에 해당합니다. 두 화면의 숫자는 선택한 기간과 조건에 맞는 거래별 가격의 중앙값입니다. 구를 누르면 단지 지도로 확대됩니다. 예산은 실거래가 화면에서 거래가 상한으로, 나머지 화면에서 예측가 상한으로 적용됩니다. 면적은 전용면적입니다. 최소 세대수를 선택하면 그 세대수 이상의 단지만 표시합니다. 통합 집계만 있거나 세대수를 확인할 수 없는 단지는 ‘세대수 전체’에서 볼 수 있습니다. 월별 그래프에는 거래 구성 변화도 반영됩니다.</p><h3>예측값의 기준</h3><p>과거 예측가는 기존 연구의 TabPFN Fast 회귀 결과입니다. 매달 직전 12개월로 다음 달 거래를 사후 검증했습니다. 법정동·전용면적·층·건축연도·계약월을 사용했으며, 당시 신고 시점까지는 복원하지 못했습니다. 최신 가격은 별도 실험 모델로 추정합니다. 실제 매물이나 거래 보장 가격을 의미하지 않습니다.</p><h3>저장과 출처</h3><p>관심 단지는 현재 브라우저에 저장됩니다. 매일 오전 7시 17분(한국시간) 수집을 시작합니다. 수집 또는 배포가 지연되면 직전 자료를 표시합니다. 자치구 경계는 <a href="https://github.com/southkorea/seoul-maps" target="_blank" rel="noopener">southkorea/seoul-maps</a>의 2015년 JUSO 자료를 단순화해 사용했습니다. 글꼴은 Pretendard입니다.</p>')
+ modal('자료 안내',typeHelp()+guide()+ '<h3>과거 예측 연구 자료</h3><p><a target="_blank" rel="noopener" href="https://land.seoul.go.kr/land/rtms/transactionInfo.do">서울부동산정보광장</a>의 서울 아파트 매매 자료를 활용했습니다. 2025년 11월~2026년 10월 계약 중 해제 표시를 제외한 65,383건입니다. 중개거래와 직거래를 포함합니다. 단지는 법정동·지번·건물명·건축연도로 구분합니다.</p><h3>지도 읽는 법</h3><p>실거래가는 최근 365일, 과거 예측은 기존 연구 기간에 해당합니다. 두 화면의 숫자는 선택한 기간과 조건에 맞는 거래별 가격의 중앙값입니다. 구를 누르면 단지 지도로 확대됩니다. 예산은 실거래가 화면에서 거래가 상한으로, 나머지 화면에서 예측가 상한으로 적용됩니다. 면적은 전용면적입니다. 필터의 막대는 다른 조건을 충족한 구간별 단지 수입니다. 같은 단지가 여러 구간에 포함될 수 있습니다. 연차는 자료 기준 연도에서 준공연도를 뺀 값입니다. 세대수 조건을 걸면 개별 세대수를 확인할 수 없는 단지는 제외됩니다. 월별 그래프에는 거래 구성 변화도 반영됩니다.</p><h3>예측값의 기준</h3><p>과거 예측가는 기존 연구의 TabPFN Fast 회귀 결과입니다. 매달 직전 12개월로 다음 달 거래를 사후 검증했습니다. 법정동·전용면적·층·건축연도·계약월을 사용했으며, 당시 신고 시점까지는 복원하지 못했습니다. 최신 가격은 별도 실험 모델로 추정합니다. 실제 매물이나 거래 보장 가격을 의미하지 않습니다.</p><h3>저장과 출처</h3><p>관심 단지는 현재 브라우저에 저장됩니다. 매일 오전 7시 17분(한국시간) 수집을 시작합니다. 수집 또는 배포가 지연되면 직전 자료를 표시합니다. 자치구 경계는 <a href="https://github.com/southkorea/seoul-maps" target="_blank" rel="noopener">southkorea/seoul-maps</a>의 2015년 JUSO 자료를 단순화해 사용했습니다. 글꼴은 Pretendard입니다.</p>')
 }
 function reset(){clearFilters();districtMode=false;model=6;render();overview()}
 async function init(){
- const resp=await fetch('prices.bin?v=13',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
+ const resp=await fetch('prices.bin?v=14',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
  D=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json();
  A=D.apts;H=D.hist;E=D.est;histGroups=by(H,r=>r[0]);liveGroups=by(D.live,r=>r[0]);groups=liveGroups;
  order=A.map((_,id)=>id).sort((a,b)=>(liveGroups.get(b)?.length||0)-(liveGroups.get(a)?.length||0));
@@ -331,13 +321,9 @@ async function init(){
  $('gu').innerHTML=opt('','서울 전체')+gus.map(x=>opt(x,x)).join('');
  periods();
  $('likesN').textContent=fav.size||'';
- for(const k of filterIds)$(k).onchange=()=>{
-  if(k==='gu'){district($('gu').value);return}
-  const selected=apt;
-  if(k==='minHouseholds')clearSearch();
-  render();
-  if(selected!==null&&apt===null)focusArea($('gu').value);
- };
+ $('gu').onchange=()=>district($('gu').value);
+ $('period').onchange=refreshScope;
+ initRangeFilters();
  $('query').oninput=$('query').onfocus=query;
  $('query').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Escape')clearSearch();if(e.key==='Enter')$('matches').querySelector('button')?.click()};
  $('clear').onclick=clearSearch;$('reset').onclick=$('brand').onclick=$('home').onclick=reset;

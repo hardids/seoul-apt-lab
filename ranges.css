@@ -1,0 +1,126 @@
+/* The toolbar stays compact while a single editor holds the distribution and exact bounds. */
+.filters{min-width:0}
+.rangeTrigger{height:43px;flex:0 1 auto;min-width:80px;max-width:175px;justify-content:space-between;gap:13px;padding:0 14px;font-size:14px;border:1px solid #d9e0eb;border-radius:10px;background:white}
+.rangeTrigger:after{content:'';width:6px;height:6px;flex:none;border:solid #6c798d;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg)}
+.rangeTrigger span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.rangeTrigger:hover{border-color:#97b3eb}
+.rangeTrigger[aria-expanded=true]{border-color:var(--blue);box-shadow:0 0 0 2px #2059ed18}
+.rangeTrigger.active:after{border-color:currentColor}
+.rangeTrigger.active{gap:7px;padding-inline:10px;font-size:13px}
+.row .name small:first-of-type{white-space:normal;word-break:keep-all;line-height:1.4}
+#finder{flex-shrink:1;min-width:155px}
+#rangeDialog{--gutter:24px;width:min(454px,96vw);max-width:100vw;max-height:min(94dvh,calc(100dvh - 18px));border-radius:16px;overscroll-behavior:contain;box-shadow:0 9px 46px #0d264233,0 0 0 1px #dce4ef}
+#rangeDialog::backdrop{background:#10213c22;backdrop-filter:none}
+body:has(#rangeDialog[open]){overflow:hidden}
+#rangeForm{padding:19px var(--gutter) 21px;line-height:1.45}
+#rangeTitle{font-size:20px;letter-spacing:-.04em}
+#rangeClose{width:36px;height:36px;margin-right:-8px;color:var(--muted);border-radius:50%}
+#rangeClose:focus-visible{outline-offset:-3px}
+#rangeClose:hover{background:#f2f6fc}
+#rangeCaption,#rangeRegion,#rangeHint,#rangeTicks{color:#596a84;font-size:13px}
+#rangePresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:17px 0 22px}
+#rangePresets.presets-year,#rangePresets.presets-area{grid-template-columns:repeat(3,minmax(0,1fr))}
+#rangePresets button{min-height:36px;border:1px solid #dce3ed;border-radius:8px;font-size:13px;font-weight:580;word-break:keep-all;color:#405372}
+#rangePresets.presets-households button{font-size:12px}
+#rangePresets button:hover{border-color:#89acfa}
+#rangePresets button[aria-pressed=true]{color:#174fda;background:#eef4ff;border-color:#88adfa;font-weight:710}
+.rangeHeading{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#rangeSummary{font-size:17px;font-weight:740;letter-spacing:-.04em;color:#174fda}
+#rangeRegion{font-size:12px;flex:none}
+#rangePlot,#rangeTicks{position:relative;margin-inline:10px}
+#rangePlot{height:98px;cursor:pointer;touch-action:none;user-select:none;isolation:isolate}
+#rangeBars{position:absolute;inset:15px 0 13px;display:flex;align-items:end;gap:2px;background:linear-gradient(#edf2f9 1px,transparent 1px) 0 0/100% 50%}
+#rangeBars i{min-width:0;flex:1;background:#d6dfeb;border-radius:2px 2px 0 0}
+#rangeBars .inRange{background:#6c9bfb}
+#rangeBars i:hover{background:#174fda}
+.rangeTrack{position:absolute;bottom:6px;height:5px;background:#d6dfeb;border-radius:3px;inset-inline:0}
+#rangeFill{position:absolute;background:var(--blue);height:100%;border-radius:inherit}
+.rangeThumb{position:absolute;bottom:-12px;transform:translateX(-50%);width:41px;height:41px;border-radius:50%;touch-action:none;cursor:grab}
+.rangeThumb:active{cursor:grabbing}
+.rangeThumb:before{content:'';width:17px;height:17px;border:3px solid var(--blue);background:white;border-radius:50%;box-shadow:0 1px 4px #14357935}
+.rangeThumb:hover:before,.rangeThumb:focus-visible:before{box-shadow:0 0 0 5px #2059ed24}
+.rangeThumb:focus-visible{z-index:1;outline:0}
+#rangeTicks{height:22px;margin-top:13px;font-size:11px;font-variant-numeric:tabular-nums}
+#rangeTicks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#rangeTicks span:first-child{transform:translateX(-10px)}
+#rangeTicks span:last-child{transform:translateX(calc(-100% + 10px))}
+.rangeFields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:11px;margin-top:12px;color:#637491}
+.rangeFields label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border:1px solid #cfd9e8;border-radius:10px;font-size:12px;padding:7px 13px;gap:1px 4px;cursor:text}
+.rangeFields label:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px #2059ed15}
+.rangeFields label span{grid-column:1/-1}
+.rangeFields b{font-size:14px;font-weight:570;color:#3e506e}
+.rangeFields input{width:100%;appearance:textfield;font-size:17px;font-weight:675;font-variant-numeric:tabular-nums;color:var(--ink);outline:none}
+.rangeFields input::-webkit-inner-spin-button,.rangeFields input::-webkit-outer-spin-button{-webkit-appearance:none}
+.rangeFields input::placeholder{font-size:15px;font-weight:480;color:#738298}
+#rangeHint{margin-top:12px;font-size:12px;min-height:2.9em;word-break:keep-all}
+#rangeHint.invalid{color:#ad451c}
+.rangeActions{display:flex;gap:10px;margin-top:16px}
+.rangeActions button{min-height:46px;border-radius:10px;font-size:15px;font-weight:645}
+#rangeClear{flex:1;min-width:100px;border:1px solid #d9e0eb;color:#465b78}
+#rangeClear:hover{background:#f3f6fc}
+#rangeClear svg{width:16px}
+#rangeApply{flex:3;background:var(--blue);color:white}
+#rangeApply:hover{background:#1549ce}
+#rangeApply:disabled{background:#edf1f6;color:#637591;cursor:default}
+@media(min-width:761px) and (min-height:720px){
+ #rangeDialog{position:fixed;inset:var(--top) auto auto clamp(12px,calc(var(--center) - 227px),calc(100vw - 466px));margin:0;max-height:calc(100dvh - var(--top) - 12px)}
+}
+@media(max-width:1150px){
+ .rangeTrigger{gap:9px;font-size:13px;min-width:64px;padding:0 10px;max-width:143px}
+ .rangeTrigger.active{font-size:12px;gap:5px;padding-inline:6px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .filters .date.asof select{padding-right:5px}
+ .filters label i{display:none}
+ .filters label i+select{padding-left:9px}
+}
+@media(min-width:921px) and (max-width:1050px){
+ #finder{width:clamp(165px,calc(100vw - 761px),230px)}
+ #finder input{font-size:13px}
+ #finder{padding-inline:8px;gap:5px}
+}
+@media(min-width:1151px) and (max-width:1250px){
+ #finder{width:250px}
+ .rangeTrigger.active{gap:5px;padding-inline:6px;font-size:12px}
+ .filters .date.asof select{padding-right:6px}
+}
+@media(max-width:920px){
+ .rangeTrigger{height:36px;border-radius:8px}
+}
+@media(max-width:760px){
+ .tools{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:8px;padding-block:10px}
+ .filters{grid-column:1/-1;padding:0}
+ .filters #reset{position:absolute;right:16px;top:10px;height:43px}
+ .rangeTrigger{min-width:0;max-width:none;gap:4px;padding:0 9px}
+ .filters .date i{display:none}
+ .filters .date select{padding:0 16px 0 6px;font-size:clamp(11px,3vw,13px);letter-spacing:-.04em}
+ .filters .date.asof select{padding-inline:3px;text-align:center}
+ #matches{width:calc(100% + 44px)}
+}
+@media(max-width:560px){
+ #rangeDialog{width:100%;max-height:94dvh;margin:auto 0 0;inset:auto 0 0;border-radius:20px 20px 0 0;--gutter:20px}
+ #rangeDialog::backdrop{background:#10213c4d}
+ #rangeForm{padding-block:15px calc(16px + env(safe-area-inset-bottom))}
+ #rangeBars{gap:1px}
+ #rangePresets button{font-size:12px}
+ #rangePresets.presets-households{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .filters #reset{right:10px}
+ .rangeTrigger.active{font-size:11px;padding-inline:3px;gap:2px;justify-content:center}
+ .rangeTrigger.active:after{display:none}
+ #rangeRegion{font-size:11px}
+ #rangeSummary{font-size:16px}
+ #rangePresets{gap:5px}
+ #rangeTicks{font-size:10px}
+}
+@media(max-width:370px){
+ .filters #reset{right:8px}
+ .rangeTrigger{font-size:12px;padding-inline:6px}
+ #rangeDialog{--gutter:15px}
+ #rangePresets button{font-size:11px}
+ .rangeFields label{padding-inline:9px}
+ .rangeFields{gap:6px}
+ .filters .date select{font-size:10px}
+ #rangeTicks{font-size:9.5px}
+}

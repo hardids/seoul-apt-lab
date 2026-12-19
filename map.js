@@ -1,7 +1,6 @@
 'use strict';
 let map,pins,outline,tiles,visible=[],chosen=new Map,values=new Map,city={},redrawId=0;
 const modeName=()=>model===6?(trialMode()?'구별 후보':'최신 추정가'):model===5?'과거 예측가':'실거래가';
-const sizeOK=a=>$('area').value===''||+$('area').value===[40,60,85,102,Infinity].findIndex(l=>a<l);
 function mapEvents(){
  map=L.map('street',{zoomControl:false,attributionControl:false,zoomSnap:.25,zoomDelta:1,minZoom:9.5,maxZoom:19,zoomAnimation:false,markerZoomAnimation:false,maxBounds:[[37.235,126.54],[37.89,127.44]],maxBoundsViscosity:1});
  L.control.attribution({prefix:false}).addTo(map);
@@ -23,6 +22,17 @@ function overview(){map.fitBounds([[37.424,126.763],[37.704,127.19]],{padding:[2
 function initialView(){map.setView([37.5108,127.0882],15,{animate:false});paint()}
 function focusArea(gu){if(!gu){overview();return}
  let bounds=L.geoJSON(city[gu]).getBounds();map.setView(bounds.getCenter(),13.75,{animate:false});paint()}
+function filteredLocations(){
+ const gu=$('gu').value;
+ return [...values.keys()].filter(id=>D.coords[id]&&(!gu||A[id][0]===gu));
+}
+function focusFilteredResults(){
+ if(map.getZoom()==null||visible.length||!Object.values(rangeFilters).some(Boolean))return;
+ const points=filteredLocations().map(id=>D.coords[id]);
+ if(!points.length)return;
+ map.fitBounds(points,{padding:[46,78],maxZoom:15,animate:false});
+ paint();
+}
 function focusUnit(id,keep){
  let pt=D.coords[id];
  if(!pt){focusArea(A[id][0]);toast('위치가 확인되지 않아 단지 정보만 표시합니다.');return}
@@ -42,15 +52,17 @@ function paint(){
  if(!map||map.getZoom()==null)return;
  pins.clearLayers();outline.clearLayers();
  let wide=map.getZoom()<12.5,bounds=map.getBounds(),gu=$('gu').value;
- let all=[...values.keys()].filter(i=>D.coords[i]&&(!gu||A[i][0]===gu));
+ const all=filteredLocations(),constrained=Object.values(rangeFilters).some(Boolean);
+ if(constrained&&all.length<=40)wide=false;
  visible=all.filter(i=>bounds.contains(D.coords[i])).sort((a,b)=>(groups.get(b)?.length||0)-(groups.get(a)?.length||0));
  $('visibleList').textContent='이 지역 단지 '+num(visible.length)+'곳 보기';
  $('visibleList').disabled=!visible.length;
  $('status').textContent=trialMode()?'구별 후보 · 비교용 가격':wide?'자치구를 누르면 단지가 표시됩니다':model===6?'거래가 가장 많은 면적·층 기준':'단지별 거래 중앙값';
  $('street').classList.toggle('wide',wide);
  if(wide){
-  let grouped=by(model===6?[...chosen.keys()]:filtered,r=>A[model===6?r:r[0]][0]);
+  const grouped=by(model===6?[...chosen.keys()]:filtered,r=>A[model===6?r:r[0]][0]);
   for(let g of gus){
+   if(constrained&&((gu&&gu!==g)||!grouped.has(g)))continue;
    let rs=grouped.get(g)||[],v=model===6?median(rs.map(id=>values.get(id))):med(rs,model),[x,y]=centers[g];
    let poly=L.geoJSON(city[g],{style:{color:'white',weight:1.7,fillColor:v===null?'#ccd3db':colors[[7,10,15,20,Infinity].findIndex(t=>v<10000*t)],fillOpacity:.78}});
    poly.on('click',()=>district(g));outline.addLayer(poly);
@@ -72,14 +84,14 @@ function paint(){
   let name=esc(A[id][2]),v=short(values.get(id)),more=ids.length-1;
   let extra=more?'<button class="pack" data-pack="'+ids.join(',')+'" title="주변 단지 '+more+'곳 더 보기" aria-label="주변 단지 '+more+'곳 더 보기">+'+more+'</button>':'';
   let label=model===6?esc(unitText(id,chosen.get(id)[0],true))+' · '+bands[chosen.get(id)[1]]:'거래 중앙값';
-  label=householdText(id)+' · '+label;
+  label=complexFacts(id)+' · '+label;
   pin(D.coords[id],'<div class="flag"><button class="aprice" title="'+name+' · '+label+' · '+v+'" data-pin="'+id+'" aria-label="'+name+' '+label+' '+modeName()+' '+v+'"><b>'+v+'</b><span>'+name+'</span></button>'+extra+'</div>',(id===apt?'selected ':'')+(model===4?'actual':''),id===apt?3000:0)
  }
  if(!visible.length)$('status').textContent='표시할 단지가 없습니다. 위치나 필터를 변경하세요.'
 }
 function showUnits(ids,title){
- const minimum=+$('minHouseholds').value;
- const scope=minimum?num(minimum)+'세대 이상 · ':'';
+ const summary=rangeSummary();
+ const scope=summary?esc(summary)+' · ':'';
  modal(title+' '+num(ids.length)+'곳','<p>'+modeName()+' · '+scope+(model===6?'가장 많이 거래된 면적과 층 구간':'선택한 조건의 거래 중앙값')+'</p><div id="mapUnits"></div><button class="primary" id="nextUnits">더 보기</button>');
  let i=0;function next(){
  $('mapUnits').insertAdjacentHTML('beforeend',ids.slice(i,i+60).map(unitRow).join(''));
@@ -88,5 +100,5 @@ function showUnits(ids,title){
 }
 function unitRow(id){
  let a=A[id],u=chosen.get(id);
- return '<button class="row" data-place="'+id+'"><span class="name">'+esc(a[2])+'<small>'+esc(a[0]+' '+a[1])+' · '+householdText(id)+'</small>'+(model===6?'<small>'+esc(unitText(id,u[0],true))+' · '+bands[u[1]]+'</small>':'')+'</span><span class="tail blue">'+short(values.get(id))+'</span>'+icon('right')+'</button>'
+ return '<button class="row" data-place="'+id+'"><span class="name">'+esc(a[2])+'<small>'+esc(a[0]+' '+a[1])+' · '+complexFacts(id)+'</small>'+(model===6?'<small>'+esc(unitText(id,u[0],true))+' · '+bands[u[1]]+'</small>':'')+'</span><span class="tail blue">'+short(values.get(id))+'</span>'+icon('right')+'</button>'
 }

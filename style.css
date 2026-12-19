@@ -33,8 +33,7 @@ nav .current:after{content:"";height:3px;position:absolute;bottom:0;left:0;right
 .filters label i svg{width:17px}
 .filters label i+select{padding-left:37px}
 .filters .active{background:#eef4ff;border-color:#9ab7ff;color:var(--blue)}
-.filters .householdFilter select{font-variant-numeric:tabular-nums}
-.meta.householdScope{font-size:12px;color:#465f86}
+.meta.filterScope{font-size:12px;color:#465f86}
 #reset{width:43px;flex-shrink:0}
 .filters .date{margin-left:auto;border-color:transparent}
 .date select{color:#506079}
@@ -154,16 +153,11 @@ th:first-child,td:first-child{text-align:left}
 .filters label:after{right:11px}
 }
 @media(max-width:760px){
-.filters{display:grid;grid-template-columns:1fr .48fr .64fr 1.32fr 36px;overflow:visible}
-.filters .areaFilter{grid-column:2/4}
-.filters .householdFilter{grid-column:1/3;grid-row:2}
-.filters #reset{grid-column:5;grid-row:1}
+.filters{display:grid;grid-template-columns:1fr 1fr 1.08fr;overflow:visible}
 .filters label{min-width:0}
 .filters select{width:100%;padding-left:9px;padding-right:20px}
 .filters label:after{right:10px}
-.filters .date{grid-column:3/-1;grid-row:2;width:100%;margin:0;border-color:#d9e0eb}
-.filters .date select{font-size:12px;padding-right:27px}
-.filters .date i svg{width:15px}
+.filters .date{margin:0;border-color:#d9e0eb}
 .filters .active select{font-size:12px}
 .filters label:first-child i{display:none}
 .filters label:first-child select{padding-left:9px}
@@ -177,7 +171,7 @@ th:first-child,td:first-child{text-align:left}
 @media(max-width:370px){
 #extras{gap:7px}#brand{font-size:17px}
 .tools{padding-inline:8px}
-.filters{gap:4px;grid-template-columns:1fr .59fr .74fr 1.49fr 34px}
+.filters{gap:4px}
 .filters #reset{width:34px}
 .filters select,.filters label:first-child select{font-size:11px;padding-inline:4px 13px}
 .filters label:after{right:6px;width:5px;height:5px;top:13px}
@@ -213,7 +207,6 @@ th:first-child,td:first-child{text-align:left}
 @media(max-width:1100px){#status{top:73px;left:14px}}
 @media(max-width:680px){
 #status{display:none}.map{height:clamp(440px,62dvh,580px)}
-.filters .date select{padding-left:32px}
 .flag{width:80px}.aprice b{font-size:14px}.aprice span{font-size:11px}.pack{font-size:10px;right:-9px}
 .guPin{font-size:10px}.guPin strong{font-size:11px}
 #visibleList{font-size:12px;padding:9px 14px}

@@ -1,9 +1,12 @@
 'use strict';
-function meetsHouseholdMinimum(id,minimum){
- if(!minimum)return true;
+function individualHouseholds(id){
  const row=D.households?.[id];
  // A combined count cannot establish the size of an individual complex.
- return !!row&&row[3]!=='통합'&&Number.isSafeInteger(row[0])&&row[0]>=minimum;
+ return row&&row[3]!=='통합'&&Number.isSafeInteger(row[0])&&row[0]>0?row[0]:null;
+}
+function complexFacts(id){
+ const year=A[id][4];
+ return householdText(id)+(Number.isInteger(year)&&year>0?' · '+year+'년 준공':'');
 }
 function householdText(id){
  const row=D.households?.[id];

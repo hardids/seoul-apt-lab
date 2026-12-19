@@ -36,12 +36,13 @@ test('missing or zero counts never become 0 households',()=>{
 });
 
 function filterFixture(){
-  const fields=['gu','area','budget','period','minHouseholds','side','query','matches','clear'];
+  const fields=['gu','area','budget','period','households','year','side','query','matches','clear'];
   const controls=Object.fromEntries(fields.map(k=>[k,{value:'',options:[],dataset:{},setAttribute(){},
+    classList:{toggle(){}},querySelector(){return {}},
     parentNode:{classList:{toggle(){}}}}]));
   const c=vm.createContext({document:{querySelectorAll:()=>[],getElementById:k=>controls[k]}});
   const exec=s=>vm.runInContext(s,c);
-  for(const file of ['map.js','market.js','households.js'])exec(fs.readFileSync(file,'utf8'));
+  for(const file of ['map.js','market.js','households.js','ranges.js'])exec(fs.readFileSync(file,'utf8'));
   exec(app.slice(0,app.lastIndexOf('init().catch(')));
   exec(`
     map={getZoom:()=>null};side=()=>{};overview=()=>{};
@@ -54,14 +55,14 @@ function filterFixture(){
     E=Object.fromEntries(H.map(([i,date,area])=>[i,[[area,1,1,70000,date,80000,0,0,0,90000]]]));
     liveGroups=histGroups=by(H,r=>r[0]);
   `);
-  return {controls,exec};
+  return {controls,exec,limit:n=>exec('rangeFilters.households=makeRange('+(n||'null')+')')};
 }
 
 test('map and list use inclusive minimums in all price modes and omit uncertain counts',()=>{
-  const {controls,exec}=filterFixture();
+  const {limit,exec}=filterFixture();
   for(const mode of [6,7,4,5]){
     for(const [minimum,want] of [['',[0,1,2,3,4,5,6]],['500',[1,2,3]],['1000',[3]],['2000',[]]]){
-      controls.minHouseholds.value=minimum;
+      limit(minimum);
       exec('setMode('+mode+')');
       assert.deepEqual(Array.from(exec('[...values.keys()]')),want);
       assert.deepEqual(Array.from(exec('ranked.map(r=>r[0])')),want);
@@ -71,11 +72,11 @@ test('map and list use inclusive minimums in all price modes and omit uncertain 
 
 test('households combine with district, area, price and transaction month',()=>{
   const {controls,exec}=filterFixture();
-  controls.minHouseholds.value='500';controls.gu.value='송파구';
-  controls.area.value='2';controls.budget.value='8';
+  controls.gu.value='송파구';
+  exec('rangeFilters.households=makeRange(500);rangeFilters.area=makeRange(60,85,true);rangeFilters.budget=makeRange(null,8)');
   assert.equal(exec('setMode(6);ranked.map(r=>r[0]).join()'),'3');
   assert.equal(exec('setMode(7);values.size'),0);
-  controls.budget.value='7';
+  exec('rangeFilters.budget=makeRange(null,7)');
   assert.equal(exec('setMode(4);ranked.map(r=>r[0]).join()'),'3');
   controls.period.value='2601';
   assert.equal(exec('render();ranked.length'),0);
@@ -85,22 +86,22 @@ test('households combine with district, area, price and transaction month',()=>{
 
 test('search and selected complex follow the minimum and reset restores the full map',()=>{
   const {controls,exec}=filterFixture();
-  controls.minHouseholds.value='1000';controls.query.value='단지';
-  exec('apt=1;render();query()');
+  controls.query.value='단지';
+  exec('rangeFilters.households=makeRange(1000);apt=1;render();query()');
   assert.equal(exec('apt'),null);
   assert.match(controls.matches.innerHTML,/단지3/);
   assert.doesNotMatch(controls.matches.innerHTML,/단지[012456]/);
   exec('clearFilters(3)');
-  assert.equal(controls.minHouseholds.value,'1000');
+  assert.equal(exec('rangeFilters.households.low'),1000);
   exec('reset()');
-  assert.equal(controls.minHouseholds.value,'');
+  assert.equal(exec('rangeFilters.households'),null);
   assert.equal(controls.period.value,'dec');
   assert.equal(exec('values.size'),7);
 });
 
 test('nearby pin groups and the visible list only offer qualifying complexes',()=>{
-  const {controls,exec}=filterFixture();
-  controls.minHouseholds.value='500';
+  const {controls,exec,limit}=filterFixture();
+  limit(500);
   controls.street={classList:{toggle(){}}};
   controls.status={};controls.visibleList={};
   controls.mapUnits={insertAdjacentHTML(){}};controls.nextUnits={};
@@ -117,12 +118,76 @@ test('nearby pin groups and the visible list only offer qualifying complexes',()
   assert.match(exec('marker'),/data-pack="1,2,3"/);
   assert.match(exec('caption'),/500세대 이상/);
   assert.equal(controls.visibleList.textContent,'이 지역 단지 3곳 보기');
-  controls.minHouseholds.value='1000';
+  limit(1000);
   exec('render()');
   assert.match(exec('marker'),/data-pin="3"/);
   assert.doesNotMatch(exec('marker'),/data-pack/);
-  controls.minHouseholds.value='2000';
+  limit(2000);
   exec('render()');
   assert.equal(exec('marker'),'');
   assert.equal(controls.visibleList.disabled,true);
+});
+
+test('the published year sets the 5, 10 and 30 year boundaries on all four maps',()=>{
+  const {exec}=filterFixture();
+  exec('A.forEach((a,i)=>a[4]=[2021,2016,1996,1997,2026,0,2027][i])');
+  for(const mode of [6,7,4,5]){
+    exec('setMode('+mode+')');
+    for(const [idx,expected] of [[0,[0,4]],[1,[0,1,4]],[2,[2]]]){
+      exec('rangeFilters.year=shortcuts("year")['+idx+'][1];render()');
+      assert.deepEqual(Array.from(exec('[...values.keys()]')),expected);
+      assert.equal(exec('countRange(rangePopulation("year"),rangeFilters.year)'),expected.length);
+    }
+  }
+  exec('D.meta.last=20270102;rangeFilters.year=shortcuts("year")[0][1];render()');
+  assert.deepEqual(Array.from(exec('[...values.keys()]')),[4,6]);
+  assert.equal(exec('reset();values.size'),7);
+});
+
+test('custom numeric bounds are inclusive, and price and area must match the same row',()=>{
+  const {exec}=filterFixture();
+  exec('E[1].push([59.88,1,5,80000,260201,123400]);rangeFilters.year=makeRange(2018,2018);'+
+       'rangeFilters.households=makeRange(500,999);rangeFilters.area=makeRange(59.88,59.88);'+
+       'rangeFilters.budget=makeRange(7.5,8);render()');
+  assert.equal(exec('values.size'),0);
+  assert.equal(exec('rangeFilters.budget=makeRange(12.34,12.34);render();values.get(1)'),123400);
+  assert.equal(exec('inRange(85,shortcuts("area")[2][1])'),false);
+  assert.equal(exec('inRange(85,makeRange(60,85))'),true);
+  exec('reset();rangeFilters.households=makeRange(null,500);render()');
+  assert.deepEqual(Array.from(exec('[...values.keys()]')),[0,1]);
+});
+
+test('bar counts ignore repeat sales and the open filter, but honor other filters and region',()=>{
+  const {controls,exec}=filterFixture();
+  controls.gu.value='송파구';
+  exec('D.live.push(...D.live);rangeFilters.households=makeRange(500);rangeFilters.year=makeRange(2000,2010);setMode(4)');
+  assert.equal(exec('values.size'),0);
+  assert.equal(exec('const pool=rangePopulation("year");countRange(pool,null)'),2);
+  assert.equal(exec('histogram(pool,rangeScale("year",pool),"year").reduce((a,b)=>a+b)'),2);
+  assert.equal(exec('rangePopulation("area").length'),0);
+  exec('rangeFilters.year=null');
+  assert.equal(exec('const areas=rangePopulation("area");histogram(areas,rangeScale("area",areas),"area").reduce((a,b)=>a+b)'),2);
+});
+
+test('slider ticks round trip through the price and size scales including the tail',()=>{
+  const {exec}=filterFixture();
+  for(const k of ['area','budget','year','households']){
+    assert.equal(exec('(()=>{const s=rangeScale("'+k+'",[]);return s.ticks.every(t=>scaleValue(s,scalePosition(s.ticks,t))===t)})()'),true);
+  }
+});
+
+test('reframe an empty viewport only for matching, located units in the chosen district',()=>{
+  const {exec,controls}=filterFixture();
+  controls.gu.value='중구';
+  exec(`
+    D.coords=order.map(i=>[37.5,127+i/100]);
+    rangeFilters.households=makeRange(500);render();
+    let refits=[];map={getZoom:()=>14,fitBounds:points=>refits.push(points)};paint=()=>{};
+    focusFilteredResults();
+  `);
+  assert.equal(exec('refits.length'),1);
+  assert.equal(exec('refits[0].length'),1);
+  assert.equal(exec('refits[0][0]===D.coords[1]'),true);
+  exec('visible=[1];focusFilteredResults();visible=[];values.clear();focusFilteredResults()');
+  assert.equal(exec('refits.length'),1);
 });
