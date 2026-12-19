@@ -8,6 +8,7 @@ import warnings
 import numpy as np
 
 from comparable import inputs,predict
+from signals import augment
 
 # Verify the exact public Prior Labs v2 regression checkpoint before opening it.
 # No remote inference, no transaction uploads. See tabpfn-LICENSE.txt.
@@ -15,6 +16,7 @@ NAME='tabpfn-v2-regressor.ckpt'
 REVISION='02a44705ff7790b50cded404bc59adb94da456a1'
 CHECKSUM='2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736'
 URL=f'https://huggingface.co/Prior-Labs/TabPFN-v2-reg/resolve/{REVISION}/{NAME}'
+MARKET_GROUPS='RW'
 WEIGHT=20
 CONTEXT=800
 POOL=8000
@@ -95,13 +97,16 @@ def combine(light,tab):
     return ((100-WEIGHT)*light+WEIGHT*tab+50)//100
 
 
-def ensemble(apts,history,requested,cutoff):
-    data=inputs(apts,history,requested,cutoff)
-    light=predict(*data)
+def ensemble(apts,history,requested,cutoff,signals,compare=False):
+    rows=[]
+    data=inputs(apts,history,requested,cutoff,market_rows=rows)
+    enriched=augment(data,signals.matrix(rows),MARKET_GROUPS)
+    light=predict(*enriched)
     tab=tab_prices(*data)
     prices=combine(light,tab)
+    reference=combine(predict(*data),tab).tolist() if compare else None
     print(f'Cutoff {cutoff}: {len(light)} LightGBM + {len(tab)} TabPFN predictions',flush=True)
-    return prices.tolist(),light.tolist(),tab.tolist(),len(data[3])
+    return prices.tolist(),light.tolist(),tab.tolist(),len(data[3]),reference
 
 
 if __name__=='__main__':

@@ -12,8 +12,8 @@ import re
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / 'forecasts'
-VERSION = 'TabPFN-v2-LightGBM-v3'
-SUPPORTED = {'lgbm-365-band-v1','comparable-lgbm-v2',VERSION}
+VERSION = 'TabPFN-v2-LightGBM-market-v4'
+SUPPORTED = {'lgbm-365-band-v1','comparable-lgbm-v2','TabPFN-v2-LightGBM-v3',VERSION}
 
 
 def ymd(t):
@@ -51,7 +51,7 @@ def snapshot(data, published, attempt):
         raise ValueError('Unexpected number of apartment keys')
     if meta.get('model',VERSION)!=VERSION:
         raise ValueError('Unexpected model version')
-    return dict(version=VERSION,tabPFN=meta.get('tabPFN'),run=meta['run'],attempt=attempt,
+    return dict(version=VERSION,market=meta.get('market'),tabPFN=meta.get('tabPFN'),run=meta['run'],attempt=attempt,
                 published=published.isoformat(),collected=meta['updated'],
                 end=meta['last'],count=sum(len(u) for _,u in rows),rows=sorted(rows))
 

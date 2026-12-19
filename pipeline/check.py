@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 from collections import Counter
 from build import read_gzip, ROOT, VERSION
-from blend import WEIGHT,CHECKSUM,CONTEXT
+from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS
 
 out = ROOT / '_site'
 data = read_gzip(out/'prices.bin')
@@ -32,6 +32,15 @@ assert all(u[5]>0 and u[2]>0 and 0<=u[1]<=3 for units in est.values() for u in u
 assert all(0<=int(i)<len(a) for i in est)
 assert meta['validation'][1] < meta['last']
 assert all(v>0 for v in meta['score'])
+m=meta['market']
+assert len(m['districts'])==26 and m['active']==MARKET_GROUPS
+assert m['ratePublished']<=meta['last'] and m['week']<=m['weekPublished']<=meta['last']
+assert m['volumeLast']<meta['last'] and m['volumeFirst']<m['volumeLast']
+assert m['districts']['서울']['volume']==sum(v['volume'] for g,v in m['districts'].items() if g!='서울')
+assert len(data['jeonse'])==m['ratioComplexes'] and m['ratioComplexes']>=len(est)*.35
+assert all(value>0 for a in data['jeonse'].values() for value in a.values())
+macro=json.loads((out/'market-series.json').read_text(encoding='utf8'))
+assert macro['report']==m['report'] and len(macro['weekly'])>=120 and len(macro['rates'])>=25
 audit=data['audit']
 summary=audit['summary']
 assert summary==meta['forward'] and summary['days']>0

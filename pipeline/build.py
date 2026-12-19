@@ -9,10 +9,12 @@ from pathlib import Path
 import shutil
 from statistics import median
 
-from blend import ensemble,WEIGHT,CONTEXT,POOL,CHECKSUM
+from blend import ensemble,WEIGHT,CONTEXT,POOL,CHECKSUM,MARKET_GROUPS
+from signals import Signals
+import math
 from forecast_log import evaluate, VERSION
 
-STATIC = ['index.html','icon.svg','app.js','map.js','accuracy.js','style.css','font-license.txt',
+STATIC = ['index.html','icon.svg','app.js','market.js','map.js','accuracy.js','style.css','font-license.txt',
           'leaflet-LICENSE.txt','tabpfn-LICENSE.txt','font.woff2','leaflet.js','leaflet.css']
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,7 +46,7 @@ def prepare(base, records):
     return sorted(live,key=lambda r:(-r[1],r[0],r[2],r[3],r[4]))
 
 
-def estimate(apts, live, older, asof):
+def estimate(apts, live, older, asof, rents, macro):
     """Fit on recent examples and use older sales only for their reference prices."""
     # Do not publish historical-only buildings or alter the IDs used in the map.
     catalog=apts.copy()
@@ -59,6 +61,7 @@ def estimate(apts, live, older, asof):
     recent=sorted((r for r in live if not r[5] and r[3]>0),
                   key=lambda r:(r[1],r[0],r[2],r[3],r[4]))
     history.extend(recent)
+    signals=Signals(catalog,history,rents,macro)
 
     # Match v1's eligibility. Hide the whole test window, including its first day.
     first=int((day(asof)-dt.timedelta(days=59)).strftime('%Y%m%d'))
@@ -67,18 +70,27 @@ def estimate(apts, live, older, asof):
     test=[r for r in recent if first<=r[1]<=last and r[0] in known]
     if len(test)<100:
         raise ValueError('Insufficient holdout')
-    results,light,tab,trained=ensemble(catalog,history,[(r[0],r[2],band(r[3])) for r in test],first)
+    results,light,tab,trained,reference=ensemble(
+        catalog,history,[(r[0],r[2],band(r[3])) for r in test],first,signals,compare=True)
     errors=[abs(r[4]-p) for r,p in zip(test,results)]
     score=[len(test),round(median(errors)),round(sum(errors)/len(errors))]
     def mape(prices):
         return round(100*sum(abs(r[4]-p)/r[4] for p,r in zip(prices,test))/len(test),4)
-    comparison=dict(lightGBM=mape(light),tabPFN=mape(tab),blend=mape(results))
+    comparison=dict(lightGBM=mape(light),tabPFN=mape(tab),blend=mape(results),previous=mape(reference))
 
     buckets=defaultdict(list)
     for r in recent:
         buckets[(r[0],r[2],band(r[3]))].append(r)
     cutoff=int((day(asof)+dt.timedelta(days=1)).strftime('%Y%m%d'))
-    predictions,light,tab,count=ensemble(catalog,history,list(buckets),cutoff)
+    predictions,light,tab,count,_=ensemble(catalog,history,list(buckets),cutoff,signals)
+    market=signals.summary(cutoff)
+    ratios=defaultdict(dict)
+    for gid,area,b in buckets:
+        ratio=signals.ratio(gid,area,cutoff)
+        if math.isfinite(ratio):
+            ratios[gid][int(area)]=round(100*ratio,2)
+    market.update(active=MARKET_GROUPS,ratioComplexes=len(ratios),rents=len(rents),
+                  latestRent=max(r[5] for r in rents),report=macro['report'])
     estimates=defaultdict(list)
     for ((gid,area,b),rows),price,lgb,pfn in zip(buckets.items(),predictions,light,tab,strict=True):
         if not 0 < price < 100000000:
@@ -89,7 +101,7 @@ def estimate(apts, live, older, asof):
         units.sort(key=lambda r:(r[0],r[1]))
     if len(estimates)<2000 or sum(u[2] for units in estimates.values() for u in units)!=len(recent):
         raise ValueError('Incomplete prediction coverage')
-    return estimates,count,score,[first,last,trained],comparison,len(recent)
+    return estimates,count,score,[first,last,trained],comparison,len(recent),market,ratios
 
 
 def build(window, dest):
@@ -104,18 +116,24 @@ def build(window, dest):
             or any(not meta['historyFirst']<=r[5]<meta['first'] or r[7]<=0 or r[9] for r in older)):
         raise ValueError('Invalid reference history')
     live=prepare(base,records)
-    est,count,score,validation,comparison,recent=estimate(base['apts'],live,older,meta['last'])
+    stamp,rents=read_gzip(window.parent/'rents.json.gz')
+    macro=json.loads((window.parent/'market-series.json').read_text(encoding='utf8'))
+    if stamp!=meta['last'] or {r[0] for r in rents}!=set(meta['counts']):
+        raise ValueError('Missing rental districts or wrong collection date')
+    est,count,score,validation,comparison,recent,market,ratios=estimate(
+        base['apts'],live,older,meta['last'],rents,macro)
     audit=evaluate(base['apts'],live)
     meta.update(run=os.getenv('GITHUB_RUN_ID','local'),attempt=int(os.getenv('GITHUB_RUN_ATTEMPT','1')),
                 forward=audit['summary'],trained=count,estimates=len(est),mapped=sum(bool(base['coords'][i]) for i in est),
                 model=VERSION,validation=validation,score=score,mape=comparison['blend'],eligibleRecent=recent,
-                componentMAPE=comparison,tabPFN=dict(version='v2',weight=WEIGHT,context=CONTEXT,
+                market=market,componentMAPE=comparison,tabPFN=dict(version='v2',weight=WEIGHT,context=CONTEXT,
                     pool=POOL,sha256=CHECKSUM,prices=sum(map(len,est.values()))),
                 complexes=len({r[0] for r in live}))
     # The original TabPFN backtest is deliberately not backfilled with fitted prices.
     base.update(live=[[i,d%1000000,a,f,p,None,direct] for i,d,a,f,p,direct in live],
-                est=est,count=count,score=score,meta=meta,audit=audit)
+                est=est,count=count,score=score,meta=meta,audit=audit,jeonse=ratios)
     dest.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(window.parent/'market-series.json',dest/'market-series.json')
     for asset in STATIC:
         shutil.copyfile(ROOT/asset,dest/asset)
     data=json.dumps(base,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()

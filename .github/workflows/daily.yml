@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths-ignore:
       - 'last-published.json'
+      - 'market-series.json'
       - 'forecasts/**'
       - '**.md'
 
@@ -23,7 +24,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 40
     env:
       OMP_NUM_THREADS: '4'
       OPENBLAS_NUM_THREADS: '1'
@@ -59,6 +60,7 @@ jobs:
         if: steps.check.outputs.ready == 'true'
         run: |
           node --check app.js
+          node --check market.js
           node --check map.js
           node --check accuracy.js
           python -m pip install --only-binary=:all: 'torch @ https://download.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d'
@@ -75,12 +77,16 @@ jobs:
       - name: Collect Seoul transactions and reconcile cancellations
         if: steps.check.outputs.ready == 'true'
         run: python pipeline/collect.py
+      - name: Collect jeonse contracts and verify BOK and REB releases
+        if: steps.check.outputs.ready == 'true'
+        run: python pipeline/market.py
       - name: Retrain, validate and generate the site
         if: steps.check.outputs.ready == 'true'
         run: |
           python pipeline/build.py
           python pipeline/check.py
           echo '### Seoul update (KST)' >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"- Rent contracts \(.market.rents)\n- BOK release \(.market.ratePublished)\n- REB release \(.market.weekPublished)\n- Active groups \(.market.active)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
           jq -r '"- Model \(.model)\n- TabPFN prices \(.tabPFN.prices) at \(.tabPFN.weight)%\n- Holdout MAPE (%) \(.componentMAPE)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
           jq -r '"- Latest contract \(.latest)\n- Active transactions \(.total)\n- Training rows \(.trained)\n- Estimated complexes \(.estimates)\n- Located complexes \(.mapped)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
       - if: steps.check.outputs.ready == 'true'
@@ -121,7 +127,10 @@ jobs:
             if curl --max-time 15 -fsSL "https://hardids.github.io/seoul-apt-lab/status.json?release=$revision" -o status.json &&
                jq -e --arg run "$GITHUB_RUN_ID" --argjson a "$GITHUB_RUN_ATTEMPT" '.run==$run and .attempt==$a and (.counts|length)==25 and .trained>0' status.json >/dev/null &&
                curl --max-time 25 -fsSL "https://hardids.github.io/seoul-apt-lab/prices.bin?release=$revision" -o verified.bin &&
+               curl --max-time 15 -fsSL "https://hardids.github.io/seoul-apt-lab/market-series.json?release=$revision" -o releases.json &&
+               jq -e --slurpfile status status.json '(.report==$status[0].market.report) and (.weekly[-1][1]==$status[0].market.weekPublished) and (.rates[-1][2]==$status[0].market.rateId)' releases.json >/dev/null &&
                python3 pipeline/forecast_log.py verified.bin status.json --attempt "$GITHUB_RUN_ATTEMPT"; then
+              cp releases.json market-series.json
               cp status.json last-published.json
               verified=yes
               break
@@ -131,7 +140,7 @@ jobs:
           test "${verified:-}" = yes
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- forecasts last-published.json
+          git add -- forecasts last-published.json market-series.json
           git commit -m "Archive confirmed forecasts for run $GITHUB_RUN_ID ($GITHUB_RUN_ATTEMPT)"
           git pull --rebase origin main
           git push origin HEAD:main

@@ -214,3 +214,11 @@ th:first-child,td:first-child{text-align:left}
 .mixNote{margin:10px 0 0;color:#235ab0;font-size:13px;font-weight:620}
 @media(max-width:560px){#brand small{font-size:10px}.modelParts{font-size:12px}}
 @media(max-width:365px){#brand svg{display:none}}
+.marketGrid{display:grid;grid-template-columns:1fr 1fr;gap:17px 12px;margin:18px 0 0}
+.marketGrid dt{font-size:13px;font-weight:550;color:#536983}
+.marketGrid dd{margin:4px 0;font-size:21px;line-height:1.25;letter-spacing:-.025em;font-weight:730;color:#152940;font-variant-numeric:tabular-nums}
+.marketGrid small{font-size:12px;color:#536983;line-height:1.4}
+.marketActive{border-top:1px solid var(--line);margin:16px 0 4px;padding-top:13px;font-size:12px;color:#536983}
+.marketTags{font-size:13px;font-weight:630;color:#235ab0;margin:0;line-height:1.6}
+.leaseLine{border-top:1px solid #d6e1f3;display:flex;justify-content:space-between;color:#465b78;padding-top:10px;margin:12px 0;font-size:13px}
+@media(max-width:390px){.marketGrid small{font-size:11px}.marketGrid dt{font-size:12px}.marketGrid dd{font-size:19px}}
