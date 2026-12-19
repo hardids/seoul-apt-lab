@@ -155,7 +155,7 @@ function activeRows(){
 }
 function decStats(){
  let [from,to,n]=D.meta.validation;
- const comparison=[['개선 LightGBM', np.float64(4.37)], ['구별 TabPFN', np.float64(4.64)], ['TabPFN Fast', np.float64(4.85)], ['TabPFN 일반형', np.float64(5.05)], ['기존 LightGBM', np.float64(6.36)]];
+ const comparison=[['개선 LightGBM',4.37],['구별 TabPFN',4.64],['TabPFN Fast',4.85],['TabPFN 일반형',5.05],['기존 LightGBM',6.36]];
  modal('예측 성과',
   '<h2>최신 추정 모델 검증</h2><p>서울 전체 · '+fullDay(from)+' ~ '+fullDay(to)+' · 지상층 중개거래</p>'+
   '<div class="box"><small>평균 절대오차율</small><strong class="hero blue">'+D.meta.mape.toFixed(2)+'%</strong>'+
