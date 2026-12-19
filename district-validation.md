@@ -2,6 +2,8 @@
 
 [가격 지도](https://hardids.github.io/seoul-apt-lab/) · [기존 모델 검증](validation.md) · [선정 코드](pipeline/district_selection.py) · [월별 오차 합계](pipeline/district_errors.json) · [배포 실행](https://github.com/hardids/seoul-apt-lab/actions/runs/50445449744)
 
+**운영 변경** · 현재는 [계약 전 실적에 따라 자치구별 기본 모델을 자동으로 선택](auto-selection.md)합니다. 아래는 후보 조합을 최초로 정한 연구 결과입니다.
+
 2026년 12월 19일. 서울 25개 구에서 **주택담보대출금리와 주간 아파트 매매가격지수**를 쓰던 기본 추정가를 유지했습니다. 지도에서 **구별 후보**를 선택하면 각 구에서 과거 12개월 동안 평균 절대오차율이 가장 낮았던 조합의 가격을 볼 수 있습니다. 후보 가격은 매일 다시 계산합니다. 후보 조합은 이번 연구 시점에 고정했습니다.
 
 ## 기존 모델과의 비교
