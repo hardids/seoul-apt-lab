@@ -76,7 +76,7 @@ function decSide(){
  let title=unit?u[2]:g||'서울 전체';
  let back=(unit||g)?'<button class="back" id="back">'+icon('back')+(unit&&g?g:'서울 전체')+' 보기</button>':'';
  let action=unit?'<button id="fav" aria-label="관심 단지 전환" aria-pressed="'+fav.has(apt)+'" class="fav '+(fav.has(apt)?'saved':'')+'">'+icon('heart')+'</button>':'<span class="pill">2026년 12월</span>';
- let meta=unit?esc(u[0]+' '+u[1]+' '+u[3])+(u[4]?' · '+u[4]+'년 준공':'')+(!D.coords[apt]?' · 위치 미확인':''):'추정 가능 '+num(ids.length)+'곳 · 지도 표시 '+num(ids.filter(i=>D.coords[i]).length)+'곳';
+ let meta=unit?esc(u[0]+' '+u[1]+' '+u[3])+(u[4]?' · '+u[4]+'년 준공':'')+(!D.coords[apt]?' · 위치 미확인':''):'추정 가능 단지 '+num(ids.length)+'곳';
  let html='<section class="block">'+back+'<div class="between"><h1>'+esc(title)+'</h1>'+action+'</div><p class="meta">'+meta+'</p>';
  if(unit&&r){
   html+='<div class="box unitbox"><small>2026년 12월 추정가</small><strong class="hero blue">'+money(r[5])+'원</strong><div class="meta">전용 '+r[0]+'㎡ · '+bands[r[1]]+' · 비교 거래 '+r[2]+'건</div></div>'+
@@ -104,7 +104,7 @@ function decStats(){
  modal('예측 성과','<h2>12월 추정 모델 검증</h2><p>2026년 12월의 실제 성과는 아직 확인되지 않았습니다. 같은 방식으로 10월 거래를 예측한 서울 전체 결과입니다.</p><div class="box"><small>절대오차 중앙값</small><strong class="hero blue">'+num(D.score[1])+'만원</strong><p>평균 절대오차 '+num(D.score[2])+'만원 · '+num(D.score[0])+'건</p></div><p>2025년 10월~2026년 9월 중개거래를 학습하고, 해당 기간에 거래된 단지의 2026년 10월 지상층 중개거래로 평가했습니다.</p><button class="primary" id="histStats">과거 예측 성과 보기</button>');
  $('histStats').onclick=()=>{setMode(5);stats()}
 }
-function guide(){return '<h3>2026년 12월 추정가</h3><p>2025년 12월부터 2026년 11월까지 중개거래로 학습한 LightGBM 실험 모델입니다. 예산과 면적 조건을 만족하는 조합 중 거래가 가장 많았던 전용면적과 층 구간을 표시하며, 동률이면 최근 계약을 우선합니다. 11월 거래는 신고 시차가 있습니다.</p><h3>단지 위치와 상세 정보</h3><p>지도 핀은 <a target="_blank" rel="noopener" href="https://data.seoul.go.kr/dataList/OA-15818/S/1/datasetView.do">서울시 공동주택 아파트 정보</a> 또는 <a target="_blank" rel="noopener" href="https://github.com/gisman/geocoder-kr">geocoder-kr</a>의 단지·지번 대표점입니다. 개별 동의 위치와 다를 수 있습니다. 이름과 주소를 대조한 단지에 한해 서울시 공개 단지 정보를 추가했습니다. 지도의 +숫자는 겹쳐 있는 주변 단지 수입니다.</p>'}
+function guide(){return '<h3>2026년 12월 추정가</h3><p>2025년 12월부터 2026년 11월까지 중개거래로 학습한 LightGBM 실험 모델입니다. 예산과 면적 조건을 만족하는 조합 중 거래가 가장 많았던 전용면적과 층 구간을 표시하며, 동률이면 최근 계약을 우선합니다. 11월 거래는 신고 시차가 있습니다.</p><h3>단지 위치와 상세 정보</h3><p>지도 핀은 <a target="_blank" rel="noopener" href="https://data.seoul.go.kr/dataList/OA-15818/S/1/datasetView.do">서울시 공동주택 아파트 정보</a> 또는 <a target="_blank" rel="noopener" href="https://github.com/gisman/geocoder-kr">geocoder-kr</a>의 단지·지번 대표점입니다. 추가 25곳은 <a href="https://heyzip.kr/" target="_blank" rel="noopener">헤이집</a>에 공개된 해당 지번의 건물 좌표와 대조했습니다. 개별 동의 위치와 다를 수 있습니다. 이름과 주소를 대조한 단지에 한해 서울시 공개 단지 정보를 추가했습니다. 지도의 +숫자는 겹쳐 있는 주변 단지 수입니다.</p>'}
 
 
 function chart(a){
@@ -178,7 +178,7 @@ function info(){
 }
 function reset(){clearFilters();model=6;render();overview()}
 async function init(){
- const resp=await fetch('prices.bin');if(!resp.ok)throw Error('데이터 로딩 실패');
+ const resp=await fetch('prices.bin?v=2');if(!resp.ok)throw Error('데이터 로딩 실패');
  D=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json();
  A=D.apts;H=D.hist;E=D.est;groups=by(H,r=>r[0]);order=[...groups.keys()].sort((a,b)=>groups.get(b).length-groups.get(a).length);
  terms=A.map(a=>norm(a.join(' '))+' '+norm(a[0]+a[2]));
