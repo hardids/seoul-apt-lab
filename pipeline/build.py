@@ -11,8 +11,9 @@ from statistics import median
 
 import lightgbm as lgb
 import numpy as np
+from forecast_log import evaluate
 
-STATIC = ['index.html','icon.svg','app.js','map.js','style.css','font-license.txt',
+STATIC = ['index.html','icon.svg','app.js','map.js','accuracy.js','style.css','font-license.txt',
           'leaflet-LICENSE.txt','font.woff2','leaflet.js','leaflet.css']
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -108,11 +109,13 @@ def build(window, dest):
         raise ValueError('Wrong time interval')
     live=prepare(base,records)
     est,count,score,validation=estimate(base['apts'],live,meta['last'])
-    meta.update(run=os.getenv('GITHUB_RUN_ID','local'),trained=count,estimates=len(est),mapped=sum(bool(base['coords'][i]) for i in est),
+    audit=evaluate(base['apts'],live)
+    meta.update(run=os.getenv('GITHUB_RUN_ID','local'),attempt=int(os.getenv('GITHUB_RUN_ATTEMPT','1')),
+                forward=audit['summary'],trained=count,estimates=len(est),mapped=sum(bool(base['coords'][i]) for i in est),
                 validation=validation,score=score,complexes=len({r[0] for r in live}))
     # The original TabPFN backtest is deliberately not backfilled with fitted prices.
     base.update(live=[[i,d%1000000,a,f,p,None,direct] for i,d,a,f,p,direct in live],
-                est=est,count=count,score=score,meta=meta)
+                est=est,count=count,score=score,meta=meta,audit=audit)
     dest.mkdir(parents=True,exist_ok=True)
     for asset in STATIC:
         shutil.copyfile(ROOT/asset,dest/asset)

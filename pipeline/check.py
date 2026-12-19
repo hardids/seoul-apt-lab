@@ -22,4 +22,12 @@ assert all(u[5]>0 and u[2]>0 and 0<=u[1]<=3 for units in est.values() for u in u
 assert all(0<=int(i)<len(a) for i in est)
 assert meta['validation'][1] < meta['last']
 assert all(v>0 for v in meta['score'])
+audit=data['audit']
+summary=audit['summary']
+assert summary==meta['forward'] and summary['days']>0
+assert len(audit['matches'])==summary['n']==sum(x['n'] for x in audit['apartments'].values())
+assert summary['n']+summary['unmatched']==summary['eligible']
+assert len({x[0] for x in audit['matches']})==summary['n']
+assert all(when<20000000+live[idx][1] and price>0 and live[idx][3]>0
+           for idx,when,price in audit['matches'])
 print('Verified site bundle for',meta['last'])

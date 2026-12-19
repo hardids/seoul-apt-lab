@@ -188,6 +188,10 @@ function pricebox(a){return '<div class="pricebox"><div><small><b class="dot"></
 function listRows(start=0,limit=5){return ranked.slice(start,start+limit).map(([id,a],i)=>'<button class="row" data-unit="'+id+'"><span class="rank">'+(i+start+1)+'</span><span class="name">'+esc(A[id][2])+'<small>'+esc(A[id][0]+' '+A[id][1])+' · '+num(a.length)+'건</small></span><span class="tail">'+short(med(a,model))+'<small>'+(model===5?'예측':'실거래')+' 중앙값</small></span>'+icon('right')+'</button>').join('')}
 function tx(a){return '<table><thead><tr><th>계약일</th><th>전용㎡</th><th>층</th><th>예측가</th><th>실거래가</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+date(r[1]).slice(2)+(r[6]?'*':'')+'</td><td>'+Number(r[2].toFixed(2))+'</td><td>'+r[3]+'</td><td class="blue">'+short(r[5])+'</td><td>'+short(r[4])+'</td></tr>').join('')+'</tbody></table><p class="meta">* 표시된 계약은 직거래 · 가격은 0.1억 단위 반올림</p>'}
 function side(){
+ renderSide();
+ if(apt!==null&&model!==5)$('side').querySelector('.block').insertAdjacentHTML('afterend',accuracyPanel())
+}
+function renderSide(){
  if(model===6){decSide();return}
  if(model===4){realSide();return}
 
@@ -235,7 +239,7 @@ function info(){
 }
 function reset(){clearFilters();model=6;render();overview()}
 async function init(){
- const resp=await fetch('prices.bin?v=3',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
+ const resp=await fetch('prices.bin?v=4',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
  D=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json();
  A=D.apts;H=D.hist;E=D.est;histGroups=by(H,r=>r[0]);liveGroups=by(D.live,r=>r[0]);groups=liveGroups;
  order=A.map((_,id)=>id).sort((a,b)=>(liveGroups.get(b)?.length||0)-(liveGroups.get(a)?.length||0));
@@ -248,7 +252,7 @@ async function init(){
  $('query').oninput=$('query').onfocus=query;
  $('query').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Escape')clearSearch();if(e.key==='Enter')$('matches').querySelector('button')?.click()};
  $('clear').onclick=clearSearch;$('reset').onclick=$('brand').onclick=$('home').onclick=reset;
- $('stats').onclick=stats;$('calc').onclick=()=>calculator(apt);$('info').onclick=info;
+ $('stats').onclick=()=>model===5?stats():auditView();$('calc').onclick=()=>calculator(apt);$('info').onclick=info;
  $('likes').onclick=()=>modal('관심 단지',[...fav].filter(i=>A[i]).map(i=>item(i)).join('')||'<p class="empty">단지 상세 화면에서 하트를 누르면 여기에 저장됩니다.</p>');
  $('close').onclick=()=>$('overlay').close();
  document.addEventListener('click',e=>{
@@ -257,6 +261,7 @@ async function init(){
   if(e.target===$('overlay')&&!e.target.closest('.dh,#content')){let r=$('overlay').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('overlay').close()}
   if(!b)return;let d=b.dataset;
   if(d.mode){setMode(+d.mode)}
+  if(d.audit)auditView();
   if(d.gu)district(d.gu);
   if(d.place!=null)openApt(+d.place);if(d.open!=null)openApt(+d.open,true);
   if(d.unit!=null)openApt(+d.unit);

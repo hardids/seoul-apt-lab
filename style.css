@@ -196,3 +196,12 @@ th:first-child,td:first-child{text-align:left}
 .barline b{height:100%;background:#14a391;display:block;border-radius:3px}
 .barline strong,.barline small:last-child{text-align:right}
 @media(max-width:420px){.sync{font-size:12px}.filters .active select{font-size:11px}}
+.auditPanel .more,.auditLink{margin-top:14px}
+.auditMetrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
+.auditMetrics strong{display:block;font-size:21px;font-weight:720;letter-spacing:-.03em}
+.auditTabs{display:flex;padding:4px;gap:4px;background:var(--pale);border-radius:10px;margin-top:18px}
+.auditTabs button{flex:1;font-size:14px;color:var(--muted);padding:8px 2px;border-radius:8px}
+.auditTabs button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:var(--shadow)}
+.auditTrade{display:grid;gap:5px;border-bottom:1px solid var(--line);padding:14px 0;font-size:14px}
+.auditTrade b{font-weight:630}.pager{padding:16px 0}.pager button{color:var(--blue);font-size:14px}
+.pager button:disabled{color:#939eb0;cursor:default}

@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths-ignore:
       - 'last-published.json'
+      - 'forecasts/**'
       - '**.md'
 
 concurrency:
@@ -38,7 +39,9 @@ jobs:
           if [[ "$CRON" == "47 3 * * *" ]]; then
             today=$(TZ=Asia/Seoul date +%Y%m%d)
             published=$(curl -fsSL --max-time 20 "https://hardids.github.io/seoul-apt-lab/status.json?check=$GITHUB_RUN_ID" | jq -r '.last' || true)
-            if [[ "$published" == "$today" ]]; then ready=false; fi
+            saved=$(jq -r '.last' last-published.json)
+            if [[ "$published" == "$today" && "$saved" == "$today" ]] &&
+               compgen -G "forecasts/*/*/$today-*.json.gz" >/dev/null; then ready=false; fi
           fi
           echo "ready=$ready" >> "$GITHUB_OUTPUT"
       - if: steps.check.outputs.ready == 'true'
@@ -52,6 +55,8 @@ jobs:
         run: |
           node --check app.js
           node --check map.js
+          node --check accuracy.js
+          python -m unittest discover -s pipeline -p 'test_*.py'
           python -m pip install --only-binary=:all: -r pipeline/requirements.txt
       - name: Collect Seoul transactions and reconcile cancellations
         if: steps.check.outputs.ready == 'true'
@@ -91,23 +96,28 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Verify public status and record the publication totals
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Verify the live bundle and preserve its actual forecasts
         run: |
-          today=$(TZ=Asia/Seoul date +%Y%m%d)
           for attempt in {1..12}; do
-            if curl --max-time 12 -fsSL "https://hardids.github.io/seoul-apt-lab/status.json?release=$GITHUB_RUN_ID-$attempt" -o status.json &&
-               jq -e --arg date "$today" --arg run "$GITHUB_RUN_ID" '(.last|tostring)==$date and .run==$run and (.counts|length)==25 and .trained>0' status.json >/dev/null; then
-              cp status.json verified.json
+            revision="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt"
+            if curl --max-time 15 -fsSL "https://hardids.github.io/seoul-apt-lab/status.json?release=$revision" -o status.json &&
+               jq -e --arg run "$GITHUB_RUN_ID" --argjson a "$GITHUB_RUN_ATTEMPT" '.run==$run and .attempt==$a and (.counts|length)==25 and .trained>0' status.json >/dev/null &&
+               curl --max-time 25 -fsSL "https://hardids.github.io/seoul-apt-lab/prices.bin?release=$revision" -o verified.bin &&
+               python3 pipeline/forecast_log.py verified.bin status.json --attempt "$GITHUB_RUN_ATTEMPT"; then
+              cp status.json last-published.json
+              verified=yes
               break
             fi
             sleep 10
           done
-          test -s verified.json
-          api="repos/$GITHUB_REPOSITORY/contents/last-published.json"
-          old=$(gh api "$api" --jq .sha 2>/dev/null || true)
-          args=()
-          if [[ -n "$old" ]]; then args+=(-f "sha=$old"); fi
-          gh api --method PUT "$api" -f branch=main -f "message=Record verified Seoul price update $today" -f "content=$(base64 -w0 verified.json)" "${args[@]}" --silent
+          test "${verified:-}" = yes
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- forecasts last-published.json
+          git commit -m "Archive confirmed forecasts for run $GITHUB_RUN_ID ($GITHUB_RUN_ATTEMPT)"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
