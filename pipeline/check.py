@@ -1,0 +1,25 @@
+"""Validate the exact Pages bundle, not just the downloaded inputs."""
+from pathlib import Path
+import json
+from collections import Counter
+from build import read_gzip, ROOT
+
+out = ROOT / '_site'
+data = read_gzip(out/'prices.bin')
+meta = json.loads((out/'status.json').read_text(encoding='utf8'))
+a, live, est = data['apts'], data['live'], data['est']
+assert meta == data['meta']
+assert len(data['hist']) == 65383
+assert len(a) == len(data['coords'])
+assert len(live) == meta['total'] == sum(meta['counts'].values())
+assert len(meta['counts']) == 25
+assert Counter(a[r[0]][0] for r in live) == meta['counts']
+assert max(r[1] for r in live) == meta['latest'] % 1000000
+assert all(meta['first'] % 1000000 <= r[1] <= meta['last'] % 1000000 and r[4]>0 for r in live)
+assert len(est) == meta['estimates'] and meta['mapped'] >= len(est)*.85
+assert sum(not r[6] and r[3]>0 for r in live) == data['count'] == meta['trained']
+assert all(u[5]>0 and u[2]>0 and 0<=u[1]<=3 for units in est.values() for u in units)
+assert all(0<=int(i)<len(a) for i in est)
+assert meta['validation'][1] < meta['last']
+assert all(v>0 for v in meta['score'])
+print('Verified site bundle for',meta['last'])

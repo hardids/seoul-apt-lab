@@ -1,6 +1,6 @@
 'use strict';
 let map,pins,outline,tiles,visible=[],chosen=new Map,values=new Map,city={},redrawId=0;
-const modeName=()=>model===6?'12월 추정가':model===5?'과거 예측가':'실거래가';
+const modeName=()=>model===6?'최신 추정가':model===5?'과거 예측가':'실거래가';
 const sizeOK=a=>$('area').value===''||+$('area').value===[40,60,85,102,Infinity].findIndex(l=>a<l);
 function mapEvents(){
  map=L.map('street',{zoomControl:false,attributionControl:false,zoomSnap:.25,zoomDelta:1,minZoom:9.5,maxZoom:19,zoomAnimation:false,markerZoomAnimation:false,maxBounds:[[37.235,126.54],[37.89,127.44]],maxBoundsViscosity:1});
@@ -43,7 +43,7 @@ function paint(){
  pins.clearLayers();outline.clearLayers();
  let wide=map.getZoom()<12.5,bounds=map.getBounds(),gu=$('gu').value;
  let all=[...values.keys()].filter(i=>D.coords[i]&&(!gu||A[i][0]===gu));
- visible=all.filter(i=>bounds.contains(D.coords[i])).sort((a,b)=>groups.get(b).length-groups.get(a).length);
+ visible=all.filter(i=>bounds.contains(D.coords[i])).sort((a,b)=>(groups.get(b)?.length||0)-(groups.get(a)?.length||0));
  $('visibleList').textContent='이 지역 단지 '+num(visible.length)+'곳 보기';
  $('visibleList').disabled=!visible.length;
  $('status').textContent=wide?'자치구를 누르면 단지가 표시됩니다':model===6?'거래가 가장 많은 면적·층 기준':'단지별 거래 중앙값';
