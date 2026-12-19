@@ -2,7 +2,7 @@
   "first": 20251220,
   "last": 20261219,
   "latest": 20261218,
-  "updated": "2026-12-19T16:28:57+09:00",
+  "updated": "2026-12-19T16:53:48+09:00",
   "counts": {
     "종로구": 518,
     "중구": 807,
@@ -32,9 +32,9 @@
   },
   "cancelled": 2036,
   "total": 63554,
-  "historyFirst": 20240921,
-  "older": 82863,
-  "run": "50459562320",
+  "historyFirst": 20230922,
+  "older": 131295,
+  "run": "50461748262",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -46,21 +46,21 @@
     "direct": 0,
     "n": 0
   },
-  "trained": 57958,
+  "trained": 129582,
   "estimates": 5713,
   "mapped": 5713,
-  "model": "TabPFN-v2-LightGBM-auto-v6",
+  "model": "TabPFN-v2-LightGBM-auto-v7",
   "validation": [
     20261021,
     20261119,
-    59181
+    129923
   ],
   "score": [
     3878,
-    3032,
-    5241
+    3064,
+    5305
   ],
-  "mape": 4.3085,
+  "mape": 4.3314,
   "eligibleRecent": 59743,
   "market": {
     "rateMonth": 202610,
@@ -1424,23 +1424,77 @@
       "changed": []
     },
     "active": "RW",
-    "ratioComplexes": 3892,
-    "rents": 301312,
+    "ratioComplexes": 3885,
+    "rents": 452052,
     "latestRent": 20261218,
     "report": 5615
   },
   "componentMAPE": {
-    "lightGBM": 4.3101,
-    "tabPFN": 4.5884,
-    "blend": 4.3085,
-    "uniform": 4.3085,
-    "previous": 4.4087
+    "lightGBM": 4.3307,
+    "tabPFN": 4.5649,
+    "blend": 4.3314,
+    "uniform": 4.3314,
+    "previous": 4.4608
+  },
+  "training": {
+    "serving": {
+      "days": 730,
+      "first": 20241220,
+      "last": 20261219,
+      "trained": 129582,
+      "recent": 57958,
+      "older": 71624,
+      "tabSamples": 2400,
+      "seconds": 115.8,
+      "lightSeconds": 55.18,
+      "tabSeconds": 55.83
+    },
+    "validation": {
+      "days": 730,
+      "first": 20241021,
+      "last": 20261020,
+      "trained": 129923,
+      "recent": 59181,
+      "older": 70742,
+      "tabSamples": 2400,
+      "seconds": 23.58,
+      "lightSeconds": 9.03,
+      "tabSeconds": 9.94
+    },
+    "baseline": {
+      "days": 365,
+      "first": 20251021,
+      "last": 20261020,
+      "trained": 59181,
+      "recent": 59181,
+      "older": 0,
+      "tabSamples": 800,
+      "seconds": 14.49,
+      "lightSeconds": 4.45,
+      "tabSeconds": 6.56,
+      "componentMAPE": {
+        "lightGBM": 4.3101,
+        "tabPFN": 4.5868,
+        "blend": 4.3072
+      }
+    },
+    "historyDays": 1185,
+    "recentDays": 365,
+    "olderWeight": 0.4
   },
   "tabPFN": {
     "version": "v2",
     "weight": 20,
     "context": 800,
-    "pool": 8000,
+    "contexts": 3,
+    "pool": 129582,
+    "recentPool": 8000,
+    "samples": 2400,
+    "contextWeights": [
+      0.5,
+      0.3,
+      0.2
+    ],
     "sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
     "prices": 25249
   },
