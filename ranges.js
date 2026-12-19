@@ -35,7 +35,7 @@ function visitMatches(filters,visit,gu=''){
    const id=+key;
    if((gu&&A[id][0]!==gu)||!complexMatches(id,filters))continue;
    for(const row of rows){
-    const price=selectedPrice(row);
+    const price=selectedPrice(row,id);
     if(matchesUnit(row[0],price,filters))visit(id,row,row[0],price/10000);
    }
   }

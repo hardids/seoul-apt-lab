@@ -11,6 +11,7 @@ from site_assets import STATIC
 from households import build_households
 from subway import build_subway
 from locations import apply_locations
+from outlook import build_outlook
 from unit_types import build_unit_types, coverage, write_report
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +25,9 @@ def annotate(bundle, status):
     data['households'] = build_households(data['apts'])
     apply_locations(data)
     data['subway'] = build_subway(data['coords'])
+    if 'last' in status:
+        macro = json.loads((ROOT/'market-series.json').read_text(encoding='utf8'))
+        data['meta']['outlook'] = build_outlook(macro, status['counts'], status['last'])
     raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()
     return gzip.compress(raw, compresslevel=6, mtime=0), coverage(data)
 
@@ -79,9 +83,10 @@ def main():
     dest.mkdir(exist_ok=True, parents=True)
     for asset in STATIC + ['market-series.json']:
         shutil.copyfile(ROOT / asset, dest / asset)
-    shutil.copyfile(status, dest / 'status.json')
+    preview = json.loads(gzip.decompress(blob))
+    (dest/'status.json').write_text(json.dumps(preview['meta'],ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     (dest / 'prices.bin').write_bytes(blob)
-    write_report(json.loads(gzip.decompress(blob)), dest)
+    write_report(preview, dest)
     (dest / '미리보기.html').write_text(standalone(dest, blob), encoding='utf8')
     print(json.dumps(counts, indent=2))
 

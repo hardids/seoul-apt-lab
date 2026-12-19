@@ -20,6 +20,7 @@ from unit_types import build_unit_types, write_report
 from households import build_households, coverage as household_coverage
 from subway import build_subway, coverage as subway_coverage
 from locations import apply_locations
+from outlook import build_outlook
 from site_assets import STATIC
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -160,6 +161,7 @@ def build(window, dest):
     meta['households'] = household_coverage(base)
     base['subway'] = build_subway(base['coords'])
     meta['subway'] = subway_coverage(base)
+    meta['outlook'] = build_outlook(macro, meta['counts'], meta['last'])
     dest.mkdir(parents=True,exist_ok=True)
     write_report(base, dest)
     shutil.copyfile(window.parent/'market-series.json',dest/'market-series.json')

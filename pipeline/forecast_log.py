@@ -59,7 +59,18 @@ def snapshot(data, published, attempt):
         raise ValueError('Unexpected number of apartment keys')
     if meta.get('model',VERSION)!=VERSION:
         raise ValueError('Unexpected model version')
+    # The archived unit prices plus these exact multipliers reproduce every horizon.
+    # Keep the current-price audit and district selector on the original rows.
+    outlook = meta.get('outlook')
+    if outlook:
+        if (outlook['asof'] != meta['last'] or outlook['published'] > meta['last']
+                or set(outlook['periods']) != {'3','12','24'} or outlook['scale'] <= 0
+                or any(t['target'] <= meta['last'] or set(t['districts']) != set(meta['counts'])
+                       or any(s['factor'] <= 0 for s in t['districts'].values())
+                       for t in outlook['periods'].values())):
+            raise ValueError('Inconsistent horizon forecasts')
     return dict(version=VERSION,market=meta.get('market'),tabPFN=meta.get('tabPFN'),training=meta.get('training'),
+                **({'outlook': outlook} if outlook else {}),
                 run=meta['run'],attempt=attempt,
                 published=published.isoformat(),collected=meta['updated'],
                 end=meta['last'],count=sum(len(u) for _,u in rows),rows=sorted(rows))

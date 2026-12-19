@@ -105,16 +105,20 @@ def parse_weekly(blob,calendar,districts):
         cols={g:head.index(g[:-1],start,start+34) for g in districts}
         cols['서울']=start
         series=[]
+        names=sorted(cols)
+        history=[]
         for row in rows:
             if not isinstance(row[0],dt.date):continue
             ref=ymd(row[0])
-            if ref not in calendar:continue
+            if ref>max(calendar):continue
             values={g:round(float(row[c]),6) for g,c in cols.items()}
             if any(not 0<v<1000 for v in values.values()):raise ValueError('Invalid REB index')
-            series.append([ref,calendar[ref],values])
+            history.append([ref,*(values[g] for g in names)])
+            if ref in calendar:
+                series.append([ref,calendar[ref],values])
         if len(series)<120 or series[-1][0]!=max(calendar):
             raise ValueError('Incomplete REB series')
-        return series
+        return series, dict(columns=names, rows=history)
     finally:
         workbook.close()
 
@@ -153,12 +157,13 @@ def macro(session,districts,seed):
     notice=json.loads(fetch(session,REB+'rpt/selectBulletin.do',dict(bbsCd='RPT',seq=3140)))['data']
     report=next(f for f in notice['files'] if f['fileExt']=='xlsx' and '주간아파트' in f['viewFileNm'])
     seq=int(report['fileSeq'])
-    if seed.get('report')==seq and seed['weekly'][-1][0]==max(calendar):
+    if seed.get('report')==seq and seed['weekly'][-1][0]==max(calendar) and seed.get('indexHistory'):
         weekly=seed['weekly']
+        history=seed['indexHistory']
     else:
         blob=fetch(session,REB+'rpt/downloadAttachFile.do',dict(bbsCd='RPT',seq=3140,fileSeq=seq))
-        weekly=parse_weekly(blob,calendar,districts)
-    return dict(rates=rates,weekly=weekly,report=seq)
+        weekly,history=parse_weekly(blob,calendar,districts)
+    return dict(rates=rates,weekly=weekly,report=seq,indexHistory=history)
 
 
 def collect():

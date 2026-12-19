@@ -55,7 +55,7 @@ function groupLabel(code,compact=false){
  return [...code].map(k=>labels[k]).join(' · ')||'외부 지표 없음';
 }
 function trialMode(){return model===6&&districtMode}
-function selectedPrice(row){return row[trialMode()?9:5]}
+function selectedPrice(row,id){return trialMode()?row[9]:projectedPrice(id,row[5],currentHorizon())}
 function trialPrices(gu,base,candidate){
  const s=D.meta.market.plan[gu];
  const price=(name,value,highlight)=>'<div class="guPrice'+(highlight?' guFocus':'')+'"><span>'+name+'</span><b>'+money(value)+'원</b></div>';

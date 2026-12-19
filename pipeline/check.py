@@ -10,6 +10,7 @@ from unit_types import build_unit_types, publication_report
 from households import build_households, coverage as household_coverage
 from subway import build_subway, coverage as subway_coverage
 from locations import fixes
+from outlook import build_outlook, MONTHS, SCALE
 from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS,CONTEXT_WEIGHTS,RECENT_POOL
 from training import FIT_DAYS,RECENT_DAYS,OLDER_WEIGHT,HISTORY_DAYS,HOLDOUT_OFFSET,before
 
@@ -97,6 +98,17 @@ assert len(data['jeonse'])==m['ratioComplexes'] and m['ratioComplexes']>=len(est
 assert all(value>0 for a in data['jeonse'].values() for value in a.values())
 macro=json.loads((out/'market-series.json').read_text(encoding='utf8'))
 assert macro['report']==m['report'] and len(macro['weekly'])>=120 and len(macro['rates'])>=25
+outlook=meta['outlook']
+assert outlook==build_outlook(macro,meta['counts'],meta['last'])
+assert outlook['lastWeek']==m['week'] and outlook['published']==m['weekPublished']
+for months in MONTHS:
+    period=outlook['periods'][str(months)]
+    assert period['trainThrough'] < outlook['lastWeek'] <= meta['last'] < period['target']
+    assert set(period['districts'])==set(meta['counts'])
+    assert all(0 < (row[5]*period['districts'][a[int(i)][0]]['factor']+SCALE//2)//SCALE < 100000000
+               for i,units in est.items() for row in units)
+    print('Outlook months, backtest origins, index MAPE, unchanged MAPE:',
+          months, period['origins'], period['mape'], period['flat'])
 audit=data['audit']
 summary=audit['summary']
 assert summary==meta['forward'] and summary['days']>0

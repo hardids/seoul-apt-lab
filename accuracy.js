@@ -6,7 +6,7 @@ function accuracyPanel(){
  const label=a.n?num(a.n)+'건 비교':'비교 대기';
  const body=a.n?'<div class="auditMetrics"><div><small>±5% 이내</small><strong class="blue">'+rate(a.within5,a.n)+'</strong></div><div><small>평균 절대오차율</small><strong>'+a.mape.toFixed(1)+'%</strong></div></div>':
  '<p class="meta">'+(a.eligible?'신고된 거래와 조건이 일치하는 사전 예측값이 없습니다.':'계약 전 예측값과 비교할 거래가 신고되면 표시됩니다.')+'</p>';
- return '<section class="block auditPanel"><div class="between"><h2>단지 예측 정확도</h2><span class="pill">'+label+'</span></div>'+body+'<button class="more" data-audit="yes">계약 전 예측 비교'+icon('right')+'</button></section>';
+ return '<section class="block auditPanel"><div class="between"><h2>계약 전 추정가 정확도</h2><span class="pill">'+label+'</span></div>'+body+'<button class="more" data-audit="yes">계약 전 예측 비교'+icon('right')+'</button></section>';
 }
 function auditSummary(rows){
  if(!rows.length)return '';
@@ -50,10 +50,10 @@ function auditView(id=apt,kind='all',page=0){
   }).join('');
   html+=auditPages(page,n,limit)
  }
- html+='<h3>비교 기준</h3><p>한국시간 계약일 0시 직전에 마지막으로 공개한 예측표를 사용합니다. 같은 단지·전용면적·층 구간의 가격이 있어야 비교합니다. 당일 예측과 해제된 거래는 제외합니다. 거래별 오차율은 예측가에서 실거래가를 뺀 값을 실거래가로 나눈 비율입니다.</p>';
+ html+=outlookNote(id!==null?A[id][0]:gu)+'<h3>계약 전 추정가 비교 기준</h3><p>한국시간 계약일 0시 직전에 마지막으로 공개한 예측표를 사용합니다. 같은 단지·전용면적·층 구간의 가격이 있어야 비교합니다. 당일 예측과 해제된 거래는 제외합니다. 거래별 오차율은 예측가에서 실거래가를 뺀 값을 실거래가로 나눈 비율입니다.</p>';
  if(id!==null)html+='<button class="primary" id="auditOpen">단지 상세 보기</button>';
  html+='<button class="more auditLink" id="holdout">별도 모델 검증 결과 보기'+icon('right')+'</button>';
- modal('계약 전 예측 성과',html);
+ modal('예측 성과','<p>계약 전에 공개한 당시 시세 추정가와 실거래가를 비교합니다. 미래 예측은 아래의 ‘예측 방법과 지수 오차’에서 확인하세요.</p>'+html);
  const c=$('content');
  c.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>auditView(id,b.dataset.kind));
  c.querySelectorAll('[data-auditid]').forEach(b=>b.onclick=()=>auditView(+b.dataset.auditid,kind));

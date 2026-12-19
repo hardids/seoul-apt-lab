@@ -1,6 +1,6 @@
 'use strict';
 let map,pins,outline,tiles,visible=[],chosen=new Map,values=new Map,city={},redrawId=0;
-const modeName=()=>model===6?(trialMode()?'구별 후보':'최신 추정가'):model===5?'과거 예측가':'실거래가';
+const modeName=()=>model===6?(trialMode()?'구별 후보':currentHorizon()?horizonLabel(currentHorizon())+' 예측가':'현재 추정가'):model===5?'과거 예측가':'실거래가';
 function mapEvents(){
  map=L.map('street',{zoomControl:false,attributionControl:false,zoomSnap:.25,zoomDelta:1,minZoom:9.5,maxZoom:19,zoomAnimation:false,markerZoomAnimation:false,maxBounds:[[37.235,126.54],[37.89,127.44]],maxBoundsViscosity:1});
  L.control.attribution({prefix:false}).addTo(map);
@@ -58,8 +58,9 @@ function paintStation(id,bounds){
 }
 function drawMap(){
  values.clear();
- if(model===6){for(let [id,r] of chosen)values.set(id,selectedPrice(r))}
+ if(model===6){for(let [id,r] of chosen)values.set(id,selectedPrice(r,id))}
  else for(let [id,rows] of by(filtered,r=>r[0]))values.set(id,med(rows,model));
+ syncOutlook();
  document.querySelectorAll('button[data-mode]').forEach(b=>{b.classList.toggle('on',+b.dataset.mode===(trialMode()?7:model));b.setAttribute('aria-pressed',+b.dataset.mode===(trialMode()?7:model))});
  if(map.getZoom()!=null)paint()
 }
@@ -77,7 +78,7 @@ function paint(){
  visible=all.filter(i=>bounds.contains(D.coords[i])).sort((a,b)=>(groups.get(b)?.length||0)-(groups.get(a)?.length||0));
  $('visibleList').textContent='이 지역 단지 '+num(visible.length)+'곳 보기';
  $('visibleList').disabled=!visible.length;
- $('status').textContent=trialMode()?'구별 후보 · 비교용 가격':wide?'자치구를 누르면 단지가 표시됩니다':model===6?'거래가 가장 많은 면적·층 기준':'단지별 거래 중앙값';
+ $('status').textContent=trialMode()?'구별 후보 · 비교용 가격':wide?'자치구를 누르면 단지가 표시됩니다':currentHorizon()?targetMonth(currentHorizon())+' 예측 · 면적·층별 대표값':model===6?'거래가 가장 많은 면적·층 기준':'단지별 거래 중앙값';
  $('street').classList.toggle('wide',wide);
  if(wide){
   const grouped=by(model===6?[...chosen.keys()]:filtered,r=>A[model===6?r:r[0]][0]);

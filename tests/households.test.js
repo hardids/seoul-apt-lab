@@ -43,7 +43,7 @@ function filterFixture(){
     parentNode:{classList:{toggle(){}}}}]));
   const c=vm.createContext({document:{querySelectorAll:()=>[],getElementById:k=>controls[k]}});
   const exec=s=>vm.runInContext(s,c);
-  for(const file of ['map.js','market.js','households.js','subway.js','ranges.js'])exec(fs.readFileSync(file,'utf8'));
+  for(const file of ['map.js','market.js','households.js','subway.js','unit-types.js','outlook.js','ranges.js'])exec(fs.readFileSync(file,'utf8'));
   exec(app.slice(0,app.lastIndexOf('init().catch(')));
   exec(`
     map={getZoom:()=>null};side=()=>{};overview=()=>{};
@@ -96,7 +96,8 @@ test('search and selected complex follow the minimum and reset restores the full
   assert.equal(exec('rangeFilters.households.low'),1000);
   exec('reset()');
   assert.equal(exec('rangeFilters.households'),null);
-  assert.equal(controls.period.value,'dec');
+  assert.equal(controls.period.value,'');
+  assert.equal(exec('model'),4);
   assert.equal(exec('values.size'),7);
 });
 
@@ -147,7 +148,7 @@ test('the published year sets the 5, 10 and 30 year boundaries on all four maps'
 
 test('custom numeric bounds are inclusive, and price and area must match the same row',()=>{
   const {exec}=filterFixture();
-  exec('E[1].push([59.88,1,5,80000,260201,123400]);rangeFilters.year=makeRange(2018,2018);'+
+  exec('setMode(6);E[1].push([59.88,1,5,80000,260201,123400]);rangeFilters.year=makeRange(2018,2018);'+
        'rangeFilters.households=makeRange(500,999);rangeFilters.area=makeRange(59.88,59.88);'+
        'rangeFilters.budget=makeRange(7.5,8);render()');
   assert.equal(exec('values.size'),0);
@@ -238,4 +239,77 @@ test('distance filter also limits search and clears an excluded selected apartme
   assert.doesNotMatch(controls.matches.innerHTML,/단지[1-6]/);
   assert.equal(exec("resetRanges(0);rangeFilters.subway.high"),500);
   assert.equal(exec("toast=()=>{};resetRanges(1);rangeFilters.subway"),null);
+});
+
+function forecastFixture(){
+ const {controls,exec}=filterFixture();
+ const links=[0,3,12,24].map(months=>({dataset:{months:String(months)},setAttribute(k,v){this[k]=v}}));
+ controls.horizons={querySelectorAll:()=>links};
+ controls.forecastSwitch={};
+ exec("D.unitTypes={byApt:{},sources:{}};D.meta.outlook={scale:1000000,periods:{}};"+
+      "for(const [months,target,factor] of [[3,20270319,1050000],[12,20271219,1100000],[24,20281219,900000]])"+
+      "D.meta.outlook.periods[months]={target,districts:{'중구':{factor:950000},'송파구':{factor}}};"+
+      "initOutlook();render()");
+ return {controls,exec,links};
+}
+
+test('default, reset and switch-off use actual prices while the checkbox opens three months ahead',()=>{
+ const {controls,exec,links}=forecastFixture(),toggle=controls.forecastSwitch;
+ assert.equal(exec('model'),4);
+ assert.equal(exec('values.get(0)'),70000);
+ assert.equal(toggle.checked,false);
+ assert.equal(controls.horizons.hidden,true);
+ controls.period.value='2601';
+ toggle.checked=true;toggle.onchange();
+ assert.equal(exec('values.get(0)'),84000);
+ assert.equal(exec('values.get(1)'),76000);
+ assert.equal(exec('modeName()'),'3개월 뒤 예측가');
+ assert.equal(controls.horizons.hidden,false);
+ assert.equal(links[1]['aria-pressed'],true);
+ toggle.checked=false;toggle.onchange();
+ assert.equal(exec('values.get(0)'),70000);
+ assert.equal(controls.period.value,'2601');
+ assert.equal(exec('values.has(3)'),false);
+ exec('setMode(6,24);reset()');
+ assert.equal(exec('model'),4);
+ assert.equal(controls.period.value,'');
+ assert.equal(controls.forecastSwitch.checked,false);
+ assert.equal(exec('values.size'),7);
+});
+
+test('timeline, filtered rows, price pins, budgets and histogram use the selected forecast',()=>{
+ const {controls,exec,links}=forecastFixture();
+ exec('rangeFilters.households=makeRange(500);rangeFilters.budget=makeRange(null,8.5)');
+ for(const [i,price,count] of [[0,80000,3],[1,84000,3],[2,88000,1],[3,72000,3]]){
+  links[i].onclick();
+  assert.equal(exec('projectedPrice(0,80000,currentHorizon())'),price);
+  assert.equal(exec('values.size'),count);
+  assert.equal(exec('ranked.length'),count);
+  assert.equal(exec('countRange(rangePopulation("budget"),rangeFilters.budget)'),count);
+  assert.equal(exec('E[0][0][5]'),80000);
+  assert.equal(exec('values.get(1)'),i?76000:80000);
+  assert.equal(controls.forecastSwitch.checked,true);
+ }
+ assert.match(exec('unitRow(2)'),/7.2억/);
+ assert.match(exec('forecastSteps(2,80000,24,"calcstep")'),/7억 2,000만원/);
+ assert.equal(exec('projectedPrice(0,100005,24)'),90005);
+ exec('rangeFilters.budget=null;setMode(7)');
+ assert.equal(exec('values.get(1)'),90000);
+ assert.equal(exec('currentHorizon()'),0);
+ assert.equal(controls.forecastSwitch.checked,false);
+ assert.equal(exec('setMode(5);values.get(1)'),80000);
+ assert.equal(exec('setMode(6);values.get(1)'),80000);
+});
+
+test('changing the horizon explains a switch of representative size under a price cap',()=>{
+ const {exec}=forecastFixture();
+ exec("let message='';toast=text=>message=text;"+
+  "E[0].push([59,1,1,71000,260101,70000,0,0,0,73000]);E[0][0][2]=2;"+
+  "rangeFilters.budget=makeRange(null,8.5);apt=0;setMode(6,3)");
+ assert.equal(exec('chosen.get(0)[0]'),84);
+ assert.equal(exec('setMode(6,12);chosen.get(0)[0]'),59);
+ assert.match(exec('message'),/대표 면적/);
+ exec('rangeFilters.area=makeRange(80);setMode(6,12)');
+ assert.equal(exec('apt'),null);
+ assert.match(exec('message'),/조회 조건/);
 });
