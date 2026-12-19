@@ -2,7 +2,7 @@
   "first": 20251220,
   "last": 20261219,
   "latest": 20261218,
-  "updated": "2026-12-19T16:53:48+09:00",
+  "updated": "2026-12-19T20:20:47+09:00",
   "counts": {
     "종로구": 518,
     "중구": 807,
@@ -34,7 +34,7 @@
   "total": 63554,
   "historyFirst": 20230922,
   "older": 131295,
-  "run": "50461748262",
+  "run": "50480710585",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -57,10 +57,10 @@
   ],
   "score": [
     3878,
-    3064,
+    3069,
     5305
   ],
-  "mape": 4.3314,
+  "mape": 4.3319,
   "eligibleRecent": 59743,
   "market": {
     "rateMonth": 202610,
@@ -1431,10 +1431,10 @@
   },
   "componentMAPE": {
     "lightGBM": 4.3307,
-    "tabPFN": 4.5649,
-    "blend": 4.3314,
-    "uniform": 4.3314,
-    "previous": 4.4608
+    "tabPFN": 4.5673,
+    "blend": 4.3319,
+    "uniform": 4.3319,
+    "previous": 4.4615
   },
   "training": {
     "serving": {
@@ -1445,9 +1445,9 @@
       "recent": 57958,
       "older": 71624,
       "tabSamples": 2400,
-      "seconds": 115.8,
-      "lightSeconds": 55.18,
-      "tabSeconds": 55.83
+      "seconds": 233.03,
+      "lightSeconds": 63.72,
+      "tabSeconds": 163.86
     },
     "validation": {
       "days": 730,
@@ -1457,9 +1457,9 @@
       "recent": 59181,
       "older": 70742,
       "tabSamples": 2400,
-      "seconds": 23.58,
-      "lightSeconds": 9.03,
-      "tabSeconds": 9.94
+      "seconds": 45.07,
+      "lightSeconds": 10.37,
+      "tabSeconds": 29.41
     },
     "baseline": {
       "days": 365,
@@ -1469,13 +1469,13 @@
       "recent": 59181,
       "older": 0,
       "tabSamples": 800,
-      "seconds": 14.49,
-      "lightSeconds": 4.45,
-      "tabSeconds": 6.56,
+      "seconds": 21.03,
+      "lightSeconds": 4.86,
+      "tabSeconds": 12.15,
       "componentMAPE": {
         "lightGBM": 4.3101,
-        "tabPFN": 4.5868,
-        "blend": 4.3072
+        "tabPFN": 4.5865,
+        "blend": 4.3075
       }
     },
     "historyDays": 1185,
@@ -1498,5 +1498,12 @@
     "sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
     "prices": 25249
   },
-  "complexes": 5872
+  "complexes": 5872,
+  "households": {
+    "complexes": 5872,
+    "matched": 5872,
+    "grouped": 4,
+    "trades": 63554,
+    "estimated": 5713
+  }
 }
