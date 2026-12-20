@@ -2,7 +2,7 @@
   "first": 20251221,
   "last": 20261220,
   "latest": 20261218,
-  "updated": "2026-12-20T07:25:40+09:00",
+  "updated": "2026-12-20T08:57:46+09:00",
   "counts": {
     "종로구": 515,
     "중구": 804,
@@ -34,12 +34,12 @@
   "total": 63317,
   "historyFirst": 20230923,
   "older": 131429,
-  "run": "50547225659",
+  "run": "50556117017",
   "attempt": 1,
   "forward": {
     "first": 20261219,
-    "last": 20261219,
-    "days": 1,
+    "last": 20261220,
+    "days": 2,
     "matchedComplexes": 0,
     "eligible": 0,
     "unmatched": 0,
@@ -48,7 +48,7 @@
   },
   "trained": 129470,
   "estimates": 5709,
-  "mapped": 5708,
+  "mapped": 5709,
   "model": "TabPFN-v2-LightGBM-auto-v7",
   "validation": [
     20261022,
@@ -57,10 +57,10 @@
   ],
   "score": [
     3872,
-    2986,
+    2990,
     5213
   ],
-  "mape": 4.2934,
+  "mape": 4.2938,
   "eligibleRecent": 59508,
   "market": {
     "rateMonth": 202610,
@@ -1431,10 +1431,10 @@
   },
   "componentMAPE": {
     "lightGBM": 4.2928,
-    "tabPFN": 4.5755,
-    "blend": 4.2934,
-    "uniform": 4.2934,
-    "previous": 4.4287
+    "tabPFN": 4.5779,
+    "blend": 4.2938,
+    "uniform": 4.2938,
+    "previous": 4.4291
   },
   "training": {
     "serving": {
@@ -1445,9 +1445,9 @@
       "recent": 57728,
       "older": 71742,
       "tabSamples": 2400,
-      "seconds": 123.84,
-      "lightSeconds": 57.53,
-      "tabSeconds": 60.98
+      "seconds": 237.99,
+      "lightSeconds": 74.61,
+      "tabSeconds": 156.75
     },
     "validation": {
       "days": 730,
@@ -1457,9 +1457,9 @@
       "recent": 59260,
       "older": 70692,
       "tabSamples": 2400,
-      "seconds": 25.33,
-      "lightSeconds": 9.37,
-      "tabSeconds": 10.84
+      "seconds": 47.53,
+      "lightSeconds": 12.25,
+      "tabSeconds": 28.94
     },
     "baseline": {
       "days": 365,
@@ -1469,13 +1469,13 @@
       "recent": 59260,
       "older": 0,
       "tabSamples": 800,
-      "seconds": 15.07,
-      "lightSeconds": 4.39,
-      "tabSeconds": 6.77,
+      "seconds": 23.72,
+      "lightSeconds": 5.77,
+      "tabSeconds": 13.12,
       "componentMAPE": {
         "lightGBM": 4.2918,
-        "tabPFN": 4.4922,
-        "blend": 4.2655
+        "tabPFN": 4.489,
+        "blend": 4.265
       }
     },
     "historyDays": 1185,
@@ -1512,21 +1512,21 @@
     "stationPoints": 783,
     "all": {
       "total": 6060,
-      "mapped": 6059,
+      "mapped": 6060,
       "within500m": 3346,
-      "within1km": 5520
+      "within1km": 5521
     },
     "live": {
       "total": 5868,
-      "mapped": 5867,
+      "mapped": 5868,
       "within500m": 3247,
-      "within1km": 5342
+      "within1km": 5343
     },
     "estimates": {
       "total": 5709,
-      "mapped": 5708,
+      "mapped": 5709,
       "within500m": 3146,
-      "within1km": 5200
+      "within1km": 5201
     }
   },
   "outlook": {
@@ -2025,5 +2025,99 @@
         }
       }
     }
+  },
+  "complexOutlook": {
+    "version": "repeat-sales-v1",
+    "features": [
+      "station",
+      "households",
+      "age",
+      "over25",
+      "trend",
+      "unitPrice"
+    ],
+    "catalog": "50547225659",
+    "asof": 20261220,
+    "first": 20060101,
+    "last": 20260930,
+    "sales": 1294103,
+    "periods": {
+      "3": {
+        "coef": [
+          6.29722e-05,
+          -2.7134e-05,
+          0.0007132955,
+          0.0024450643,
+          0.0107971951,
+          -0.0028526211
+        ],
+        "trained": 102410,
+        "through": 20260930,
+        "validation": {
+          "first": 20180101,
+          "last": 20260401,
+          "quarters": 34,
+          "n": 44054,
+          "complexes": 4039,
+          "mape": 5.1374,
+          "baseline": 5.1373,
+          "relative": 4.0909,
+          "uniform": 4.0925,
+          "error80": 8.428
+        }
+      },
+      "12": {
+        "coef": [
+          -0.0013054869,
+          0.0038294561,
+          0.0031075798,
+          0.0081421674,
+          0.0004011081,
+          -0.0105269831
+        ],
+        "trained": 93570,
+        "through": 20260930,
+        "validation": {
+          "first": 20180101,
+          "last": 20250701,
+          "quarters": 31,
+          "n": 36425,
+          "complexes": 3793,
+          "mape": 11.6584,
+          "baseline": 11.6534,
+          "relative": 6.399,
+          "uniform": 6.4,
+          "error80": 22.722
+        }
+      },
+      "24": {
+        "coef": [
+          -0.0029291707,
+          0.0088759769,
+          0.006171928,
+          0.0102348003,
+          -0.0257426578,
+          -0.018059998
+        ],
+        "trained": 85757,
+        "through": 20260930,
+        "validation": {
+          "first": 20180101,
+          "last": 20240701,
+          "quarters": 27,
+          "n": 28426,
+          "complexes": 3624,
+          "mape": 20.3166,
+          "baseline": 20.3143,
+          "relative": 8.4681,
+          "uniform": 8.4556,
+          "error80": 39.203
+        }
+      }
+    },
+    "complexes": 5709,
+    "trendThrough": 20261120,
+    "matched": 3906,
+    "twoYear": 386
   }
 }
