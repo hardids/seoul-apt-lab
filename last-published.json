@@ -2,7 +2,7 @@
   "first": 20251221,
   "last": 20261220,
   "latest": 20261218,
-  "updated": "2026-12-20T09:40:00+09:00",
+  "updated": "2026-12-20T11:07:12+09:00",
   "counts": {
     "종로구": 515,
     "중구": 804,
@@ -34,7 +34,7 @@
   "total": 63317,
   "historyFirst": 20230923,
   "older": 131429,
-  "run": "50560156207",
+  "run": "50568079473",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -1431,10 +1431,10 @@
   },
   "componentMAPE": {
     "lightGBM": 4.2928,
-    "tabPFN": 4.5765,
+    "tabPFN": 4.5755,
     "blend": 4.2934,
     "uniform": 4.2934,
-    "previous": 4.4285
+    "previous": 4.4287
   },
   "training": {
     "serving": {
@@ -1445,9 +1445,9 @@
       "recent": 57728,
       "older": 71742,
       "tabSamples": 2400,
-      "seconds": 237.18,
-      "lightSeconds": 64.79,
-      "tabSeconds": 166.59
+      "seconds": 119.52,
+      "lightSeconds": 56.38,
+      "tabSeconds": 58.04
     },
     "validation": {
       "days": 730,
@@ -1457,9 +1457,9 @@
       "recent": 59260,
       "older": 70692,
       "tabSamples": 2400,
-      "seconds": 46.1,
-      "lightSeconds": 10.59,
-      "tabSeconds": 30.02
+      "seconds": 24.56,
+      "lightSeconds": 9.22,
+      "tabSeconds": 10.46
     },
     "baseline": {
       "days": 365,
@@ -1469,12 +1469,12 @@
       "recent": 59260,
       "older": 0,
       "tabSamples": 800,
-      "seconds": 21.58,
-      "lightSeconds": 4.84,
-      "tabSeconds": 12.36,
+      "seconds": 15.16,
+      "lightSeconds": 4.53,
+      "tabSeconds": 6.88,
       "componentMAPE": {
         "lightGBM": 4.2918,
-        "tabPFN": 4.4936,
+        "tabPFN": 4.4922,
         "blend": 4.2655
       }
     },
@@ -3735,15 +3735,17 @@
             "first": 20180101,
             "last": 20240701,
             "quarters": 27,
-            "selected": 20.0476,
+            "choices": {
+              "district": 463,
+              "macro": 174,
+              "complex": 6,
+              "regional": 22,
+              "cycle": 10
+            },
             "district": 20.3143,
             "complex": 20.3166,
-            "choices": {
-              "district": 468,
-              "macro": 179,
-              "complex": 6,
-              "cycle": 22
-            }
+            "previous": 20.0476,
+            "selected": 20.0266
           },
           "districts": {
             "강남구": {
@@ -3778,7 +3780,7 @@
               "error80": 34.7703
             },
             "강동구": {
-              "active": "cycle",
+              "active": "regional",
               "source": "history",
               "history": {
                 "n": 1281,
@@ -3787,13 +3789,15 @@
                   "district": 21.37436,
                   "complex": 21.37261,
                   "macro": 20.33995,
-                  "cycle": 19.75056
+                  "cycle": 19.75056,
+                  "regional": 19.422361
                 },
                 "quarterly": {
                   "district": 21.28547,
                   "complex": 21.29835,
                   "macro": 21.46123,
-                  "cycle": 20.27212
+                  "cycle": 20.27212,
+                  "regional": 19.916544
                 }
               },
               "forward": {
@@ -3804,9 +3808,38 @@
                 1008320,
                 1008320,
                 1079841,
-                1058851
+                1058851,
+                1017685
               ],
-              "error80": 34.7703
+              "error80": 34.9215,
+              "codes": [
+                "district",
+                "complex",
+                "macro",
+                "cycle",
+                "regional"
+              ],
+              "regional": {
+                "month": 202609,
+                "ratio": 54.62,
+                "unsold": 262,
+                "net": -2282,
+                "previous": "cycle",
+                "recent": {
+                  "n": 405,
+                  "quarters": 8,
+                  "mape": {
+                    "previous": 16.624276,
+                    "incumbent": 14.586011,
+                    "regional": 14.092037
+                  },
+                  "quarterly": {
+                    "previous": 16.16461,
+                    "incumbent": 14.850986,
+                    "regional": 14.115159
+                  }
+                }
+              }
             },
             "강북구": {
               "active": "district",
@@ -3902,7 +3935,7 @@
               "error80": 34.7703
             },
             "광진구": {
-              "active": "cycle",
+              "active": "regional",
               "source": "history",
               "history": {
                 "n": 603,
@@ -3911,13 +3944,15 @@
                   "district": 22.5274,
                   "complex": 22.52081,
                   "macro": 20.87324,
-                  "cycle": 20.5901
+                  "cycle": 20.5901,
+                  "regional": 20.070073
                 },
                 "quarterly": {
                   "district": 21.09502,
                   "complex": 21.07539,
                   "macro": 20.73701,
-                  "cycle": 19.77878
+                  "cycle": 19.77878,
+                  "regional": 19.196663
                 }
               },
               "forward": {
@@ -3928,9 +3963,38 @@
                 1014495,
                 1014495,
                 1083143,
-                1062088
+                1062088,
+                1025334
               ],
-              "error80": 34.7703
+              "error80": 34.9215,
+              "codes": [
+                "district",
+                "complex",
+                "macro",
+                "cycle",
+                "regional"
+              ],
+              "regional": {
+                "month": 202609,
+                "ratio": 52.27,
+                "unsold": 51,
+                "net": -1589,
+                "previous": "cycle",
+                "recent": {
+                  "n": 192,
+                  "quarters": 8,
+                  "mape": {
+                    "previous": 17.94675,
+                    "incumbent": 15.701103,
+                    "regional": 14.993275
+                  },
+                  "quarterly": {
+                    "previous": 17.216195,
+                    "incumbent": 15.337791,
+                    "regional": 14.376148
+                  }
+                }
+              }
             },
             "구로구": {
               "active": "cycle",
@@ -4119,7 +4183,7 @@
               "error80": 34.7703
             },
             "마포구": {
-              "active": "cycle",
+              "active": "regional",
               "source": "history",
               "history": {
                 "n": 1260,
@@ -4128,13 +4192,15 @@
                   "district": 19.61182,
                   "complex": 19.60145,
                   "macro": 18.21925,
-                  "cycle": 17.86052
+                  "cycle": 17.86052,
+                  "regional": 17.223035
                 },
                 "quarterly": {
                   "district": 18.58626,
                   "complex": 18.60097,
                   "macro": 18.02842,
-                  "cycle": 17.43503
+                  "cycle": 17.43503,
+                  "regional": 16.689042
                 }
               },
               "forward": {
@@ -4145,9 +4211,38 @@
                 1015700,
                 1015700,
                 1083786,
-                1062719
+                1062719,
+                1028160
               ],
-              "error80": 34.7703
+              "error80": 34.9215,
+              "codes": [
+                "district",
+                "complex",
+                "macro",
+                "cycle",
+                "regional"
+              ],
+              "regional": {
+                "month": 202609,
+                "ratio": 48.95,
+                "unsold": 223,
+                "net": -3453,
+                "previous": "cycle",
+                "recent": {
+                  "n": 417,
+                  "quarters": 8,
+                  "mape": {
+                    "previous": 15.285711,
+                    "incumbent": 14.347623,
+                    "regional": 13.531279
+                  },
+                  "quarterly": {
+                    "previous": 14.631715,
+                    "incumbent": 14.67999,
+                    "regional": 13.605009
+                  }
+                }
+              }
             },
             "서대문구": {
               "active": "cycle",
@@ -4212,7 +4307,7 @@
               "error80": 34.7703
             },
             "성동구": {
-              "active": "cycle",
+              "active": "regional",
               "source": "history",
               "history": {
                 "n": 1121,
@@ -4221,13 +4316,15 @@
                   "district": 23.1775,
                   "complex": 23.20123,
                   "macro": 21.43569,
-                  "cycle": 21.12568
+                  "cycle": 21.12568,
+                  "regional": 20.435091
                 },
                 "quarterly": {
                   "district": 22.08848,
                   "complex": 22.11437,
                   "macro": 21.07828,
-                  "cycle": 20.55883
+                  "cycle": 20.55883,
+                  "regional": 19.761648
                 }
               },
               "forward": {
@@ -4238,9 +4335,38 @@
                 1009253,
                 1009253,
                 1080341,
-                1059341
+                1059341,
+                1030664
               ],
-              "error80": 34.7703
+              "error80": 34.9215,
+              "codes": [
+                "district",
+                "complex",
+                "macro",
+                "cycle",
+                "regional"
+              ],
+              "regional": {
+                "month": 202609,
+                "ratio": 44.96,
+                "unsold": 0,
+                "net": -810,
+                "previous": "cycle",
+                "recent": {
+                  "n": 347,
+                  "quarters": 8,
+                  "mape": {
+                    "previous": 19.227127,
+                    "incumbent": 18.163074,
+                    "regional": 17.036981
+                  },
+                  "quarterly": {
+                    "previous": 18.159174,
+                    "incumbent": 18.303551,
+                    "regional": 16.930747
+                  }
+                }
+              }
             },
             "성북구": {
               "active": "cycle",
@@ -4274,7 +4400,7 @@
               "error80": 34.7703
             },
             "송파구": {
-              "active": "cycle",
+              "active": "regional",
               "source": "history",
               "history": {
                 "n": 1441,
@@ -4283,13 +4409,15 @@
                   "district": 22.17352,
                   "complex": 22.16697,
                   "macro": 20.7344,
-                  "cycle": 20.40183
+                  "cycle": 20.40183,
+                  "regional": 19.862446
                 },
                 "quarterly": {
                   "district": 21.21545,
                   "complex": 21.22287,
                   "macro": 20.86824,
-                  "cycle": 19.96137
+                  "cycle": 19.96137,
+                  "regional": 19.367866
                 }
               },
               "forward": {
@@ -4300,9 +4428,38 @@
                 968527,
                 968527,
                 1058319,
-                1037747
+                1037747,
+                1012157
               ],
-              "error80": 34.7703
+              "error80": 34.9215,
+              "codes": [
+                "district",
+                "complex",
+                "macro",
+                "cycle",
+                "regional"
+              ],
+              "regional": {
+                "month": 202609,
+                "ratio": 42.72,
+                "unsold": 0,
+                "net": 1035,
+                "previous": "cycle",
+                "recent": {
+                  "n": 469,
+                  "quarters": 8,
+                  "mape": {
+                    "previous": 18.991898,
+                    "incumbent": 17.489261,
+                    "regional": 17.118164
+                  },
+                  "quarterly": {
+                    "previous": 17.411061,
+                    "incumbent": 16.944736,
+                    "regional": 16.328987
+                  }
+                }
+              }
             },
             "양천구": {
               "active": "cycle",
@@ -4367,7 +4524,7 @@
               "error80": 34.7703
             },
             "용산구": {
-              "active": "macro",
+              "active": "regional",
               "source": "history",
               "history": {
                 "n": 490,
@@ -4376,13 +4533,15 @@
                   "district": 18.66051,
                   "complex": 18.69939,
                   "macro": 16.45984,
-                  "cycle": 16.47713
+                  "cycle": 16.47713,
+                  "regional": 15.99199
                 },
                 "quarterly": {
                   "district": 17.70114,
                   "complex": 17.77704,
                   "macro": 16.42285,
-                  "cycle": 15.87711
+                  "cycle": 15.87711,
+                  "regional": 15.310925
                 }
               },
               "forward": {
@@ -4393,9 +4552,38 @@
                 1008702,
                 1008702,
                 1080046,
-                1059051
+                1059051,
+                1033908
               ],
-              "error80": 33.1638
+              "error80": 34.9215,
+              "codes": [
+                "district",
+                "complex",
+                "macro",
+                "cycle",
+                "regional"
+              ],
+              "regional": {
+                "month": 202609,
+                "ratio": 43.55,
+                "unsold": 1,
+                "net": -3509,
+                "previous": "macro",
+                "recent": {
+                  "n": 139,
+                  "quarters": 8,
+                  "mape": {
+                    "previous": 13.256305,
+                    "incumbent": 13.256305,
+                    "regional": 12.755223
+                  },
+                  "quarterly": {
+                    "previous": 11.69629,
+                    "incumbent": 11.69629,
+                    "regional": 11.12045
+                  }
+                }
+              }
             },
             "은평구": {
               "active": "cycle",
@@ -4522,7 +4710,12 @@
               "error80": 39.1755
             }
           },
-          "through": 20260930
+          "through": 20260930,
+          "regional": {
+            "month": 202609,
+            "version": "regional-24-v1",
+            "active": 6
+          }
         }
       },
       "minGain": 0.1,
