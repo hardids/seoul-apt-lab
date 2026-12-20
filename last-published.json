@@ -2,7 +2,7 @@
   "first": 20251221,
   "last": 20261220,
   "latest": 20261218,
-  "updated": "2026-12-20T08:57:46+09:00",
+  "updated": "2026-12-20T09:40:00+09:00",
   "counts": {
     "종로구": 515,
     "중구": 804,
@@ -34,7 +34,7 @@
   "total": 63317,
   "historyFirst": 20230923,
   "older": 131429,
-  "run": "50556117017",
+  "run": "50560156207",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -57,10 +57,10 @@
   ],
   "score": [
     3872,
-    2990,
+    2986,
     5213
   ],
-  "mape": 4.2938,
+  "mape": 4.2934,
   "eligibleRecent": 59508,
   "market": {
     "rateMonth": 202610,
@@ -1431,10 +1431,10 @@
   },
   "componentMAPE": {
     "lightGBM": 4.2928,
-    "tabPFN": 4.5779,
-    "blend": 4.2938,
-    "uniform": 4.2938,
-    "previous": 4.4291
+    "tabPFN": 4.5765,
+    "blend": 4.2934,
+    "uniform": 4.2934,
+    "previous": 4.4285
   },
   "training": {
     "serving": {
@@ -1445,9 +1445,9 @@
       "recent": 57728,
       "older": 71742,
       "tabSamples": 2400,
-      "seconds": 237.99,
-      "lightSeconds": 74.61,
-      "tabSeconds": 156.75
+      "seconds": 237.18,
+      "lightSeconds": 64.79,
+      "tabSeconds": 166.59
     },
     "validation": {
       "days": 730,
@@ -1457,9 +1457,9 @@
       "recent": 59260,
       "older": 70692,
       "tabSamples": 2400,
-      "seconds": 47.53,
-      "lightSeconds": 12.25,
-      "tabSeconds": 28.94
+      "seconds": 46.1,
+      "lightSeconds": 10.59,
+      "tabSeconds": 30.02
     },
     "baseline": {
       "days": 365,
@@ -1469,13 +1469,13 @@
       "recent": 59260,
       "older": 0,
       "tabSamples": 800,
-      "seconds": 23.72,
-      "lightSeconds": 5.77,
-      "tabSeconds": 13.12,
+      "seconds": 21.58,
+      "lightSeconds": 4.84,
+      "tabSeconds": 12.36,
       "componentMAPE": {
         "lightGBM": 4.2918,
-        "tabPFN": 4.489,
-        "blend": 4.265
+        "tabPFN": 4.4936,
+        "blend": 4.2655
       }
     },
     "historyDays": 1185,
@@ -2118,6 +2118,2422 @@
     "complexes": 5709,
     "trendThrough": 20261120,
     "matched": 3906,
-    "twoYear": 386
+    "twoYear": 386,
+    "selection": {
+      "version": "horizon-v1",
+      "codes": [
+        "district",
+        "complex",
+        "macro",
+        "cycle"
+      ],
+      "signals": {
+        "policyDay": 20261126,
+        "rate": 3.25,
+        "change": 0.75,
+        "survey": 202611,
+        "published": 20261124,
+        "ref": 11066918,
+        "csi": 118,
+        "inflation": 2.6,
+        "growth": 0.162251,
+        "pairs": 3280,
+        "volume": 25839,
+        "prior": 39996
+      },
+      "periods": {
+        "3": {
+          "replay": {
+            "n": 44054,
+            "first": 20180101,
+            "last": 20260401,
+            "quarters": 34,
+            "selected": 5.0114,
+            "district": 5.1373,
+            "complex": 5.1374,
+            "choices": {
+              "district": 257,
+              "macro": 592
+            }
+          },
+          "districts": {
+            "강남구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2430,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.59899,
+                  "complex": 5.59875,
+                  "macro": 5.39065,
+                  "cycle": 5.48075
+                },
+                "quarterly": {
+                  "district": 5.81864,
+                  "complex": 5.82131,
+                  "macro": 5.66023,
+                  "cycle": 5.72316
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                979309,
+                979309,
+                996939,
+                994495
+              ],
+              "error80": 8.0487
+            },
+            "강동구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1968,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.70332,
+                  "complex": 5.70335,
+                  "macro": 5.51091,
+                  "cycle": 5.56388
+                },
+                "quarterly": {
+                  "district": 6.32867,
+                  "complex": 6.32122,
+                  "macro": 6.16589,
+                  "cycle": 6.13244
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                998548,
+                998548,
+                1006684,
+                1004217
+              ],
+              "error80": 8.0487
+            },
+            "강북구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 748,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.83859,
+                  "complex": 4.84018,
+                  "macro": 4.66392,
+                  "cycle": 4.68369
+                },
+                "quarterly": {
+                  "district": 5.05762,
+                  "complex": 5.05565,
+                  "macro": 4.93854,
+                  "cycle": 4.87099
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1009956,
+                1009956,
+                1012418,
+                1009937
+              ],
+              "error80": 8.0487
+            },
+            "강서구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2834,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.09191,
+                  "complex": 5.09119,
+                  "macro": 4.86553,
+                  "cycle": 4.92933
+                },
+                "quarterly": {
+                  "district": 5.31303,
+                  "complex": 5.3136,
+                  "macro": 5.12915,
+                  "cycle": 5.15142
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1009148,
+                1009148,
+                1012013,
+                1009533
+              ],
+              "error80": 8.0487
+            },
+            "관악구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1251,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.1041,
+                  "complex": 5.1003,
+                  "macro": 4.92235,
+                  "cycle": 4.95398
+                },
+                "quarterly": {
+                  "district": 5.37931,
+                  "complex": 5.38096,
+                  "macro": 5.23069,
+                  "cycle": 5.22158
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1009073,
+                1009073,
+                1011975,
+                1009495
+              ],
+              "error80": 8.0487
+            },
+            "광진구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1018,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.59816,
+                  "complex": 5.59553,
+                  "macro": 5.38741,
+                  "cycle": 5.46246
+                },
+                "quarterly": {
+                  "district": 5.65665,
+                  "complex": 5.64266,
+                  "macro": 5.48139,
+                  "cycle": 5.4837
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1002148,
+                1002148,
+                1008497,
+                1006025
+              ],
+              "error80": 8.0487
+            },
+            "구로구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2564,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.10166,
+                  "complex": 5.09646,
+                  "macro": 4.91876,
+                  "cycle": 4.96975
+                },
+                "quarterly": {
+                  "district": 5.05638,
+                  "complex": 5.04979,
+                  "macro": 4.91027,
+                  "cycle": 4.9371
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1010150,
+                1010150,
+                1012515,
+                1010034
+              ],
+              "error80": 8.0487
+            },
+            "금천구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 686,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.81895,
+                  "complex": 4.82941,
+                  "macro": 4.64642,
+                  "cycle": 4.69668
+                },
+                "quarterly": {
+                  "district": 4.97327,
+                  "complex": 4.98721,
+                  "macro": 4.84779,
+                  "cycle": 4.84985
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1011496,
+                1011496,
+                1013189,
+                1010706
+              ],
+              "error80": 8.0487
+            },
+            "노원구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 3944,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.06566,
+                  "complex": 5.07331,
+                  "macro": 4.86055,
+                  "cycle": 4.91851
+                },
+                "quarterly": {
+                  "district": 5.46173,
+                  "complex": 5.47759,
+                  "macro": 5.31755,
+                  "cycle": 5.28541
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1013161,
+                1013161,
+                1014023,
+                1011538
+              ],
+              "error80": 8.0487
+            },
+            "도봉구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1688,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.4785,
+                  "complex": 5.47802,
+                  "macro": 5.34175,
+                  "cycle": 5.36553
+                },
+                "quarterly": {
+                  "district": 5.89809,
+                  "complex": 5.91071,
+                  "macro": 5.82072,
+                  "cycle": 5.75463
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1011695,
+                1011695,
+                1013289,
+                1010806
+              ],
+              "error80": 8.0487
+            },
+            "동대문구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1834,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.93027,
+                  "complex": 4.92224,
+                  "macro": 4.72927,
+                  "cycle": 4.77148
+                },
+                "quarterly": {
+                  "district": 5.21421,
+                  "complex": 5.20318,
+                  "macro": 5.05186,
+                  "cycle": 5.0341
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1009585,
+                1009585,
+                1012232,
+                1009751
+              ],
+              "error80": 8.0487
+            },
+            "동작구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1904,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.78056,
+                  "complex": 4.77814,
+                  "macro": 4.52952,
+                  "cycle": 4.59529
+                },
+                "quarterly": {
+                  "district": 5.04548,
+                  "complex": 5.04993,
+                  "macro": 4.85438,
+                  "cycle": 4.85366
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                999613,
+                999613,
+                1007220,
+                1004752
+              ],
+              "error80": 8.0487
+            },
+            "마포구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1946,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.99823,
+                  "complex": 4.99853,
+                  "macro": 4.77193,
+                  "cycle": 4.85274
+                },
+                "quarterly": {
+                  "district": 5.38623,
+                  "complex": 5.38396,
+                  "macro": 5.20414,
+                  "cycle": 5.20619
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1002056,
+                1002056,
+                1008450,
+                1005979
+              ],
+              "error80": 8.0487
+            },
+            "서대문구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1556,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.82663,
+                  "complex": 4.8349,
+                  "macro": 4.62608,
+                  "cycle": 4.67604
+                },
+                "quarterly": {
+                  "district": 5.31963,
+                  "complex": 5.32306,
+                  "macro": 5.17395,
+                  "cycle": 5.13147
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1012552,
+                1012552,
+                1013718,
+                1011234
+              ],
+              "error80": 8.0487
+            },
+            "서초구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1740,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.36844,
+                  "complex": 5.37661,
+                  "macro": 5.18435,
+                  "cycle": 5.2494
+                },
+                "quarterly": {
+                  "district": 5.44438,
+                  "complex": 5.45517,
+                  "macro": 5.31022,
+                  "cycle": 5.33342
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                984406,
+                984406,
+                999530,
+                997080
+              ],
+              "error80": 8.0487
+            },
+            "성동구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1694,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.30996,
+                  "complex": 5.30577,
+                  "macro": 5.08393,
+                  "cycle": 5.16255
+                },
+                "quarterly": {
+                  "district": 5.74739,
+                  "complex": 5.7417,
+                  "macro": 5.57077,
+                  "cycle": 5.57871
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                999388,
+                999388,
+                1007107,
+                1004639
+              ],
+              "error80": 8.0487
+            },
+            "성북구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2203,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.88762,
+                  "complex": 4.8931,
+                  "macro": 4.65727,
+                  "cycle": 4.71722
+                },
+                "quarterly": {
+                  "district": 5.1495,
+                  "complex": 5.15673,
+                  "macro": 4.98135,
+                  "cycle": 4.93742
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1014555,
+                1014555,
+                1014720,
+                1012234
+              ],
+              "error80": 8.0487
+            },
+            "송파구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2345,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.46469,
+                  "complex": 5.45808,
+                  "macro": 5.24244,
+                  "cycle": 5.3065
+                },
+                "quarterly": {
+                  "district": 5.82823,
+                  "complex": 5.81312,
+                  "macro": 5.63023,
+                  "cycle": 5.59792
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                978785,
+                978785,
+                996672,
+                994229
+              ],
+              "error80": 8.0487
+            },
+            "양천구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2038,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.23974,
+                  "complex": 5.24471,
+                  "macro": 5.0255,
+                  "cycle": 5.10379
+                },
+                "quarterly": {
+                  "district": 5.42215,
+                  "complex": 5.42345,
+                  "macro": 5.24296,
+                  "cycle": 5.23728
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1002949,
+                1002949,
+                1008900,
+                1006427
+              ],
+              "error80": 8.0487
+            },
+            "영등포구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2543,
+                "quarters": 34,
+                "mape": {
+                  "district": 5.0672,
+                  "complex": 5.0607,
+                  "macro": 4.86759,
+                  "cycle": 4.91781
+                },
+                "quarterly": {
+                  "district": 5.48271,
+                  "complex": 5.4723,
+                  "macro": 5.31753,
+                  "cycle": 5.30667
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1002495,
+                1002495,
+                1008671,
+                1006199
+              ],
+              "error80": 8.0487
+            },
+            "용산구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 847,
+                "quarters": 33,
+                "mape": {
+                  "district": 5.65551,
+                  "complex": 5.65387,
+                  "macro": 5.45821,
+                  "cycle": 5.53395
+                },
+                "quarterly": {
+                  "district": 5.42243,
+                  "complex": 5.41763,
+                  "macro": 5.24798,
+                  "cycle": 5.32514
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                999382,
+                999382,
+                1007104,
+                1004636
+              ],
+              "error80": 8.0487
+            },
+            "은평구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1736,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.77241,
+                  "complex": 4.77596,
+                  "macro": 4.60187,
+                  "cycle": 4.63992
+                },
+                "quarterly": {
+                  "district": 5.2956,
+                  "complex": 5.29032,
+                  "macro": 5.16275,
+                  "cycle": 5.11242
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1005844,
+                1005844,
+                1010355,
+                1007879
+              ],
+              "error80": 8.0487
+            },
+            "종로구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 439,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.67897,
+                  "complex": 4.66906,
+                  "macro": 4.5498,
+                  "cycle": 4.55905
+                },
+                "quarterly": {
+                  "district": 4.66238,
+                  "complex": 4.65002,
+                  "macro": 4.56653,
+                  "cycle": 4.54388
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1007853,
+                1007853,
+                1011363,
+                1008885
+              ],
+              "error80": 8.0487
+            },
+            "중구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 538,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.45234,
+                  "complex": 4.46098,
+                  "macro": 4.31508,
+                  "cycle": 4.33965
+                },
+                "quarterly": {
+                  "district": 4.65589,
+                  "complex": 4.66785,
+                  "macro": 4.56425,
+                  "cycle": 4.53451
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1004913,
+                1004913,
+                1009887,
+                1007412
+              ],
+              "error80": 8.0487
+            },
+            "중랑구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1560,
+                "quarters": 34,
+                "mape": {
+                  "district": 4.71434,
+                  "complex": 4.71049,
+                  "macro": 4.52085,
+                  "cycle": 4.57393
+                },
+                "quarterly": {
+                  "district": 4.86739,
+                  "complex": 4.86526,
+                  "macro": 4.72996,
+                  "cycle": 4.72278
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1012855,
+                1012855,
+                1013870,
+                1011385
+              ],
+              "error80": 8.0487
+            }
+          },
+          "through": 20260930
+        },
+        "12": {
+          "replay": {
+            "n": 36425,
+            "first": 20180101,
+            "last": 20250701,
+            "quarters": 31,
+            "selected": 11.3916,
+            "district": 11.6534,
+            "complex": 11.6584,
+            "choices": {
+              "district": 341,
+              "macro": 369,
+              "cycle": 64
+            }
+          },
+          "districts": {
+            "강남구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2074,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.09184,
+                  "complex": 11.07647,
+                  "macro": 10.41841,
+                  "cycle": 10.53796
+                },
+                "quarterly": {
+                  "district": 11.44628,
+                  "complex": 11.43093,
+                  "macro": 11.05258,
+                  "cycle": 10.86081
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                973033,
+                973033,
+                1019990,
+                1010028
+              ],
+              "error80": 20.8376
+            },
+            "강동구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1582,
+                "quarters": 31,
+                "mape": {
+                  "district": 12.79788,
+                  "complex": 12.79947,
+                  "macro": 12.06657,
+                  "cycle": 12.21268
+                },
+                "quarterly": {
+                  "district": 13.03068,
+                  "complex": 13.04854,
+                  "macro": 12.71545,
+                  "cycle": 12.49917
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1005621,
+                1005621,
+                1036929,
+                1026802
+              ],
+              "error80": 20.8376
+            },
+            "강북구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 664,
+                "quarters": 31,
+                "mape": {
+                  "district": 10.99662,
+                  "complex": 11.01625,
+                  "macro": 10.47873,
+                  "cycle": 10.67
+                },
+                "quarterly": {
+                  "district": 11.88571,
+                  "complex": 11.92772,
+                  "macro": 11.81257,
+                  "cycle": 11.46596
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1024298,
+                1024298,
+                1046514,
+                1036293
+              ],
+              "error80": 20.8376
+            },
+            "강서구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2254,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.31514,
+                  "complex": 11.31508,
+                  "macro": 10.46537,
+                  "cycle": 10.67858
+                },
+                "quarterly": {
+                  "district": 11.87264,
+                  "complex": 11.90626,
+                  "macro": 11.49455,
+                  "cycle": 11.1664
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1023272,
+                1023272,
+                1045990,
+                1035774
+              ],
+              "error80": 20.8376
+            },
+            "관악구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 999,
+                "quarters": 31,
+                "mape": {
+                  "district": 10.85892,
+                  "complex": 10.85035,
+                  "macro": 10.18841,
+                  "cycle": 10.28685
+                },
+                "quarterly": {
+                  "district": 11.14648,
+                  "complex": 11.17125,
+                  "macro": 10.90075,
+                  "cycle": 10.41905
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1023288,
+                1023288,
+                1045998,
+                1035782
+              ],
+              "error80": 20.8376
+            },
+            "광진구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 840,
+                "quarters": 31,
+                "mape": {
+                  "district": 12.98737,
+                  "complex": 12.96513,
+                  "macro": 11.9984,
+                  "cycle": 12.24432
+                },
+                "quarterly": {
+                  "district": 13.23388,
+                  "complex": 13.20968,
+                  "macro": 12.67419,
+                  "cycle": 12.41567
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1011495,
+                1011495,
+                1039953,
+                1029796
+              ],
+              "error80": 20.8376
+            },
+            "구로구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2081,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.15955,
+                  "complex": 11.16124,
+                  "macro": 10.61651,
+                  "cycle": 10.71039
+                },
+                "quarterly": {
+                  "district": 10.96975,
+                  "complex": 11.00393,
+                  "macro": 10.84133,
+                  "cycle": 10.38689
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1024733,
+                1024733,
+                1046737,
+                1036513
+              ],
+              "error80": 20.8376
+            },
+            "금천구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 594,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.23671,
+                  "complex": 11.25998,
+                  "macro": 11.04692,
+                  "cycle": 10.99374
+                },
+                "quarterly": {
+                  "district": 11.39015,
+                  "complex": 11.402,
+                  "macro": 11.38806,
+                  "cycle": 11.05818
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1025097,
+                1025097,
+                1046922,
+                1036697
+              ],
+              "error80": 21.5534
+            },
+            "노원구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 3328,
+                "quarters": 31,
+                "mape": {
+                  "district": 12.52351,
+                  "complex": 12.56626,
+                  "macro": 11.99031,
+                  "cycle": 11.99197
+                },
+                "quarterly": {
+                  "district": 13.43841,
+                  "complex": 13.51707,
+                  "macro": 13.39163,
+                  "cycle": 12.77038
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1028499,
+                1028499,
+                1048658,
+                1038416
+              ],
+              "error80": 20.8376
+            },
+            "도봉구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1378,
+                "quarters": 31,
+                "mape": {
+                  "district": 12.59589,
+                  "complex": 12.64205,
+                  "macro": 12.22846,
+                  "cycle": 12.31178
+                },
+                "quarterly": {
+                  "district": 12.95671,
+                  "complex": 13.0723,
+                  "macro": 13.16829,
+                  "cycle": 12.51134
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1026109,
+                1026109,
+                1047439,
+                1037209
+              ],
+              "error80": 21.5534
+            },
+            "동대문구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1507,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.37243,
+                  "complex": 11.34202,
+                  "macro": 10.6552,
+                  "cycle": 10.67511
+                },
+                "quarterly": {
+                  "district": 11.79585,
+                  "complex": 11.76816,
+                  "macro": 11.49506,
+                  "cycle": 11.11572
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1024449,
+                1024449,
+                1046592,
+                1036370
+              ],
+              "error80": 20.8376
+            },
+            "동작구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1590,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.86417,
+                  "complex": 11.8678,
+                  "macro": 10.84112,
+                  "cycle": 11.02015
+                },
+                "quarterly": {
+                  "district": 12.05129,
+                  "complex": 12.10939,
+                  "macro": 11.62727,
+                  "cycle": 11.21127
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1006857,
+                1006857,
+                1037567,
+                1027433
+              ],
+              "error80": 20.8376
+            },
+            "마포구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1685,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.29581,
+                  "complex": 11.29084,
+                  "macro": 10.37235,
+                  "cycle": 10.549
+                },
+                "quarterly": {
+                  "district": 11.67808,
+                  "complex": 11.67777,
+                  "macro": 11.19079,
+                  "cycle": 10.98449
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1012215,
+                1012215,
+                1040324,
+                1030163
+              ],
+              "error80": 20.8376
+            },
+            "서대문구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1289,
+                "quarters": 31,
+                "mape": {
+                  "district": 10.97349,
+                  "complex": 10.99346,
+                  "macro": 10.18359,
+                  "cycle": 10.28433
+                },
+                "quarterly": {
+                  "district": 11.71345,
+                  "complex": 11.76434,
+                  "macro": 11.42306,
+                  "cycle": 11.02856
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1029367,
+                1029367,
+                1049101,
+                1038854
+              ],
+              "error80": 20.8376
+            },
+            "서초구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1481,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.00633,
+                  "complex": 11.02868,
+                  "macro": 10.32089,
+                  "cycle": 10.54336
+                },
+                "quarterly": {
+                  "district": 11.0298,
+                  "complex": 11.05207,
+                  "macro": 10.67161,
+                  "cycle": 10.47922
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                980686,
+                980686,
+                1023993,
+                1013992
+              ],
+              "error80": 20.8376
+            },
+            "성동구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1468,
+                "quarters": 31,
+                "mape": {
+                  "district": 13.11704,
+                  "complex": 13.13584,
+                  "macro": 12.16763,
+                  "cycle": 12.31548
+                },
+                "quarterly": {
+                  "district": 13.21868,
+                  "complex": 13.26495,
+                  "macro": 12.74431,
+                  "cycle": 12.42982
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1007362,
+                1007362,
+                1037827,
+                1027690
+              ],
+              "error80": 20.8376
+            },
+            "성북구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1864,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.39749,
+                  "complex": 11.43458,
+                  "macro": 10.56394,
+                  "cycle": 10.63479
+                },
+                "quarterly": {
+                  "district": 11.95972,
+                  "complex": 11.99544,
+                  "macro": 11.60056,
+                  "cycle": 11.19452
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1032580,
+                1032580,
+                1050737,
+                1040474
+              ],
+              "error80": 20.8376
+            },
+            "송파구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1925,
+                "quarters": 31,
+                "mape": {
+                  "district": 12.65289,
+                  "complex": 12.62516,
+                  "macro": 11.81911,
+                  "cycle": 12.00152
+                },
+                "quarterly": {
+                  "district": 13.18924,
+                  "complex": 13.16009,
+                  "macro": 12.78072,
+                  "cycle": 12.47645
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                974830,
+                974830,
+                1020931,
+                1010960
+              ],
+              "error80": 20.8376
+            },
+            "양천구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1646,
+                "quarters": 31,
+                "mape": {
+                  "district": 12.09807,
+                  "complex": 12.12073,
+                  "macro": 11.19308,
+                  "cycle": 11.46914
+                },
+                "quarterly": {
+                  "district": 12.46383,
+                  "complex": 12.48654,
+                  "macro": 11.98785,
+                  "cycle": 11.79249
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1011621,
+                1011621,
+                1040018,
+                1029860
+              ],
+              "error80": 20.8376
+            },
+            "영등포구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 2017,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.69442,
+                  "complex": 11.65827,
+                  "macro": 10.77848,
+                  "cycle": 10.89023
+                },
+                "quarterly": {
+                  "district": 11.6231,
+                  "complex": 11.58128,
+                  "macro": 11.18808,
+                  "cycle": 10.82167
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1012856,
+                1012856,
+                1040653,
+                1030489
+              ],
+              "error80": 20.8376
+            },
+            "용산구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 667,
+                "quarters": 31,
+                "mape": {
+                  "district": 11.22144,
+                  "complex": 11.23589,
+                  "macro": 10.33476,
+                  "cycle": 10.61447
+                },
+                "quarterly": {
+                  "district": 11.46853,
+                  "complex": 11.48121,
+                  "macro": 10.88888,
+                  "cycle": 10.78666
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1005111,
+                1005111,
+                1036666,
+                1026541
+              ],
+              "error80": 20.8376
+            },
+            "은평구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1422,
+                "quarters": 31,
+                "mape": {
+                  "district": 10.82406,
+                  "complex": 10.83546,
+                  "macro": 10.27426,
+                  "cycle": 10.38043
+                },
+                "quarterly": {
+                  "district": 11.07938,
+                  "complex": 11.0512,
+                  "macro": 10.92548,
+                  "cycle": 10.48486
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1016614,
+                1016614,
+                1042582,
+                1032399
+              ],
+              "error80": 20.8376
+            },
+            "종로구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 388,
+                "quarters": 31,
+                "mape": {
+                  "district": 8.92278,
+                  "complex": 8.91651,
+                  "macro": 8.47141,
+                  "cycle": 8.61257
+                },
+                "quarterly": {
+                  "district": 9.10328,
+                  "complex": 9.09382,
+                  "macro": 8.87086,
+                  "cycle": 8.66785
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1020530,
+                1020530,
+                1044588,
+                1034385
+              ],
+              "error80": 20.8376
+            },
+            "중구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 432,
+                "quarters": 30,
+                "mape": {
+                  "district": 9.58428,
+                  "complex": 9.53693,
+                  "macro": 9.01374,
+                  "cycle": 9.09634
+                },
+                "quarterly": {
+                  "district": 9.5853,
+                  "complex": 9.55189,
+                  "macro": 9.17364,
+                  "cycle": 9.12372
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1016817,
+                1016817,
+                1042686,
+                1032502
+              ],
+              "error80": 20.8376
+            },
+            "중랑구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 1250,
+                "quarters": 31,
+                "mape": {
+                  "district": 10.72699,
+                  "complex": 10.71325,
+                  "macro": 10.08559,
+                  "cycle": 10.22155
+                },
+                "quarterly": {
+                  "district": 10.92178,
+                  "complex": 10.91158,
+                  "macro": 10.77767,
+                  "cycle": 10.18862
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1028004,
+                1028004,
+                1048406,
+                1038166
+              ],
+              "error80": 20.8376
+            }
+          },
+          "through": 20260930
+        },
+        "24": {
+          "replay": {
+            "n": 28426,
+            "first": 20180101,
+            "last": 20240701,
+            "quarters": 27,
+            "selected": 20.0476,
+            "district": 20.3143,
+            "complex": 20.3166,
+            "choices": {
+              "district": 468,
+              "macro": 179,
+              "complex": 6,
+              "cycle": 22
+            }
+          },
+          "districts": {
+            "강남구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1578,
+                "quarters": 27,
+                "mape": {
+                  "district": 18.50106,
+                  "complex": 18.50876,
+                  "macro": 17.22258,
+                  "cycle": 16.79966
+                },
+                "quarterly": {
+                  "district": 17.95813,
+                  "complex": 17.96288,
+                  "macro": 17.43082,
+                  "cycle": 16.54414
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                969547,
+                969547,
+                1058876,
+                1038293
+              ],
+              "error80": 34.7703
+            },
+            "강동구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1281,
+                "quarters": 27,
+                "mape": {
+                  "district": 21.37436,
+                  "complex": 21.37261,
+                  "macro": 20.33995,
+                  "cycle": 19.75056
+                },
+                "quarterly": {
+                  "district": 21.28547,
+                  "complex": 21.29835,
+                  "macro": 21.46123,
+                  "cycle": 20.27212
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1008320,
+                1008320,
+                1079841,
+                1058851
+              ],
+              "error80": 34.7703
+            },
+            "강북구": {
+              "active": "district",
+              "source": "history",
+              "history": {
+                "n": 515,
+                "quarters": 27,
+                "mape": {
+                  "district": 19.3174,
+                  "complex": 19.33629,
+                  "macro": 19.94432,
+                  "cycle": 19.45369
+                },
+                "quarterly": {
+                  "district": 19.14243,
+                  "complex": 19.19006,
+                  "macro": 21.13129,
+                  "cycle": 19.49394
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1030982,
+                1030982,
+                1091908,
+                1070683
+              ],
+              "error80": 39.1755
+            },
+            "강서구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1789,
+                "quarters": 27,
+                "mape": {
+                  "district": 18.32803,
+                  "complex": 18.34147,
+                  "macro": 17.31871,
+                  "cycle": 16.9425
+                },
+                "quarterly": {
+                  "district": 18.09226,
+                  "complex": 18.13931,
+                  "macro": 18.42436,
+                  "cycle": 17.03236
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1027135,
+                1027135,
+                1089869,
+                1068684
+              ],
+              "error80": 34.7703
+            },
+            "관악구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 851,
+                "quarters": 27,
+                "mape": {
+                  "district": 19.52515,
+                  "complex": 19.48893,
+                  "macro": 19.60735,
+                  "cycle": 18.78926
+                },
+                "quarterly": {
+                  "district": 18.30749,
+                  "complex": 18.29536,
+                  "macro": 19.31106,
+                  "cycle": 17.84107
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1027735,
+                1027735,
+                1090188,
+                1068996
+              ],
+              "error80": 34.7703
+            },
+            "광진구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 603,
+                "quarters": 27,
+                "mape": {
+                  "district": 22.5274,
+                  "complex": 22.52081,
+                  "macro": 20.87324,
+                  "cycle": 20.5901
+                },
+                "quarterly": {
+                  "district": 21.09502,
+                  "complex": 21.07539,
+                  "macro": 20.73701,
+                  "cycle": 19.77878
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1014495,
+                1014495,
+                1083143,
+                1062088
+              ],
+              "error80": 34.7703
+            },
+            "구로구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1665,
+                "quarters": 27,
+                "mape": {
+                  "district": 19.45779,
+                  "complex": 19.413,
+                  "macro": 19.57799,
+                  "cycle": 18.87517
+                },
+                "quarterly": {
+                  "district": 18.39032,
+                  "complex": 18.35804,
+                  "macro": 19.99279,
+                  "cycle": 18.06437
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1029047,
+                1029047,
+                1090883,
+                1069678
+              ],
+              "error80": 34.7703
+            },
+            "금천구": {
+              "active": "district",
+              "source": "history",
+              "history": {
+                "n": 456,
+                "quarters": 27,
+                "mape": {
+                  "district": 19.71647,
+                  "complex": 19.83748,
+                  "macro": 21.64947,
+                  "cycle": 20.59166
+                },
+                "quarterly": {
+                  "district": 19.19758,
+                  "complex": 19.3278,
+                  "macro": 21.97195,
+                  "cycle": 20.15891
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1033870,
+                1033870,
+                1093437,
+                1072182
+              ],
+              "error80": 39.1755
+            },
+            "노원구": {
+              "active": "district",
+              "source": "history",
+              "history": {
+                "n": 2700,
+                "quarters": 27,
+                "mape": {
+                  "district": 22.69287,
+                  "complex": 22.7701,
+                  "macro": 23.54517,
+                  "cycle": 22.55917
+                },
+                "quarterly": {
+                  "district": 22.57164,
+                  "complex": 22.68537,
+                  "macro": 24.71055,
+                  "cycle": 22.61158
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1034379,
+                1034379,
+                1093706,
+                1072446
+              ],
+              "error80": 39.1755
+            },
+            "도봉구": {
+              "active": "district",
+              "source": "history",
+              "history": {
+                "n": 1118,
+                "quarters": 27,
+                "mape": {
+                  "district": 21.52152,
+                  "complex": 21.61314,
+                  "macro": 22.69972,
+                  "cycle": 21.91242
+                },
+                "quarterly": {
+                  "district": 21.49833,
+                  "complex": 21.67058,
+                  "macro": 24.40664,
+                  "cycle": 22.11318
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1033615,
+                1033615,
+                1093302,
+                1072050
+              ],
+              "error80": 39.1755
+            },
+            "동대문구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1198,
+                "quarters": 27,
+                "mape": {
+                  "district": 20.15242,
+                  "complex": 20.08461,
+                  "macro": 19.88312,
+                  "cycle": 19.09596
+                },
+                "quarterly": {
+                  "district": 19.69805,
+                  "complex": 19.63139,
+                  "macro": 20.40827,
+                  "cycle": 18.97122
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1029915,
+                1029915,
+                1091343,
+                1070129
+              ],
+              "error80": 34.7703
+            },
+            "동작구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1206,
+                "quarters": 27,
+                "mape": {
+                  "district": 21.09976,
+                  "complex": 21.05553,
+                  "macro": 19.44744,
+                  "cycle": 19.03273
+                },
+                "quarterly": {
+                  "district": 20.12617,
+                  "complex": 20.08868,
+                  "macro": 19.76468,
+                  "cycle": 18.67042
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1008791,
+                1008791,
+                1080093,
+                1059098
+              ],
+              "error80": 34.7703
+            },
+            "마포구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1260,
+                "quarters": 27,
+                "mape": {
+                  "district": 19.61182,
+                  "complex": 19.60145,
+                  "macro": 18.21925,
+                  "cycle": 17.86052
+                },
+                "quarterly": {
+                  "district": 18.58626,
+                  "complex": 18.60097,
+                  "macro": 18.02842,
+                  "cycle": 17.43503
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1015700,
+                1015700,
+                1083786,
+                1062719
+              ],
+              "error80": 34.7703
+            },
+            "서대문구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1022,
+                "quarters": 27,
+                "mape": {
+                  "district": 19.48495,
+                  "complex": 19.46808,
+                  "macro": 18.77655,
+                  "cycle": 18.1056
+                },
+                "quarterly": {
+                  "district": 18.88198,
+                  "complex": 18.87096,
+                  "macro": 19.13696,
+                  "cycle": 17.78214
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1035737,
+                1035737,
+                1094424,
+                1073150
+              ],
+              "error80": 34.7703
+            },
+            "서초구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1100,
+                "quarters": 27,
+                "mape": {
+                  "district": 18.03064,
+                  "complex": 18.09345,
+                  "macro": 16.93467,
+                  "cycle": 16.43993
+                },
+                "quarterly": {
+                  "district": 17.376,
+                  "complex": 17.48541,
+                  "macro": 17.07102,
+                  "cycle": 16.0999
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                977791,
+                977791,
+                1063368,
+                1042698
+              ],
+              "error80": 34.7703
+            },
+            "성동구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1121,
+                "quarters": 27,
+                "mape": {
+                  "district": 23.1775,
+                  "complex": 23.20123,
+                  "macro": 21.43569,
+                  "cycle": 21.12568
+                },
+                "quarterly": {
+                  "district": 22.08848,
+                  "complex": 22.11437,
+                  "macro": 21.07828,
+                  "cycle": 20.55883
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1009253,
+                1009253,
+                1080341,
+                1059341
+              ],
+              "error80": 34.7703
+            },
+            "성북구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1463,
+                "quarters": 27,
+                "mape": {
+                  "district": 21.0954,
+                  "complex": 21.10954,
+                  "macro": 20.42441,
+                  "cycle": 19.77534
+                },
+                "quarterly": {
+                  "district": 20.24361,
+                  "complex": 20.26355,
+                  "macro": 20.63181,
+                  "cycle": 19.31822
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1038240,
+                1038240,
+                1095745,
+                1074446
+              ],
+              "error80": 34.7703
+            },
+            "송파구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1441,
+                "quarters": 27,
+                "mape": {
+                  "district": 22.17352,
+                  "complex": 22.16697,
+                  "macro": 20.7344,
+                  "cycle": 20.40183
+                },
+                "quarterly": {
+                  "district": 21.21545,
+                  "complex": 21.22287,
+                  "macro": 20.86824,
+                  "cycle": 19.96137
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                968527,
+                968527,
+                1058319,
+                1037747
+              ],
+              "error80": 34.7703
+            },
+            "양천구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1255,
+                "quarters": 27,
+                "mape": {
+                  "district": 22.33018,
+                  "complex": 22.33534,
+                  "macro": 20.91397,
+                  "cycle": 20.59399
+                },
+                "quarterly": {
+                  "district": 20.83077,
+                  "complex": 20.85223,
+                  "macro": 20.6301,
+                  "cycle": 19.57593
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1015199,
+                1015199,
+                1083518,
+                1062456
+              ],
+              "error80": 34.7703
+            },
+            "영등포구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1575,
+                "quarters": 27,
+                "mape": {
+                  "district": 20.3654,
+                  "complex": 20.28546,
+                  "macro": 19.39954,
+                  "cycle": 18.74998
+                },
+                "quarterly": {
+                  "district": 19.31767,
+                  "complex": 19.21512,
+                  "macro": 19.45196,
+                  "cycle": 18.06115
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1014578,
+                1014578,
+                1083187,
+                1062131
+              ],
+              "error80": 34.7703
+            },
+            "용산구": {
+              "active": "macro",
+              "source": "history",
+              "history": {
+                "n": 490,
+                "quarters": 27,
+                "mape": {
+                  "district": 18.66051,
+                  "complex": 18.69939,
+                  "macro": 16.45984,
+                  "cycle": 16.47713
+                },
+                "quarterly": {
+                  "district": 17.70114,
+                  "complex": 17.77704,
+                  "macro": 16.42285,
+                  "cycle": 15.87711
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1008702,
+                1008702,
+                1080046,
+                1059051
+              ],
+              "error80": 33.1638
+            },
+            "은평구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 1104,
+                "quarters": 27,
+                "mape": {
+                  "district": 17.29411,
+                  "complex": 17.26844,
+                  "macro": 17.34187,
+                  "cycle": 16.91894
+                },
+                "quarterly": {
+                  "district": 17.54235,
+                  "complex": 17.48773,
+                  "macro": 18.73324,
+                  "cycle": 17.41143
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1020695,
+                1020695,
+                1086447,
+                1065329
+              ],
+              "error80": 34.7703
+            },
+            "종로구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 298,
+                "quarters": 27,
+                "mape": {
+                  "district": 15.59709,
+                  "complex": 15.46888,
+                  "macro": 15.60342,
+                  "cycle": 14.74954
+                },
+                "quarterly": {
+                  "district": 15.13979,
+                  "complex": 14.97784,
+                  "macro": 15.83802,
+                  "cycle": 14.35747
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1025734,
+                1025734,
+                1089126,
+                1067955
+              ],
+              "error80": 34.7703
+            },
+            "중구": {
+              "active": "cycle",
+              "source": "history",
+              "history": {
+                "n": 346,
+                "quarters": 27,
+                "mape": {
+                  "district": 16.4768,
+                  "complex": 16.38306,
+                  "macro": 16.27362,
+                  "cycle": 15.43729
+                },
+                "quarterly": {
+                  "district": 16.12049,
+                  "complex": 16.06633,
+                  "macro": 16.81517,
+                  "cycle": 15.44766
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1019554,
+                1019554,
+                1085840,
+                1064733
+              ],
+              "error80": 34.7703
+            },
+            "중랑구": {
+              "active": "district",
+              "source": "history",
+              "history": {
+                "n": 991,
+                "quarters": 27,
+                "mape": {
+                  "district": 19.87137,
+                  "complex": 19.89349,
+                  "macro": 20.35765,
+                  "cycle": 19.62914
+                },
+                "quarterly": {
+                  "district": 18.4477,
+                  "complex": 18.50376,
+                  "macro": 20.53192,
+                  "cycle": 18.46815
+                }
+              },
+              "forward": {
+                "n": 0,
+                "quarters": 0
+              },
+              "pivots": [
+                1035263,
+                1035263,
+                1094173,
+                1072904
+              ],
+              "error80": 39.1755
+            }
+          },
+          "through": 20260930
+        }
+      },
+      "minGain": 0.1,
+      "minHistory": [
+        8,
+        200
+      ],
+      "minForward": [
+        4,
+        100
+      ]
+    }
   }
 }
