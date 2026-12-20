@@ -94,3 +94,11 @@
  .effectRow b{font-size:11.5px}
  .outlookScores th,.outlookScores td{padding-inline:1px;font-size:10.8px}
 }
+
+.modelPick summary{gap:6px;flex-wrap:wrap}
+.modelPick summary b{margin-left:auto;color:#18469e}
+.modelPick .outlookScores th,.modelPick .outlookScores td{padding:7px 3px}
+.modelPick .outlookScores th:first-child{white-space:normal}
+.modelPick .winner>*{background:#e2ebff;color:#133f9d;font-weight:680}
+.marketEffect{color:#2a4979;padding:8px 0 2px}
+.marketEffect p{color:#50627f;font-variant-numeric:tabular-nums}

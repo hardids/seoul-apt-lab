@@ -12,6 +12,7 @@ from subway import build_subway, coverage as subway_coverage
 from locations import fixes
 from outlook import build_outlook, MONTHS, SCALE
 from complex_outlook import build_complex
+from horizon_selection import selections
 from blend import WEIGHT,CHECKSUM,CONTEXT,MARKET_GROUPS,CONTEXT_WEIGHTS,RECENT_POOL
 from training import FIT_DAYS,RECENT_DAYS,OLDER_WEIGHT,HISTORY_DAYS,HOLDOUT_OFFSET,before
 
@@ -103,7 +104,8 @@ outlook=meta['outlook']
 assert outlook==build_outlook(macro,meta['counts'],meta['last'])
 assert outlook['lastWeek']==m['week'] and outlook['published']==m['weekPublished']
 older=read_gzip(ROOT/'window.json.gz')[2]
-complexes,detail=build_complex(data,older)
+selected=selections(data,older,macro)
+complexes,detail=build_complex(data,older,selected)
 assert data['complexOutlook']==complexes and detail==meta['complexOutlook']
 assert set(complexes)==set(est) and 0<detail['matched']<=len(est)
 print('Complex outlook, matched trends:', len(complexes),detail['matched'])
@@ -112,8 +114,15 @@ for months in MONTHS:
     assert period['trainThrough'] < outlook['lastWeek'] <= meta['last'] < period['target']
     assert set(period['districts'])==set(meta['counts'])
     key=str(months)
-    assert all(len({v['factors'][key] for i,v in complexes.items() if a[int(i)][0]==gu})>1
-               for gu in meta['counts'])
+    rules=selected['periods'][key]['districts']
+    for gu,rule in rules.items():
+        factors={v['factors'][key] for i,v in complexes.items() if a[int(i)][0]==gu}
+        if rule['active']=='district':
+            assert factors=={period['districts'][gu]['factor']}
+        else:
+            assert len(factors)>1
+    print('Horizon selection',months,{c:sum(r['active']==c for r in rules.values())
+                                      for c in selected['codes']})
     assert all(0 < (row[5]*complexes[i]['factors'][key]+SCALE//2)//SCALE < 100000000
                for i,units in est.items() for row in units)
     print('Outlook months, backtest origins, index MAPE, unchanged MAPE:',

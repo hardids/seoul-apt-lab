@@ -134,7 +134,7 @@ def contribution(x, coef, months, district):
     return factor, effects
 
 
-def build_complex(data, older):
+def build_complex(data, older, selection=None):
     """Use the same eligible Seoul sales as the current model, keyed before joining."""
     meta = data['meta']
     asof = meta['last']
@@ -163,15 +163,29 @@ def build_complex(data, older):
         rate,n,years,volume,_ = changes.get(i,EMPTY)
         gu = facts[i][0]
         factors, effects = {}, {}
+        candidates,market = {},{}
         for m in MONTHS:
             key = str(m)
             district = outlook['periods'][key]['districts'][gu]['factor']
             coef = model['periods'][key]['coef']
-            factors[key], effects[key] = contribution(x,coef,m,district)
+            if not selection:
+                factors[key], effects[key] = contribution(x,coef,m,district)
+                continue
+            rule = selection['periods'][key]['districts'][gu]
+            pivots = rule['pivots']
+            choices = [(district,[0]*5)]+[contribution(x,coef,m,p) for p in pivots[1:]]
+            pick = selection['codes'].index(rule['active'])
+            factors[key], effects[key] = choices[pick]
+            candidates[key] = [f for f,_ in choices]
+            market[key] = pivots[pick]-district
         output[str(i)] = dict(pairs=n, years=years, sales=volume,
                               trend=round(100*math.expm1(rate),3) if n else None,
                               factors=factors, effects=effects)
+        if selection:
+            output[str(i)].update(candidates=candidates,market=market)
     summary = dict(model, complexes=len(output), trendThrough=before(asof,LAG),
                    matched=sum(v['pairs']>0 for v in output.values()),
                    twoYear=sum(v['years']==2 for v in output.values()))
+    if selection:
+        summary['selection'] = selection
     return output,summary

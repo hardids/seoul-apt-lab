@@ -18,11 +18,42 @@ function points(value){
  if(pct===0&&value)return '약 0%p';
  return (pct>0?'+':'')+pct.toFixed(2)+'%p';
 }
+const outlookChoice=(gu,m)=>D.meta.complexOutlook?.selection?.periods[m]?.districts[gu];
+const approach={district:'자치구 기준',complex:'단지 특성',macro:'금리·심리와 단지',cycle:'금리·심리·거래량과 단지'};
+function choiceNote(gu,m){
+ const pick=outlookChoice(gu,m);
+ if(!pick)return '';
+ const sel=D.meta.complexOutlook.selection,used=pick.active;
+ const actual=pick.source==='forward',score=actual?pick.forward:pick.history;
+ const rows=sel.codes.map(k=>{
+  const off=!sel.signals&&['cycle','macro'].includes(k);
+  return '<tr'+(used===k?' class="winner"':'')+'><th scope="row">'+approach[k]+(used===k?' · 적용':off?' · 보류':'')+'</th>'+
+   '<td>'+score.mape[k].toFixed(2)+'%</td><td>'+score.quarterly[k].toFixed(2)+'%</td></tr>';
+ }).join('');
+ const why=pick.source==='insufficient'?'비교 표본이 부족해 자치구 기준을 유지합니다.':
+  used==='district'?'두 오차 기준을 모두 통과한 후보가 없어 자치구 기준을 유지합니다.':
+  '자치구 기준보다 전체 오차가 '+(score.mape.district-score.mape[used]).toFixed(2)+'%p 낮고 분기 평균 오차도 줄었습니다.';
+ return '<details class="outlookNote modelPick"><summary><span>'+esc(gu)+' 적용 모형</span><b>'+approach[used]+'</b>'+icon('right')+'</summary>'+
+  '<p>'+why+'</p><table class="outlookScores"><thead><tr><th>모형</th><th>전체 오차</th><th>분기 평균</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+  '<p>'+horizonLabel(m)+' · '+score.quarters+'개 분기 · '+num(score.n)+(actual?'건의 공개 예측가와 실거래가를 비교했습니다.':'개 단지·분기의 과거 가격 변동 배율을 비교했습니다.')+
+  ' 전체 오차는 평균 절대오차율이고, 분기 평균은 각 분기의 오차에 같은 비중을 둡니다.</p>'+
+  (actual?'':'<p>공개 후 검증 '+num(pick.forward.n)+'건 · '+pick.forward.quarters+'개 분기. '+sel.minForward[0]+'개 분기와 '+sel.minForward[1]+'건을 모두 채우면 실거래가 오차로 선택합니다.</p>')+
+  (!sel.signals?'<p>최신 시장 지표를 확인할 수 없어 해당 후보를 보류했습니다.</p>':'')+'</details>';
+}
+function marketText(info,cycle){
+ const turnover=signedChange(info.volume/info.prior);
+ return '기준금리 '+info.rate.toFixed(2)+'% · 1년간 '+(info.change>0?'+':'')+info.change.toFixed(2)+'%p · 주택가격전망 CSI '+info.csi+' · 1년 기대인플레이션 '+info.inflation.toFixed(1)+'%'+
+  (cycle?' · 서울 2년 가격 변화 '+signedChange(Math.exp(info.growth))+' · 최근 반년 거래량은 전년 동기 대비 '+turnover:'');
+}
 function complexDetails(id,base,m){
  const local=D.complexOutlook?.[id],gu=esc(A[id][0]),scale=D.meta.outlook.scale;
  const ref=districtFactor(id,m),factor=forecastFactor(id,m);
  if(!local)return '<div class="forecastBase">'+gu+' 예상 변동률 <b>'+signedChange(ref/scale)+'</b> · 현재 추정가 대비</div>';
+ const rule=outlookChoice(A[id][0],m);
+ if(rule?.active==='district')return '<div class="forecastBase">'+gu+' 예상 변동률 <b>'+signedChange(ref/scale)+'</b> · 단지별 조정 없음</div>'+choiceNote(A[id][0],m);
  const values=local.effects[m],max=Math.max(1,...values.map(Math.abs));
+ const market=rule&&['macro','cycle'].includes(rule.active)?
+  '<div class="marketEffect"><b>시장 전망 반영 '+points(local.market[m])+'</b><p>'+marketText(D.meta.complexOutlook.selection.signals,rule.active==='cycle')+'</p></div>':'';
  const meters=subwayMeters(id),count=individualHouseholds(id),year=A[id][4];
  const trend=local.pairs?(local.years===2?'2년 연평균 ':'전년 대비 ')+signedChange(1+local.trend/100):'비교 거래 부족';
  const sources=[
@@ -44,8 +75,8 @@ function complexDetails(id,base,m){
   '<span>'+gu+' 기준 <b>'+signedChange(ref/scale)+'</b></span></div>'+
   '<details class="outlookNote adjustments"><summary>단지별 조정 내역 <b>'+points(factor-ref)+'</b>'+icon('right')+'</summary>'+
   '<div class="forecastCaption">'+gu+' 변동률만 적용하면 <b>'+money(base*ref/scale)+'원</b>입니다.</div>'+
-  '<div class="effectRows">'+rows+'</div><p>'+dates+' 기준 · '+note+'</p>'+
-  '<p>막대는 자치구 전망에서 각 항목이 조정한 폭(%p)입니다. 다른 조건을 함께 고려한 모델의 추정치로, 인과관계를 뜻하지 않습니다.</p></details>';
+  market+'<div class="effectRows">'+rows+'</div><p>'+dates+' 기준 · '+note+'</p>'+
+  '<p>막대는 단지 특성별 조정 폭(%p)입니다. 각 항목이 가격에 미치는 인과관계를 뜻하지 않습니다.</p></details>'+choiceNote(A[id][0],m);
 }
 function projectedPrice(id,base,months){
  if(!months)return base;
@@ -73,19 +104,26 @@ function syncOutlook(){
   b.setAttribute('aria-pressed',active&&+b.dataset.months===horizon);
  }
 }
+function selectionHelp(s){
+ const body=horizons.slice(1).map(m=>{
+  const r=s.periods[m].replay;
+  return '<tr><th scope="row">'+horizonLabel(m)+'</th><td>'+num(r.n)+'</td><td class="blue">'+r.selected.toFixed(2)+'%</td><td>'+r.district.toFixed(2)+'%</td></tr>';
+ }).join('');
+ const info=s.signals;
+ return '<h3>구별·시점별 모형 선택</h3><p>자치구 전망, 단지 특성 반영, 금리·심리 추가, 거래량까지 추가한 모형을 비교합니다. 구별로 '+s.minHistory[0]+'개 분기와 '+num(s.minHistory[1])+'개 단지·분기 이상을 확인합니다. 자치구 기준보다 평균 절대오차율이 '+s.minGain+'%p 이상 낮고 분기 평균도 개선된 후보 중 전체 오차가 가장 작은 모형을 씁니다.</p>'+
+ '<p>공개한 예측가도 목표일 전후 45일의 같은 단지·면적·층 구간 중개거래와 대조합니다. 비교 기간 종료 후 30일이 지나고 '+s.minForward[0]+'개 분기, '+s.minForward[1]+'건 이상이면 이 결과로 다시 선택합니다. 기준을 넘는 후보가 없으면 자치구 전망을 씁니다.</p>'+
+ '<h3>자동 선택을 과거에 적용한 결과</h3><p>서울 전체 · 2018년부터 분기별로 당시 결과가 나온 사례만 사용해 모형을 골랐습니다. 같은 단지·면적·층 구간의 가격 변동 배율에 대한 평균 절대오차율입니다.</p>'+
+ '<table class="outlookScores"><thead><tr><th>시점</th><th>단지·분기</th><th>자동 선택</th><th>구 기준</th></tr></thead><tbody>'+body+'</tbody></table>'+
+ '<p>현재 추정가의 오차는 포함되지 않습니다. 검증 기간이 겹치고, 변수 선정 과정에서도 이 자료를 검토했습니다. 앞으로도 오차가 줄어든다는 보장은 없습니다.</p>'+
+ '<h3>시장 지표</h3>'+(info?'<p>'+marketText(info,true)+'</p><p>한국은행 <a target="_blank" rel="noopener" href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200656">기준금리</a> '+fullDay(info.policyDay)+' 변경 · <a target="_blank" rel="noopener" href="https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=201263&amp;nttId='+Number(info.ref)+'">소비자동향조사</a> '+fullDay(info.published)+' 발표</p>':'<p>시장 지표를 확인할 수 없어 두 후보를 보류했습니다.</p>')+
+ '<p>금리와 기대심리로 서울 전체의 가격 변화를 추정해 구 전망과 절반씩 섞습니다. 거래량을 쓰는 모형은 2년간 가격이 물가 기대치보다 많이 오르고 최근 거래가 줄면 상승 전망을 낮춥니다. <a target="_blank" rel="noopener" href="https://github.com/hardids/seoul-apt-lab/blob/main/horizon-research.md">연구 근거와 검증 방법 ↗</a></p>';
+}
 function complexHelp(){
  const data=D.meta.complexOutlook;
  if(!data)return '';
- const rows=horizons.slice(1).map(m=>{
-  const s=data.periods[m].validation;
-  return '<tr><th scope="row">'+horizonLabel(m)+'</th><td>'+num(s.n)+'</td><td>'+s.mape.toFixed(3)+'%</td><td>'+s.baseline.toFixed(3)+'%</td></tr>';
- }).join('');
- return '<h3>단지별 변동률 계산</h3><p>서울과 자치구의 매매지수 전망에 단지별 조정 폭을 더합니다. 같은 단지의 면적·층 구간에는 같은 변동률을 적용합니다.</p>'+
+ return (data.selection?selectionHelp(data.selection):'')+'<h3>단지별 변동률 계산</h3>'+
   '<p>가까운 역까지의 직선거리, 세대수, 준공 후 연수, ㎡당 실거래가와 가격 추이를 같은 구 안에서 비교합니다. 자료가 적으면 조정 폭을 줄입니다. 통합 세대수는 제외합니다.</p>'+
   '<p>'+fullDay(data.trendThrough)+'까지 최근 1년과 직전 1년의 전용면적·층 구간별 중개거래 중앙값을 비교합니다. 비교가 어려우면 2년 전 대비 연평균 변동률을 씁니다. '+num(data.complexes)+'곳 중 '+num(data.matched)+'곳에서 추이를 확인했습니다.</p>'+
-  '<h3>단지별 변동률 검증 · 서울 전체</h3><p>2018년부터 분기별로 학습을 반복해, 같은 단지·면적·층 구간의 실제 가격 변화를 비교했습니다. 표는 가격 변동 배율의 평균 절대오차율입니다. 낮을수록 좋습니다.</p>'+
-  '<table class="outlookScores"><thead><tr><th>시점</th><th>단지·분기</th><th>단지별</th><th>구 기준</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-  '<p>기존 구 기준보다 정확도가 개선되지는 않았습니다. 과거에도 현재의 역 거리·세대수 정보를 적용했고, 검증 기간은 일부 겹칩니다. 현재 추정가 자체의 오차는 포함되지 않습니다.</p>'+
   '<p>단지별 모형의 학습 자료는 <a href="https://rt.molit.go.kr/pt/xls/xls.do?mobileAt=" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템 ↗</a>의 '+fullDay(data.first)+' ~ '+fullDay(data.last)+' 계약입니다. 단지 추이는 서울시 자료로 매일 갱신합니다.</p>';
 }
 function outlookHelp(gu=''){
@@ -103,8 +141,8 @@ function outlookHelp(gu=''){
   '<h3>'+esc(district||'서울 25개 구')+' 지수 예측 검증</h3>'+
   '<p>2018년부터 매달 첫 조사 주에 당시까지의 자료로 다시 학습했습니다. 표는 이후 지수에 대한 평균 절대오차율입니다. 지수가 그대로인 경우와 비교하며, 낮을수록 좋습니다.</p>'+
   '<table class="outlookScores"><thead><tr><th>시점</th><th>검증 월</th><th>지수 예측</th><th>변동 없음</th></tr></thead><tbody>'+body+'</tbody></table>'+
-  '<p>검증 기간이 겹치며 사후 수정된 지수를 포함할 수 있습니다. 개별 아파트의 미래 실거래가 오차는 아직 확인되지 않았습니다.</p>'+
-  '<h3>참고 범위 읽는 법</h3><p>'+(D.meta.complexOutlook?'서울 전체 과거 단지별 검증에서 실제 가격 변동 배율이 예측값에서 벗어난 비율':'해당 구의 과거 지수가 예측값에서 벗어난 비율')+'의 80번째 백분위를 예측가 양쪽에 적용합니다. 현재 추정가의 오차는 포함하지 않으며 실제 거래가가 이 범위에 들어올 확률을 보장하지 않습니다.</p>';
+  '<p>검증 기간이 겹치며 사후 수정된 지수를 포함할 수 있습니다. 이 표는 자치구 지수에 대한 검증입니다.</p>'+
+  '<h3>참고 범위 읽는 법</h3><p>'+(D.meta.complexOutlook?'선택한 모형의 서울 전체 과거 검증에서 실제 가격 변동 배율이 예측값에서 벗어난 비율':'해당 구의 과거 지수가 예측값에서 벗어난 비율')+'의 80번째 백분위를 예측가 양쪽에 적용합니다. 현재 추정가의 오차는 포함하지 않으며 실제 거래가가 이 범위에 들어올 확률을 보장하지 않습니다.</p>';
 }
 function outlookNote(gu){
  return '<details class="outlookNote"><summary>예측 방법과 과거 오차'+icon('right')+'</summary><div>'+outlookHelp(gu)+'</div></details>';
@@ -114,7 +152,7 @@ function outlookSummary(ids,mid,gu){
  if(!m)return '<div class="mixNote">'+mixLabel()+'</div>';
  const baseline=median(ids.map(id=>chosen.get(id)[5]));
  return '<div class="forecastBase">같은 조건의 현재 추정가 중앙값 <b>'+money(baseline)+'원</b> 대비 <b>'+
-  signedChange(mid/baseline)+'</b></div><div class="forecastCaption">'+(D.meta.complexOutlook?'자치구 전망에 각 단지의 거래 추이와 특성을 반영했습니다.':'각 구의 예상 변동률을 적용했습니다.')+' 실제 거래가는 달라질 수 있습니다.</div>'+outlookNote(gu);
+  signedChange(mid/baseline)+'</b></div><div class="forecastCaption">'+(D.meta.complexOutlook?.selection?'구와 시점별로 과거 오차를 비교해 모형을 선택했습니다.':'각 구의 예상 변동률을 적용했습니다.')+' 실제 거래가는 달라질 수 있습니다.</div>'+outlookNote(gu);
 }
 function forecastSteps(id,base,selected,context){
  const options=horizons.map(m=>{
@@ -135,13 +173,13 @@ function forecastBox(id,row,months,context){
  const detail=(trial?'':mixPrices(light,tab))+trialPrices(gu,common,candidate);
  let body='';
  if(future){
-  const stats=D.meta.complexOutlook?.periods[months].validation??periodFor(months).districts[gu],spread=stats.error80/100;
+  const stats=outlookChoice(gu,months)??D.meta.complexOutlook?.periods[months].validation??periodFor(months).districts[gu],spread=stats.error80/100;
   body=complexDetails(id,base,months)+
    '<div class="forecastBand"><small>과거 오차를 반영한 참고 범위</small><b>'+money(value*(1-spread))+' ~ '+money(value*(1+spread))+'원</b></div>';
  }
  if(!trial&&D.meta.outlook){
   body+=forecastSteps(id,base,months,context)+
-   '<div class="forecastCaption">'+(D.meta.complexOutlook?'단지별 조정으로 과거 오차가 줄어들지는 않았습니다.':'구별 전망을 적용했습니다.')+' 실제 거래가는 참고 범위를 벗어날 수 있습니다.</div>'+
+   '<div class="forecastCaption">예측 기간이 길수록 불확실성이 큽니다. 실제 거래가는 참고 범위를 벗어날 수 있습니다.</div>'+
    outlookNote(gu);
  }
  body+=future?'<details class="outlookNote"><summary>현재 추정가 구성'+icon('right')+'</summary>'+detail+'</details>':detail;

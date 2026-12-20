@@ -85,8 +85,21 @@ def snapshot(data, published, attempt):
             for m,factor in values['factors'].items():
                 ref = outlook['periods'][m]['districts'][key[0]]['factor']
                 terms = values['effects'][m]
+                adjustment = 0
+                selection = detail.get('selection')
+                if selection:
+                    rule = selection['periods'][m]['districts'][key[0]]
+                    pick = selection['codes'].index(rule['active'])
+                    options = values['candidates'][m]
+                    adjustment = values['market'][m]
+                    expected = len(selection['codes']) if selection['signals'] else 2
+                    if (len(options)!=expected or len(rule['pivots'])!=expected
+                            or any(type(z) is not int or z<=0 for z in options)
+                            or options[0]!=ref or options[pick]!=factor
+                            or type(adjustment) is not int or ref+adjustment!=rule['pivots'][pick]):
+                        raise ValueError('Inconsistent horizon candidates')
                 if (type(factor) is not int or factor<=0 or len(terms)!=5
-                        or any(type(t) is not int for t in terms) or factor!=ref+sum(terms)):
+                        or any(type(t) is not int for t in terms) or factor!=ref+adjustment+sum(terms)):
                     raise ValueError('Inconsistent complex forecast adjustment')
             saved.append([key,values])
         extra = dict(complexOutlook=dict(summary=detail,rows=sorted(saved)))

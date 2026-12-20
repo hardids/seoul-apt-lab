@@ -22,6 +22,7 @@ from subway import build_subway, coverage as subway_coverage
 from locations import apply_locations
 from outlook import build_outlook
 from complex_outlook import build_complex
+from horizon_selection import selections
 from site_assets import STATIC
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -163,7 +164,8 @@ def build(window, dest):
     base['subway'] = build_subway(base['coords'])
     meta['subway'] = subway_coverage(base)
     meta['outlook'] = build_outlook(macro, meta['counts'], meta['last'])
-    base['complexOutlook'], meta['complexOutlook'] = build_complex(base, older)
+    selected = selections(base,older,macro)
+    base['complexOutlook'], meta['complexOutlook'] = build_complex(base,older,selected)
     dest.mkdir(parents=True,exist_ok=True)
     write_report(base, dest)
     shutil.copyfile(window.parent/'market-series.json',dest/'market-series.json')

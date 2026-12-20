@@ -1,0 +1,1348 @@
+{
+  "version": "horizon-v1",
+  "asof": 20261220,
+  "catalog": "50556117017",
+  "periods": {
+    "3": {
+      "model": {
+        "n": 53,
+        "through": 20260930,
+        "intercept": 0.007654045141395166,
+        "mean": [
+          -0.04245283018867924,
+          -0.7235849056603775,
+          107.49056603773585,
+          2.662264150943396
+        ],
+        "sd": [
+          0.7751077969106057,
+          0.6552835893059358,
+          13.96710777790453,
+          0.5429571076892878
+        ],
+        "coef": [
+          -0.0043587128508735,
+          0.0031585136479868464,
+          -0.00264870371279983,
+          -0.007301118792029406
+        ]
+      },
+      "districts": {
+        "강남구": {
+          "n": 2430,
+          "quarters": 34,
+          "mape": {
+            "district": 5.59899,
+            "complex": 5.59875,
+            "macro": 5.39065,
+            "cycle": 5.48075
+          },
+          "quarterly": {
+            "district": 5.81864,
+            "complex": 5.82131,
+            "macro": 5.66023,
+            "cycle": 5.72316
+          }
+        },
+        "강동구": {
+          "n": 1968,
+          "quarters": 34,
+          "mape": {
+            "district": 5.70332,
+            "complex": 5.70335,
+            "macro": 5.51091,
+            "cycle": 5.56388
+          },
+          "quarterly": {
+            "district": 6.32867,
+            "complex": 6.32122,
+            "macro": 6.16589,
+            "cycle": 6.13244
+          }
+        },
+        "강북구": {
+          "n": 748,
+          "quarters": 34,
+          "mape": {
+            "district": 4.83859,
+            "complex": 4.84018,
+            "macro": 4.66392,
+            "cycle": 4.68369
+          },
+          "quarterly": {
+            "district": 5.05762,
+            "complex": 5.05565,
+            "macro": 4.93854,
+            "cycle": 4.87099
+          }
+        },
+        "강서구": {
+          "n": 2834,
+          "quarters": 34,
+          "mape": {
+            "district": 5.09191,
+            "complex": 5.09119,
+            "macro": 4.86553,
+            "cycle": 4.92933
+          },
+          "quarterly": {
+            "district": 5.31303,
+            "complex": 5.3136,
+            "macro": 5.12915,
+            "cycle": 5.15142
+          }
+        },
+        "관악구": {
+          "n": 1251,
+          "quarters": 34,
+          "mape": {
+            "district": 5.1041,
+            "complex": 5.1003,
+            "macro": 4.92235,
+            "cycle": 4.95398
+          },
+          "quarterly": {
+            "district": 5.37931,
+            "complex": 5.38096,
+            "macro": 5.23069,
+            "cycle": 5.22158
+          }
+        },
+        "광진구": {
+          "n": 1018,
+          "quarters": 34,
+          "mape": {
+            "district": 5.59816,
+            "complex": 5.59553,
+            "macro": 5.38741,
+            "cycle": 5.46246
+          },
+          "quarterly": {
+            "district": 5.65665,
+            "complex": 5.64266,
+            "macro": 5.48139,
+            "cycle": 5.4837
+          }
+        },
+        "구로구": {
+          "n": 2564,
+          "quarters": 34,
+          "mape": {
+            "district": 5.10166,
+            "complex": 5.09646,
+            "macro": 4.91876,
+            "cycle": 4.96975
+          },
+          "quarterly": {
+            "district": 5.05638,
+            "complex": 5.04979,
+            "macro": 4.91027,
+            "cycle": 4.9371
+          }
+        },
+        "금천구": {
+          "n": 686,
+          "quarters": 34,
+          "mape": {
+            "district": 4.81895,
+            "complex": 4.82941,
+            "macro": 4.64642,
+            "cycle": 4.69668
+          },
+          "quarterly": {
+            "district": 4.97327,
+            "complex": 4.98721,
+            "macro": 4.84779,
+            "cycle": 4.84985
+          }
+        },
+        "노원구": {
+          "n": 3944,
+          "quarters": 34,
+          "mape": {
+            "district": 5.06566,
+            "complex": 5.07331,
+            "macro": 4.86055,
+            "cycle": 4.91851
+          },
+          "quarterly": {
+            "district": 5.46173,
+            "complex": 5.47759,
+            "macro": 5.31755,
+            "cycle": 5.28541
+          }
+        },
+        "도봉구": {
+          "n": 1688,
+          "quarters": 34,
+          "mape": {
+            "district": 5.4785,
+            "complex": 5.47802,
+            "macro": 5.34175,
+            "cycle": 5.36553
+          },
+          "quarterly": {
+            "district": 5.89809,
+            "complex": 5.91071,
+            "macro": 5.82072,
+            "cycle": 5.75463
+          }
+        },
+        "동대문구": {
+          "n": 1834,
+          "quarters": 34,
+          "mape": {
+            "district": 4.93027,
+            "complex": 4.92224,
+            "macro": 4.72927,
+            "cycle": 4.77148
+          },
+          "quarterly": {
+            "district": 5.21421,
+            "complex": 5.20318,
+            "macro": 5.05186,
+            "cycle": 5.0341
+          }
+        },
+        "동작구": {
+          "n": 1904,
+          "quarters": 34,
+          "mape": {
+            "district": 4.78056,
+            "complex": 4.77814,
+            "macro": 4.52952,
+            "cycle": 4.59529
+          },
+          "quarterly": {
+            "district": 5.04548,
+            "complex": 5.04993,
+            "macro": 4.85438,
+            "cycle": 4.85366
+          }
+        },
+        "마포구": {
+          "n": 1946,
+          "quarters": 34,
+          "mape": {
+            "district": 4.99823,
+            "complex": 4.99853,
+            "macro": 4.77193,
+            "cycle": 4.85274
+          },
+          "quarterly": {
+            "district": 5.38623,
+            "complex": 5.38396,
+            "macro": 5.20414,
+            "cycle": 5.20619
+          }
+        },
+        "서대문구": {
+          "n": 1556,
+          "quarters": 34,
+          "mape": {
+            "district": 4.82663,
+            "complex": 4.8349,
+            "macro": 4.62608,
+            "cycle": 4.67604
+          },
+          "quarterly": {
+            "district": 5.31963,
+            "complex": 5.32306,
+            "macro": 5.17395,
+            "cycle": 5.13147
+          }
+        },
+        "서초구": {
+          "n": 1740,
+          "quarters": 34,
+          "mape": {
+            "district": 5.36844,
+            "complex": 5.37661,
+            "macro": 5.18435,
+            "cycle": 5.2494
+          },
+          "quarterly": {
+            "district": 5.44438,
+            "complex": 5.45517,
+            "macro": 5.31022,
+            "cycle": 5.33342
+          }
+        },
+        "성동구": {
+          "n": 1694,
+          "quarters": 34,
+          "mape": {
+            "district": 5.30996,
+            "complex": 5.30577,
+            "macro": 5.08393,
+            "cycle": 5.16255
+          },
+          "quarterly": {
+            "district": 5.74739,
+            "complex": 5.7417,
+            "macro": 5.57077,
+            "cycle": 5.57871
+          }
+        },
+        "성북구": {
+          "n": 2203,
+          "quarters": 34,
+          "mape": {
+            "district": 4.88762,
+            "complex": 4.8931,
+            "macro": 4.65727,
+            "cycle": 4.71722
+          },
+          "quarterly": {
+            "district": 5.1495,
+            "complex": 5.15673,
+            "macro": 4.98135,
+            "cycle": 4.93742
+          }
+        },
+        "송파구": {
+          "n": 2345,
+          "quarters": 34,
+          "mape": {
+            "district": 5.46469,
+            "complex": 5.45808,
+            "macro": 5.24244,
+            "cycle": 5.3065
+          },
+          "quarterly": {
+            "district": 5.82823,
+            "complex": 5.81312,
+            "macro": 5.63023,
+            "cycle": 5.59792
+          }
+        },
+        "양천구": {
+          "n": 2038,
+          "quarters": 34,
+          "mape": {
+            "district": 5.23974,
+            "complex": 5.24471,
+            "macro": 5.0255,
+            "cycle": 5.10379
+          },
+          "quarterly": {
+            "district": 5.42215,
+            "complex": 5.42345,
+            "macro": 5.24296,
+            "cycle": 5.23728
+          }
+        },
+        "영등포구": {
+          "n": 2543,
+          "quarters": 34,
+          "mape": {
+            "district": 5.0672,
+            "complex": 5.0607,
+            "macro": 4.86759,
+            "cycle": 4.91781
+          },
+          "quarterly": {
+            "district": 5.48271,
+            "complex": 5.4723,
+            "macro": 5.31753,
+            "cycle": 5.30667
+          }
+        },
+        "용산구": {
+          "n": 847,
+          "quarters": 33,
+          "mape": {
+            "district": 5.65551,
+            "complex": 5.65387,
+            "macro": 5.45821,
+            "cycle": 5.53395
+          },
+          "quarterly": {
+            "district": 5.42243,
+            "complex": 5.41763,
+            "macro": 5.24798,
+            "cycle": 5.32514
+          }
+        },
+        "은평구": {
+          "n": 1736,
+          "quarters": 34,
+          "mape": {
+            "district": 4.77241,
+            "complex": 4.77596,
+            "macro": 4.60187,
+            "cycle": 4.63992
+          },
+          "quarterly": {
+            "district": 5.2956,
+            "complex": 5.29032,
+            "macro": 5.16275,
+            "cycle": 5.11242
+          }
+        },
+        "종로구": {
+          "n": 439,
+          "quarters": 34,
+          "mape": {
+            "district": 4.67897,
+            "complex": 4.66906,
+            "macro": 4.5498,
+            "cycle": 4.55905
+          },
+          "quarterly": {
+            "district": 4.66238,
+            "complex": 4.65002,
+            "macro": 4.56653,
+            "cycle": 4.54388
+          }
+        },
+        "중구": {
+          "n": 538,
+          "quarters": 34,
+          "mape": {
+            "district": 4.45234,
+            "complex": 4.46098,
+            "macro": 4.31508,
+            "cycle": 4.33965
+          },
+          "quarterly": {
+            "district": 4.65589,
+            "complex": 4.66785,
+            "macro": 4.56425,
+            "cycle": 4.53451
+          }
+        },
+        "중랑구": {
+          "n": 1560,
+          "quarters": 34,
+          "mape": {
+            "district": 4.71434,
+            "complex": 4.71049,
+            "macro": 4.52085,
+            "cycle": 4.57393
+          },
+          "quarterly": {
+            "district": 4.86739,
+            "complex": 4.86526,
+            "macro": 4.72996,
+            "cycle": 4.72278
+          }
+        }
+      },
+      "replay": {
+        "n": 44054,
+        "first": 20180101,
+        "last": 20260401,
+        "quarters": 34,
+        "selected": 5.0114,
+        "district": 5.1373,
+        "complex": 5.1374,
+        "choices": {
+          "district": 257,
+          "macro": 592
+        }
+      },
+      "error80": {
+        "district": 8.4221,
+        "complex": 8.4283,
+        "macro": 8.0487,
+        "cycle": 8.1664
+      }
+    },
+    "12": {
+      "model": {
+        "n": 50,
+        "through": 20260930,
+        "intercept": 0.026903264676028025,
+        "mean": [
+          -0.01,
+          -0.7610000000000001,
+          107.36,
+          2.6660000000000004
+        ],
+        "sd": [
+          0.7825599018605539,
+          0.6557659643500874,
+          14.144624420605874,
+          0.5584299418906548
+        ],
+        "coef": [
+          -0.014870289156323975,
+          0.01720529968924708,
+          -0.010903526969400926,
+          -0.021867648721789493
+        ]
+      },
+      "districts": {
+        "강남구": {
+          "n": 2074,
+          "quarters": 31,
+          "mape": {
+            "district": 11.09184,
+            "complex": 11.07647,
+            "macro": 10.41841,
+            "cycle": 10.53796
+          },
+          "quarterly": {
+            "district": 11.44628,
+            "complex": 11.43093,
+            "macro": 11.05258,
+            "cycle": 10.86081
+          }
+        },
+        "강동구": {
+          "n": 1582,
+          "quarters": 31,
+          "mape": {
+            "district": 12.79788,
+            "complex": 12.79947,
+            "macro": 12.06657,
+            "cycle": 12.21268
+          },
+          "quarterly": {
+            "district": 13.03068,
+            "complex": 13.04854,
+            "macro": 12.71545,
+            "cycle": 12.49917
+          }
+        },
+        "강북구": {
+          "n": 664,
+          "quarters": 31,
+          "mape": {
+            "district": 10.99662,
+            "complex": 11.01625,
+            "macro": 10.47873,
+            "cycle": 10.67
+          },
+          "quarterly": {
+            "district": 11.88571,
+            "complex": 11.92772,
+            "macro": 11.81257,
+            "cycle": 11.46596
+          }
+        },
+        "강서구": {
+          "n": 2254,
+          "quarters": 31,
+          "mape": {
+            "district": 11.31514,
+            "complex": 11.31508,
+            "macro": 10.46537,
+            "cycle": 10.67858
+          },
+          "quarterly": {
+            "district": 11.87264,
+            "complex": 11.90626,
+            "macro": 11.49455,
+            "cycle": 11.1664
+          }
+        },
+        "관악구": {
+          "n": 999,
+          "quarters": 31,
+          "mape": {
+            "district": 10.85892,
+            "complex": 10.85035,
+            "macro": 10.18841,
+            "cycle": 10.28685
+          },
+          "quarterly": {
+            "district": 11.14648,
+            "complex": 11.17125,
+            "macro": 10.90075,
+            "cycle": 10.41905
+          }
+        },
+        "광진구": {
+          "n": 840,
+          "quarters": 31,
+          "mape": {
+            "district": 12.98737,
+            "complex": 12.96513,
+            "macro": 11.9984,
+            "cycle": 12.24432
+          },
+          "quarterly": {
+            "district": 13.23388,
+            "complex": 13.20968,
+            "macro": 12.67419,
+            "cycle": 12.41567
+          }
+        },
+        "구로구": {
+          "n": 2081,
+          "quarters": 31,
+          "mape": {
+            "district": 11.15955,
+            "complex": 11.16124,
+            "macro": 10.61651,
+            "cycle": 10.71039
+          },
+          "quarterly": {
+            "district": 10.96975,
+            "complex": 11.00393,
+            "macro": 10.84133,
+            "cycle": 10.38689
+          }
+        },
+        "금천구": {
+          "n": 594,
+          "quarters": 31,
+          "mape": {
+            "district": 11.23671,
+            "complex": 11.25998,
+            "macro": 11.04692,
+            "cycle": 10.99374
+          },
+          "quarterly": {
+            "district": 11.39015,
+            "complex": 11.402,
+            "macro": 11.38806,
+            "cycle": 11.05818
+          }
+        },
+        "노원구": {
+          "n": 3328,
+          "quarters": 31,
+          "mape": {
+            "district": 12.52351,
+            "complex": 12.56626,
+            "macro": 11.99031,
+            "cycle": 11.99197
+          },
+          "quarterly": {
+            "district": 13.43841,
+            "complex": 13.51707,
+            "macro": 13.39163,
+            "cycle": 12.77038
+          }
+        },
+        "도봉구": {
+          "n": 1378,
+          "quarters": 31,
+          "mape": {
+            "district": 12.59589,
+            "complex": 12.64205,
+            "macro": 12.22846,
+            "cycle": 12.31178
+          },
+          "quarterly": {
+            "district": 12.95671,
+            "complex": 13.0723,
+            "macro": 13.16829,
+            "cycle": 12.51134
+          }
+        },
+        "동대문구": {
+          "n": 1507,
+          "quarters": 31,
+          "mape": {
+            "district": 11.37243,
+            "complex": 11.34202,
+            "macro": 10.6552,
+            "cycle": 10.67511
+          },
+          "quarterly": {
+            "district": 11.79585,
+            "complex": 11.76816,
+            "macro": 11.49506,
+            "cycle": 11.11572
+          }
+        },
+        "동작구": {
+          "n": 1590,
+          "quarters": 31,
+          "mape": {
+            "district": 11.86417,
+            "complex": 11.8678,
+            "macro": 10.84112,
+            "cycle": 11.02015
+          },
+          "quarterly": {
+            "district": 12.05129,
+            "complex": 12.10939,
+            "macro": 11.62727,
+            "cycle": 11.21127
+          }
+        },
+        "마포구": {
+          "n": 1685,
+          "quarters": 31,
+          "mape": {
+            "district": 11.29581,
+            "complex": 11.29084,
+            "macro": 10.37235,
+            "cycle": 10.549
+          },
+          "quarterly": {
+            "district": 11.67808,
+            "complex": 11.67777,
+            "macro": 11.19079,
+            "cycle": 10.98449
+          }
+        },
+        "서대문구": {
+          "n": 1289,
+          "quarters": 31,
+          "mape": {
+            "district": 10.97349,
+            "complex": 10.99346,
+            "macro": 10.18359,
+            "cycle": 10.28433
+          },
+          "quarterly": {
+            "district": 11.71345,
+            "complex": 11.76434,
+            "macro": 11.42306,
+            "cycle": 11.02856
+          }
+        },
+        "서초구": {
+          "n": 1481,
+          "quarters": 31,
+          "mape": {
+            "district": 11.00633,
+            "complex": 11.02868,
+            "macro": 10.32089,
+            "cycle": 10.54336
+          },
+          "quarterly": {
+            "district": 11.0298,
+            "complex": 11.05207,
+            "macro": 10.67161,
+            "cycle": 10.47922
+          }
+        },
+        "성동구": {
+          "n": 1468,
+          "quarters": 31,
+          "mape": {
+            "district": 13.11704,
+            "complex": 13.13584,
+            "macro": 12.16763,
+            "cycle": 12.31548
+          },
+          "quarterly": {
+            "district": 13.21868,
+            "complex": 13.26495,
+            "macro": 12.74431,
+            "cycle": 12.42982
+          }
+        },
+        "성북구": {
+          "n": 1864,
+          "quarters": 31,
+          "mape": {
+            "district": 11.39749,
+            "complex": 11.43458,
+            "macro": 10.56394,
+            "cycle": 10.63479
+          },
+          "quarterly": {
+            "district": 11.95972,
+            "complex": 11.99544,
+            "macro": 11.60056,
+            "cycle": 11.19452
+          }
+        },
+        "송파구": {
+          "n": 1925,
+          "quarters": 31,
+          "mape": {
+            "district": 12.65289,
+            "complex": 12.62516,
+            "macro": 11.81911,
+            "cycle": 12.00152
+          },
+          "quarterly": {
+            "district": 13.18924,
+            "complex": 13.16009,
+            "macro": 12.78072,
+            "cycle": 12.47645
+          }
+        },
+        "양천구": {
+          "n": 1646,
+          "quarters": 31,
+          "mape": {
+            "district": 12.09807,
+            "complex": 12.12073,
+            "macro": 11.19308,
+            "cycle": 11.46914
+          },
+          "quarterly": {
+            "district": 12.46383,
+            "complex": 12.48654,
+            "macro": 11.98785,
+            "cycle": 11.79249
+          }
+        },
+        "영등포구": {
+          "n": 2017,
+          "quarters": 31,
+          "mape": {
+            "district": 11.69442,
+            "complex": 11.65827,
+            "macro": 10.77848,
+            "cycle": 10.89023
+          },
+          "quarterly": {
+            "district": 11.6231,
+            "complex": 11.58128,
+            "macro": 11.18808,
+            "cycle": 10.82167
+          }
+        },
+        "용산구": {
+          "n": 667,
+          "quarters": 31,
+          "mape": {
+            "district": 11.22144,
+            "complex": 11.23589,
+            "macro": 10.33476,
+            "cycle": 10.61447
+          },
+          "quarterly": {
+            "district": 11.46853,
+            "complex": 11.48121,
+            "macro": 10.88888,
+            "cycle": 10.78666
+          }
+        },
+        "은평구": {
+          "n": 1422,
+          "quarters": 31,
+          "mape": {
+            "district": 10.82406,
+            "complex": 10.83546,
+            "macro": 10.27426,
+            "cycle": 10.38043
+          },
+          "quarterly": {
+            "district": 11.07938,
+            "complex": 11.0512,
+            "macro": 10.92548,
+            "cycle": 10.48486
+          }
+        },
+        "종로구": {
+          "n": 388,
+          "quarters": 31,
+          "mape": {
+            "district": 8.92278,
+            "complex": 8.91651,
+            "macro": 8.47141,
+            "cycle": 8.61257
+          },
+          "quarterly": {
+            "district": 9.10328,
+            "complex": 9.09382,
+            "macro": 8.87086,
+            "cycle": 8.66785
+          }
+        },
+        "중구": {
+          "n": 432,
+          "quarters": 30,
+          "mape": {
+            "district": 9.58428,
+            "complex": 9.53693,
+            "macro": 9.01374,
+            "cycle": 9.09634
+          },
+          "quarterly": {
+            "district": 9.5853,
+            "complex": 9.55189,
+            "macro": 9.17364,
+            "cycle": 9.12372
+          }
+        },
+        "중랑구": {
+          "n": 1250,
+          "quarters": 31,
+          "mape": {
+            "district": 10.72699,
+            "complex": 10.71325,
+            "macro": 10.08559,
+            "cycle": 10.22155
+          },
+          "quarterly": {
+            "district": 10.92178,
+            "complex": 10.91158,
+            "macro": 10.77767,
+            "cycle": 10.18862
+          }
+        }
+      },
+      "replay": {
+        "n": 36425,
+        "first": 20180101,
+        "last": 20250701,
+        "quarters": 31,
+        "selected": 11.3916,
+        "district": 11.6534,
+        "complex": 11.6584,
+        "choices": {
+          "district": 341,
+          "macro": 369,
+          "cycle": 64
+        }
+      },
+      "error80": {
+        "district": 22.7344,
+        "complex": 22.7219,
+        "macro": 20.8376,
+        "cycle": 21.5534
+      }
+    },
+    "24": {
+      "model": {
+        "n": 46,
+        "through": 20260930,
+        "intercept": 0.05416107812092794,
+        "mean": [
+          0.03804347826086957,
+          -0.8478260869565218,
+          106.97826086956522,
+          2.66304347826087
+        ],
+        "sd": [
+          0.7905133708002594,
+          0.605765462733895,
+          14.50410606096078,
+          0.5794895413589648
+        ],
+        "coef": [
+          -0.008790416512423809,
+          0.034075042587857284,
+          -0.030051846991601704,
+          -0.022511991386114406
+        ]
+      },
+      "districts": {
+        "강남구": {
+          "n": 1578,
+          "quarters": 27,
+          "mape": {
+            "district": 18.50106,
+            "complex": 18.50876,
+            "macro": 17.22258,
+            "cycle": 16.79966
+          },
+          "quarterly": {
+            "district": 17.95813,
+            "complex": 17.96288,
+            "macro": 17.43082,
+            "cycle": 16.54414
+          }
+        },
+        "강동구": {
+          "n": 1281,
+          "quarters": 27,
+          "mape": {
+            "district": 21.37436,
+            "complex": 21.37261,
+            "macro": 20.33995,
+            "cycle": 19.75056
+          },
+          "quarterly": {
+            "district": 21.28547,
+            "complex": 21.29835,
+            "macro": 21.46123,
+            "cycle": 20.27212
+          }
+        },
+        "강북구": {
+          "n": 515,
+          "quarters": 27,
+          "mape": {
+            "district": 19.3174,
+            "complex": 19.33629,
+            "macro": 19.94432,
+            "cycle": 19.45369
+          },
+          "quarterly": {
+            "district": 19.14243,
+            "complex": 19.19006,
+            "macro": 21.13129,
+            "cycle": 19.49394
+          }
+        },
+        "강서구": {
+          "n": 1789,
+          "quarters": 27,
+          "mape": {
+            "district": 18.32803,
+            "complex": 18.34147,
+            "macro": 17.31871,
+            "cycle": 16.9425
+          },
+          "quarterly": {
+            "district": 18.09226,
+            "complex": 18.13931,
+            "macro": 18.42436,
+            "cycle": 17.03236
+          }
+        },
+        "관악구": {
+          "n": 851,
+          "quarters": 27,
+          "mape": {
+            "district": 19.52515,
+            "complex": 19.48893,
+            "macro": 19.60735,
+            "cycle": 18.78926
+          },
+          "quarterly": {
+            "district": 18.30749,
+            "complex": 18.29536,
+            "macro": 19.31106,
+            "cycle": 17.84107
+          }
+        },
+        "광진구": {
+          "n": 603,
+          "quarters": 27,
+          "mape": {
+            "district": 22.5274,
+            "complex": 22.52081,
+            "macro": 20.87324,
+            "cycle": 20.5901
+          },
+          "quarterly": {
+            "district": 21.09502,
+            "complex": 21.07539,
+            "macro": 20.73701,
+            "cycle": 19.77878
+          }
+        },
+        "구로구": {
+          "n": 1665,
+          "quarters": 27,
+          "mape": {
+            "district": 19.45779,
+            "complex": 19.413,
+            "macro": 19.57799,
+            "cycle": 18.87517
+          },
+          "quarterly": {
+            "district": 18.39032,
+            "complex": 18.35804,
+            "macro": 19.99279,
+            "cycle": 18.06437
+          }
+        },
+        "금천구": {
+          "n": 456,
+          "quarters": 27,
+          "mape": {
+            "district": 19.71647,
+            "complex": 19.83748,
+            "macro": 21.64947,
+            "cycle": 20.59166
+          },
+          "quarterly": {
+            "district": 19.19758,
+            "complex": 19.3278,
+            "macro": 21.97195,
+            "cycle": 20.15891
+          }
+        },
+        "노원구": {
+          "n": 2700,
+          "quarters": 27,
+          "mape": {
+            "district": 22.69287,
+            "complex": 22.7701,
+            "macro": 23.54517,
+            "cycle": 22.55917
+          },
+          "quarterly": {
+            "district": 22.57164,
+            "complex": 22.68537,
+            "macro": 24.71055,
+            "cycle": 22.61158
+          }
+        },
+        "도봉구": {
+          "n": 1118,
+          "quarters": 27,
+          "mape": {
+            "district": 21.52152,
+            "complex": 21.61314,
+            "macro": 22.69972,
+            "cycle": 21.91242
+          },
+          "quarterly": {
+            "district": 21.49833,
+            "complex": 21.67058,
+            "macro": 24.40664,
+            "cycle": 22.11318
+          }
+        },
+        "동대문구": {
+          "n": 1198,
+          "quarters": 27,
+          "mape": {
+            "district": 20.15242,
+            "complex": 20.08461,
+            "macro": 19.88312,
+            "cycle": 19.09596
+          },
+          "quarterly": {
+            "district": 19.69805,
+            "complex": 19.63139,
+            "macro": 20.40827,
+            "cycle": 18.97122
+          }
+        },
+        "동작구": {
+          "n": 1206,
+          "quarters": 27,
+          "mape": {
+            "district": 21.09976,
+            "complex": 21.05553,
+            "macro": 19.44744,
+            "cycle": 19.03273
+          },
+          "quarterly": {
+            "district": 20.12617,
+            "complex": 20.08868,
+            "macro": 19.76468,
+            "cycle": 18.67042
+          }
+        },
+        "마포구": {
+          "n": 1260,
+          "quarters": 27,
+          "mape": {
+            "district": 19.61182,
+            "complex": 19.60145,
+            "macro": 18.21925,
+            "cycle": 17.86052
+          },
+          "quarterly": {
+            "district": 18.58626,
+            "complex": 18.60097,
+            "macro": 18.02842,
+            "cycle": 17.43503
+          }
+        },
+        "서대문구": {
+          "n": 1022,
+          "quarters": 27,
+          "mape": {
+            "district": 19.48495,
+            "complex": 19.46808,
+            "macro": 18.77655,
+            "cycle": 18.1056
+          },
+          "quarterly": {
+            "district": 18.88198,
+            "complex": 18.87096,
+            "macro": 19.13696,
+            "cycle": 17.78214
+          }
+        },
+        "서초구": {
+          "n": 1100,
+          "quarters": 27,
+          "mape": {
+            "district": 18.03064,
+            "complex": 18.09345,
+            "macro": 16.93467,
+            "cycle": 16.43993
+          },
+          "quarterly": {
+            "district": 17.376,
+            "complex": 17.48541,
+            "macro": 17.07102,
+            "cycle": 16.0999
+          }
+        },
+        "성동구": {
+          "n": 1121,
+          "quarters": 27,
+          "mape": {
+            "district": 23.1775,
+            "complex": 23.20123,
+            "macro": 21.43569,
+            "cycle": 21.12568
+          },
+          "quarterly": {
+            "district": 22.08848,
+            "complex": 22.11437,
+            "macro": 21.07828,
+            "cycle": 20.55883
+          }
+        },
+        "성북구": {
+          "n": 1463,
+          "quarters": 27,
+          "mape": {
+            "district": 21.0954,
+            "complex": 21.10954,
+            "macro": 20.42441,
+            "cycle": 19.77534
+          },
+          "quarterly": {
+            "district": 20.24361,
+            "complex": 20.26355,
+            "macro": 20.63181,
+            "cycle": 19.31822
+          }
+        },
+        "송파구": {
+          "n": 1441,
+          "quarters": 27,
+          "mape": {
+            "district": 22.17352,
+            "complex": 22.16697,
+            "macro": 20.7344,
+            "cycle": 20.40183
+          },
+          "quarterly": {
+            "district": 21.21545,
+            "complex": 21.22287,
+            "macro": 20.86824,
+            "cycle": 19.96137
+          }
+        },
+        "양천구": {
+          "n": 1255,
+          "quarters": 27,
+          "mape": {
+            "district": 22.33018,
+            "complex": 22.33534,
+            "macro": 20.91397,
+            "cycle": 20.59399
+          },
+          "quarterly": {
+            "district": 20.83077,
+            "complex": 20.85223,
+            "macro": 20.6301,
+            "cycle": 19.57593
+          }
+        },
+        "영등포구": {
+          "n": 1575,
+          "quarters": 27,
+          "mape": {
+            "district": 20.3654,
+            "complex": 20.28546,
+            "macro": 19.39954,
+            "cycle": 18.74998
+          },
+          "quarterly": {
+            "district": 19.31767,
+            "complex": 19.21512,
+            "macro": 19.45196,
+            "cycle": 18.06115
+          }
+        },
+        "용산구": {
+          "n": 490,
+          "quarters": 27,
+          "mape": {
+            "district": 18.66051,
+            "complex": 18.69939,
+            "macro": 16.45984,
+            "cycle": 16.47713
+          },
+          "quarterly": {
+            "district": 17.70114,
+            "complex": 17.77704,
+            "macro": 16.42285,
+            "cycle": 15.87711
+          }
+        },
+        "은평구": {
+          "n": 1104,
+          "quarters": 27,
+          "mape": {
+            "district": 17.29411,
+            "complex": 17.26844,
+            "macro": 17.34187,
+            "cycle": 16.91894
+          },
+          "quarterly": {
+            "district": 17.54235,
+            "complex": 17.48773,
+            "macro": 18.73324,
+            "cycle": 17.41143
+          }
+        },
+        "종로구": {
+          "n": 298,
+          "quarters": 27,
+          "mape": {
+            "district": 15.59709,
+            "complex": 15.46888,
+            "macro": 15.60342,
+            "cycle": 14.74954
+          },
+          "quarterly": {
+            "district": 15.13979,
+            "complex": 14.97784,
+            "macro": 15.83802,
+            "cycle": 14.35747
+          }
+        },
+        "중구": {
+          "n": 346,
+          "quarters": 27,
+          "mape": {
+            "district": 16.4768,
+            "complex": 16.38306,
+            "macro": 16.27362,
+            "cycle": 15.43729
+          },
+          "quarterly": {
+            "district": 16.12049,
+            "complex": 16.06633,
+            "macro": 16.81517,
+            "cycle": 15.44766
+          }
+        },
+        "중랑구": {
+          "n": 991,
+          "quarters": 27,
+          "mape": {
+            "district": 19.87137,
+            "complex": 19.89349,
+            "macro": 20.35765,
+            "cycle": 19.62914
+          },
+          "quarterly": {
+            "district": 18.4477,
+            "complex": 18.50376,
+            "macro": 20.53192,
+            "cycle": 18.46815
+          }
+        }
+      },
+      "replay": {
+        "n": 28426,
+        "first": 20180101,
+        "last": 20240701,
+        "quarters": 27,
+        "selected": 20.0476,
+        "district": 20.3143,
+        "complex": 20.3166,
+        "choices": {
+          "district": 468,
+          "macro": 179,
+          "complex": 6,
+          "cycle": 22
+        }
+      },
+      "error80": {
+        "district": 39.1755,
+        "complex": 39.2029,
+        "macro": 33.1638,
+        "cycle": 34.7703
+      }
+    }
+  }
+}

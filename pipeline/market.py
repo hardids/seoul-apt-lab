@@ -11,6 +11,7 @@ from urllib.parse import urljoin
 import requests
 
 from training import before
+from outlook_signals import collect_signals
 
 ROOT=Path(__file__).resolve().parent.parent
 BOK='https://www.bok.or.kr'
@@ -182,6 +183,7 @@ def collect():
     with requests.Session() as session:
         session.headers.update({'User-Agent':'SeoulAptLab/1.0 (+https://github.com/hardids/seoul-apt-lab)'})
         series=macro(session,districts.values(),seed)
+        series['outlookSignals']=collect_signals(session,fetch,seed.get('outlookSignals',{}),last)
         today=dt.datetime.strptime(str(last),'%Y%m%d').date()
         if series['rates'][-1][1]<ymd(today-dt.timedelta(days=52)) or series['weekly'][-1][1]<ymd(today-dt.timedelta(days=18)):
             raise ValueError('Stale external indicators')
