@@ -1,0 +1,54 @@
+name: Evaluate turning points
+
+on:
+  push:
+    branches: [codex/turning-point-replay]
+    paths:
+      - 'research/turn/turns.py'
+      - 'research/turn/monetary.json'
+      - '.github/workflows/evaluate-turn.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/codex/turning-point-replay'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      HF_HUB_OFFLINE: '1'
+      TABPFN_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - name: Prepare the same CPU models as production
+        run: |
+          python -m pip install --only-binary=:all: 'torch @ https://download.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d'
+          python -m pip install --only-binary=:all: -r pipeline/requirements.txt
+      - uses: actions/cache/restore@v5
+        with:
+          path: .weights/tabpfn-v2-regressor.ckpt
+          key: tabpfn-v2-reg-2ab5a07d5c41dfe6
+      - name: Verify pinned TabPFN weights
+        run: python pipeline/blend.py
+      - name: Predict 24 month changes on unseen quarters
+        run: python -u research/turn/turns.py ${{ matrix.shard }} scores
+      - uses: actions/upload-artifact@v6
+        with:
+          name: turn-${{ matrix.shard }}
+          path: scores
+          if-no-files-found: error
+          retention-days: 14
