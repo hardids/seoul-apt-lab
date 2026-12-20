@@ -12,6 +12,7 @@ import numpy as np
 from complex_outlook import LAG, buckets, contribution, paired
 from forecast_log import STORE, daily_files, floor_band
 from outlook import MONTHS, SCALE, date, shift, stamp
+from regional_outlook import EXTRA, apply_regional
 from training import before
 
 MODEL = Path(__file__).with_name('horizon_model.json')
@@ -98,13 +99,13 @@ def blended(local, paths):
     return [(local+p)/2 for p in paths]
 
 
-def evidence(groups):
+def evidence(groups,codes=CODES):
     """Each input row holds a quarter's count and like-for-like candidate MAPEs."""
     if not groups:
         return dict(n=0,quarters=0)
     counts,scores = zip(*groups)
     def rates(a):
-        return dict(zip(CODES,[round(float(x),5) for x in a],strict=True))
+        return dict(zip(codes,[round(float(x),5) for x in a],strict=True))
     return dict(n=sum(counts),quarters=len(groups),
                 mape=rates(np.average(scores,axis=0,weights=counts)),
                 quarterly=rates(np.mean(scores,axis=0)))
@@ -151,7 +152,11 @@ def forward_group(item, rows, m, lo, hi):
         if base is None:
             continue
         factors = details[apt]['candidates'][key]
-        if len(factors)!=len(CODES) or min(factors)<=0:
+        selection=item['complexOutlook']['summary']['selection']
+        rule=selection['periods'][key]['districts'][apt[0]]
+        labels=rule.get('codes',list(CODES))
+        if (len(factors)!=len(labels) or min(factors)<=0 or
+                (labels!=list(CODES) and (m!=24 or labels!=[*CODES,EXTRA]))):
             raise ValueError('Incomplete archived challenger set')
         preds = [(base*f+SCALE//2)//SCALE for f in factors]
         errors[apt[0]].append([100*abs(p-price)/price for p in preds])
@@ -194,7 +199,15 @@ def forward(rows, meta, store):
             for gu,score in forward_group(item,rows,m,lo,hi).items():
                 groups[str(m)][gu].append(score)
             prior[m] = hi
-    return {k:{g:evidence(v) for g,v in gu.items()} for k,gu in groups.items()}
+    # Preserve the original four-way scores across releases. Only compare the
+    # new challenger on the subset containing all five recorded predictions.
+    def summarize(items):
+        baseline=evidence([(n,v[:len(CODES)]) for n,v in items])
+        paired=[(n,v) for n,v in items if len(v)==len(CODES)+1]
+        if paired:
+            baseline['paired']=evidence(paired,(*CODES,EXTRA))
+        return baseline
+    return {k:{g:summarize(v) for g,v in gu.items()} for k,gu in groups.items()}
 
 
 def selections(data, older, macro, store=STORE):
@@ -230,5 +243,8 @@ def selections(data, older, macro, store=STORE):
             active[gu] = dict(active=code,source=source,history=history,forward=actual,
                               pivots=pivots,error80=stats['error80'][code])
         result[key] = dict(replay=stats['replay'],districts=active,through=stats['model']['through'])
+        if m==24 and info and macro.get('regional'):
+            apply_regional(result[key],macro['regional'],asof,features(info),anchor(info,m),
+                           paths[0]-paths[1],CODES,MIN_GAIN,MIN_FORWARD)
     return dict(version=VERSION,codes=list(CODES),signals=info,periods=result,
                 minGain=MIN_GAIN,minHistory=list(MIN_HISTORY),minForward=list(MIN_FORWARD))

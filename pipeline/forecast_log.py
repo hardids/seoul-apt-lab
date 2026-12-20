@@ -89,10 +89,14 @@ def snapshot(data, published, attempt):
                 selection = detail.get('selection')
                 if selection:
                     rule = selection['periods'][m]['districts'][key[0]]
-                    pick = selection['codes'].index(rule['active'])
+                    codes = rule.get('codes',selection['codes'])
+                    if (codes!=selection['codes'] and (m!='24' or not rule.get('regional')
+                            or codes!=[*selection['codes'],'regional'])):
+                        raise ValueError('Unexpected regional candidates')
+                    pick = codes.index(rule['active'])
                     options = values['candidates'][m]
                     adjustment = values['market'][m]
-                    expected = len(selection['codes']) if selection['signals'] else 2
+                    expected = len(codes) if selection['signals'] else 2
                     if (len(options)!=expected or len(rule['pivots'])!=expected
                             or any(type(z) is not int or z<=0 for z in options)
                             or options[0]!=ref or options[pick]!=factor

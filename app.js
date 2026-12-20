@@ -337,7 +337,7 @@ function info(){
 }
 function reset(){clearFilters();districtMode=false;horizon=0;model=4;render();overview()}
 async function init(){
- const resp=await fetch('prices.bin?v=18',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
+ const resp=await fetch('prices.bin?v=19',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
  D=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json();
  A=D.apts;H=D.hist;E=D.est;histGroups=by(H,r=>r[0]);liveGroups=by(D.live,r=>r[0]);groups=liveGroups;
  order=A.map((_,id)=>id).sort((a,b)=>(liveGroups.get(b)?.length||0)-(liveGroups.get(a)?.length||0));

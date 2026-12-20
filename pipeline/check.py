@@ -121,8 +121,12 @@ for months in MONTHS:
             assert factors=={period['districts'][gu]['factor']}
         else:
             assert len(factors)>1
+        if rule['active']=='regional':
+            assert months==24 and rule['regional']['month']<meta['last']//100
+            assert rule['codes']==[*selected['codes'],'regional']
+            assert len(rule['pivots'])==5
     print('Horizon selection',months,{c:sum(r['active']==c for r in rules.values())
-                                      for c in selected['codes']})
+                                      for c in [*selected['codes'],'regional']})
     assert all(0 < (row[5]*complexes[i]['factors'][key]+SCALE//2)//SCALE < 100000000
                for i,units in est.items() for row in units)
     print('Outlook months, backtest origins, index MAPE, unchanged MAPE:',

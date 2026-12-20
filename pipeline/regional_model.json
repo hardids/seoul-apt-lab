@@ -1,0 +1,982 @@
+{
+  "catalog": "50556117017",
+  "version": "regional-24-v1",
+  "asof": 20261220,
+  "variables": [
+    "depositRatio",
+    "ratioChange",
+    "unsold",
+    "unsoldChange",
+    "netFlow",
+    "flowChange"
+  ],
+  "names": [
+    "강남구",
+    "강동구",
+    "강북구",
+    "강서구",
+    "관악구",
+    "광진구",
+    "구로구",
+    "금천구",
+    "노원구",
+    "도봉구",
+    "동대문구",
+    "동작구",
+    "마포구",
+    "서대문구",
+    "서초구",
+    "성동구",
+    "성북구",
+    "송파구",
+    "양천구",
+    "영등포구",
+    "용산구",
+    "은평구",
+    "종로구",
+    "중구",
+    "중랑구"
+  ],
+  "n": 38,
+  "through": 20260930,
+  "city": {
+    "mean": [
+      0.125,
+      -0.9394736842105263,
+      105.6842105263158,
+      2.6236842105263163,
+      63.53121905263157,
+      -1.1889416842105258,
+      5.301190342783954,
+      -0.08924310036110358,
+      -0.02848790089855894,
+      0.00021742711212978405
+    ],
+    "sd": [
+      0.8385254915624212,
+      0.6272494147106458,
+      15.341902138223817,
+      0.6263655442422184,
+      6.648029614691554,
+      3.5927348882421186,
+      1.2718262903445707,
+      1.327094454463997,
+      0.010558227984158557,
+      0.006970890585125949
+    ],
+    "coef": [
+      -0.013561255862425892,
+      0.046390694188438476,
+      -0.026936720880004733,
+      -0.015770117250731054,
+      0.043989912028492235,
+      -0.028361942925688145,
+      0.00924209728390531,
+      0.0040620495283215105,
+      -0.017982286336967503,
+      0.016483515067812135
+    ],
+    "intercept": 0.057643209036701254
+  },
+  "local": {
+    "mean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sd": [
+      5.621348297990999,
+      2.1095162034873245,
+      1.4837222312831295,
+      1.5149358556316797,
+      0.03452912695233905,
+      0.020636753340518472
+    ],
+    "coef": [
+      -0.006289622221086857,
+      0.0006082447551262964,
+      -0.0007519386115163487,
+      -0.0006589467274353144,
+      -0.00015804466365796743,
+      0.0014070834054389757
+    ],
+    "intercept": 0.0
+  },
+  "accepted": true,
+  "replay": {
+    "n": 28426,
+    "first": 20180101,
+    "last": 20240701,
+    "quarters": 27,
+    "choices": {
+      "district": 463,
+      "macro": 174,
+      "complex": 6,
+      "regional": 22,
+      "cycle": 10
+    },
+    "district": 20.3143,
+    "complex": 20.3166,
+    "previous": 20.0476,
+    "selected": 20.0266
+  },
+  "validation": {
+    "full": {
+      "n": 28426,
+      "quarters": 27,
+      "first": 20180101,
+      "last": 20240701,
+      "mape": {
+        "district": 20.314275,
+        "complex": 20.316564,
+        "previous": 20.04755,
+        "selected": 20.02659,
+        "fixed": 19.162336,
+        "trial": 19.005896,
+        "eligibleOnly": 19.045616
+      },
+      "quarterly": {
+        "district": 19.654482,
+        "complex": 19.67031,
+        "previous": 19.654698,
+        "selected": 19.638888,
+        "fixed": 18.823506,
+        "trial": 18.616957,
+        "eligibleOnly": 18.676841
+      }
+    },
+    "recent": {
+      "n": 8737,
+      "quarters": 8,
+      "first": 20221001,
+      "last": 20240701,
+      "mape": {
+        "district": 14.755709,
+        "complex": 14.821506,
+        "previous": 12.886123,
+        "selected": 12.817928,
+        "fixed": 11.916572,
+        "trial": 12.546521,
+        "eligibleOnly": 11.76654,
+        "supply": 12.612467
+      },
+      "quarterly": {
+        "district": 14.199675,
+        "complex": 14.271696,
+        "previous": 12.528127,
+        "selected": 12.474769,
+        "fixed": 11.843409,
+        "trial": 12.330811,
+        "eligibleOnly": 11.629664,
+        "supply": 12.393792
+      }
+    },
+    "withNotices": {
+      "n": 10449,
+      "quarters": 11,
+      "first": 20220101,
+      "last": 20240701,
+      "mape": {
+        "district": 15.378765,
+        "complex": 15.454842,
+        "previous": 14.653153,
+        "selected": 14.596131,
+        "fixed": 12.705046,
+        "trial": 13.175952,
+        "eligibleOnly": 12.559328,
+        "supply": 13.174815
+      },
+      "quarterly": {
+        "district": 15.183299,
+        "complex": 15.273017,
+        "previous": 15.18383,
+        "selected": 15.145024,
+        "fixed": 13.061007,
+        "trial": 13.321472,
+        "eligibleOnly": 12.864473,
+        "supply": 13.27923
+      }
+    }
+  },
+  "districts": {
+    "강남구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1578,
+        "quarters": 27,
+        "mape": {
+          "previous": 17.187372,
+          "incumbent": 16.799657,
+          "regional": 16.39896
+        },
+        "quarterly": {
+          "previous": 16.915647,
+          "incumbent": 16.544142,
+          "regional": 16.136579
+        }
+      },
+      "recent": {
+        "n": 498,
+        "quarters": 8,
+        "mape": {
+          "previous": 15.878074,
+          "incumbent": 16.677337,
+          "regional": 16.330425
+        },
+        "quarterly": {
+          "previous": 15.877421,
+          "incumbent": 16.876411,
+          "regional": 16.356515
+        }
+      }
+    },
+    "강동구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1281,
+        "quarters": 27,
+        "mape": {
+          "previous": 20.972042,
+          "incumbent": 19.750563,
+          "regional": 19.422361
+        },
+        "quarterly": {
+          "previous": 21.052449,
+          "incumbent": 20.272117,
+          "regional": 19.916544
+        }
+      },
+      "recent": {
+        "n": 405,
+        "quarters": 8,
+        "mape": {
+          "previous": 16.624276,
+          "incumbent": 14.586011,
+          "regional": 14.092037
+        },
+        "quarterly": {
+          "previous": 16.16461,
+          "incumbent": 14.850986,
+          "regional": 14.115159
+        }
+      }
+    },
+    "강북구": {
+      "reference": "district",
+      "all": {
+        "n": 515,
+        "quarters": 27,
+        "mape": {
+          "previous": 20.139585,
+          "incumbent": 19.317398,
+          "regional": 19.699748
+        },
+        "quarterly": {
+          "previous": 20.380173,
+          "incumbent": 19.142428,
+          "regional": 19.680774
+        }
+      },
+      "recent": {
+        "n": 151,
+        "quarters": 8,
+        "mape": {
+          "previous": 9.176841,
+          "incumbent": 7.253506,
+          "regional": 10.466551
+        },
+        "quarterly": {
+          "previous": 9.097285,
+          "incumbent": 6.93089,
+          "regional": 10.17205
+        }
+      }
+    },
+    "강서구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1789,
+        "quarters": 27,
+        "mape": {
+          "previous": 18.028962,
+          "incumbent": 16.942501,
+          "regional": 16.857953
+        },
+        "quarterly": {
+          "previous": 18.141522,
+          "incumbent": 17.032359,
+          "regional": 16.910327
+        }
+      },
+      "recent": {
+        "n": 542,
+        "quarters": 8,
+        "mape": {
+          "previous": 10.97533,
+          "incumbent": 9.213341,
+          "regional": 9.785626
+        },
+        "quarterly": {
+          "previous": 10.224318,
+          "incumbent": 9.023841,
+          "regional": 9.433365
+        }
+      }
+    },
+    "관악구": {
+      "reference": "cycle",
+      "all": {
+        "n": 851,
+        "quarters": 27,
+        "mape": {
+          "previous": 19.65022,
+          "incumbent": 18.78926,
+          "regional": 18.733845
+        },
+        "quarterly": {
+          "previous": 18.634844,
+          "incumbent": 17.841071,
+          "regional": 17.723279
+        }
+      },
+      "recent": {
+        "n": 226,
+        "quarters": 8,
+        "mape": {
+          "previous": 10.053024,
+          "incumbent": 10.089856,
+          "regional": 10.58888
+        },
+        "quarterly": {
+          "previous": 9.483473,
+          "incumbent": 10.006697,
+          "regional": 10.355156
+        }
+      }
+    },
+    "광진구": {
+      "reference": "cycle",
+      "all": {
+        "n": 603,
+        "quarters": 27,
+        "mape": {
+          "previous": 21.764749,
+          "incumbent": 20.590098,
+          "regional": 20.070073
+        },
+        "quarterly": {
+          "previous": 20.742473,
+          "incumbent": 19.77878,
+          "regional": 19.196663
+        }
+      },
+      "recent": {
+        "n": 192,
+        "quarters": 8,
+        "mape": {
+          "previous": 17.94675,
+          "incumbent": 15.701103,
+          "regional": 14.993275
+        },
+        "quarterly": {
+          "previous": 17.216195,
+          "incumbent": 15.337791,
+          "regional": 14.376148
+        }
+      }
+    },
+    "구로구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1665,
+        "quarters": 27,
+        "mape": {
+          "previous": 19.850561,
+          "incumbent": 18.875168,
+          "regional": 19.050876
+        },
+        "quarterly": {
+          "previous": 19.341121,
+          "incumbent": 18.064374,
+          "regional": 18.311262
+        }
+      },
+      "recent": {
+        "n": 475,
+        "quarters": 8,
+        "mape": {
+          "previous": 9.853763,
+          "incumbent": 9.461902,
+          "regional": 10.39133
+        },
+        "quarterly": {
+          "previous": 10.917429,
+          "incumbent": 9.869122,
+          "regional": 11.075612
+        }
+      }
+    },
+    "금천구": {
+      "reference": "district",
+      "all": {
+        "n": 456,
+        "quarters": 27,
+        "mape": {
+          "previous": 20.825047,
+          "incumbent": 19.71647,
+          "regional": 20.75386
+        },
+        "quarterly": {
+          "previous": 20.452743,
+          "incumbent": 19.197575,
+          "regional": 20.298526
+        }
+      },
+      "recent": {
+        "n": 131,
+        "quarters": 8,
+        "mape": {
+          "previous": 10.413027,
+          "incumbent": 6.554162,
+          "regional": 12.093749
+        },
+        "quarterly": {
+          "previous": 11.056683,
+          "incumbent": 6.820491,
+          "regional": 12.310699
+        }
+      }
+    },
+    "노원구": {
+      "reference": "district",
+      "all": {
+        "n": 2700,
+        "quarters": 27,
+        "mape": {
+          "previous": 23.582356,
+          "incumbent": 22.692875,
+          "regional": 22.841205
+        },
+        "quarterly": {
+          "previous": 23.926338,
+          "incumbent": 22.571641,
+          "regional": 22.975326
+        }
+      },
+      "recent": {
+        "n": 820,
+        "quarters": 8,
+        "mape": {
+          "previous": 9.688236,
+          "incumbent": 8.099889,
+          "regional": 10.540295
+        },
+        "quarterly": {
+          "previous": 10.369186,
+          "incumbent": 8.092668,
+          "regional": 10.978258
+        }
+      }
+    },
+    "도봉구": {
+      "reference": "district",
+      "all": {
+        "n": 1118,
+        "quarters": 27,
+        "mape": {
+          "previous": 22.822216,
+          "incumbent": 21.52152,
+          "regional": 22.260839
+        },
+        "quarterly": {
+          "previous": 23.469375,
+          "incumbent": 21.498332,
+          "regional": 22.707539
+        }
+      },
+      "recent": {
+        "n": 297,
+        "quarters": 8,
+        "mape": {
+          "previous": 11.418271,
+          "incumbent": 7.791844,
+          "regional": 13.179383
+        },
+        "quarterly": {
+          "previous": 12.322417,
+          "incumbent": 8.007203,
+          "regional": 13.46487
+        }
+      }
+    },
+    "동대문구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1198,
+        "quarters": 27,
+        "mape": {
+          "previous": 20.235947,
+          "incumbent": 19.095958,
+          "regional": 18.900149
+        },
+        "quarterly": {
+          "previous": 19.928719,
+          "incumbent": 18.971223,
+          "regional": 18.642134
+        }
+      },
+      "recent": {
+        "n": 381,
+        "quarters": 8,
+        "mape": {
+          "previous": 13.120336,
+          "incumbent": 11.398585,
+          "regional": 11.823179
+        },
+        "quarterly": {
+          "previous": 12.499999,
+          "incumbent": 11.331373,
+          "regional": 11.47136
+        }
+      }
+    },
+    "동작구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1206,
+        "quarters": 27,
+        "mape": {
+          "previous": 19.580941,
+          "incumbent": 19.032729,
+          "regional": 18.663111
+        },
+        "quarterly": {
+          "previous": 19.138798,
+          "incumbent": 18.670417,
+          "regional": 18.172474
+        }
+      },
+      "recent": {
+        "n": 418,
+        "quarters": 8,
+        "mape": {
+          "previous": 14.421212,
+          "incumbent": 14.884926,
+          "regional": 14.738321
+        },
+        "quarterly": {
+          "previous": 13.532318,
+          "incumbent": 14.279757,
+          "regional": 13.898736
+        }
+      }
+    },
+    "마포구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1260,
+        "quarters": 27,
+        "mape": {
+          "previous": 18.720603,
+          "incumbent": 17.860523,
+          "regional": 17.223035
+        },
+        "quarterly": {
+          "previous": 17.798187,
+          "incumbent": 17.435026,
+          "regional": 16.689042
+        }
+      },
+      "recent": {
+        "n": 417,
+        "quarters": 8,
+        "mape": {
+          "previous": 15.285711,
+          "incumbent": 14.347623,
+          "regional": 13.531279
+        },
+        "quarterly": {
+          "previous": 14.631715,
+          "incumbent": 14.67999,
+          "regional": 13.605009
+        }
+      }
+    },
+    "서대문구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1022,
+        "quarters": 27,
+        "mape": {
+          "previous": 18.621879,
+          "incumbent": 18.105596,
+          "regional": 17.78906
+        },
+        "quarterly": {
+          "previous": 18.478282,
+          "incumbent": 17.782139,
+          "regional": 17.422169
+        }
+      },
+      "recent": {
+        "n": 338,
+        "quarters": 8,
+        "mape": {
+          "previous": 9.506621,
+          "incumbent": 9.761335,
+          "regional": 9.957376
+        },
+        "quarterly": {
+          "previous": 9.438286,
+          "incumbent": 9.804904,
+          "regional": 9.844238
+        }
+      }
+    },
+    "서초구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1100,
+        "quarters": 27,
+        "mape": {
+          "previous": 17.025244,
+          "incumbent": 16.439928,
+          "regional": 16.108371
+        },
+        "quarterly": {
+          "previous": 16.625697,
+          "incumbent": 16.099896,
+          "regional": 15.739378
+        }
+      },
+      "recent": {
+        "n": 333,
+        "quarters": 8,
+        "mape": {
+          "previous": 16.421382,
+          "incumbent": 16.998096,
+          "regional": 16.819341
+        },
+        "quarterly": {
+          "previous": 16.438784,
+          "incumbent": 17.293574,
+          "regional": 16.8458
+        }
+      }
+    },
+    "성동구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1121,
+        "quarters": 27,
+        "mape": {
+          "previous": 22.00321,
+          "incumbent": 21.125683,
+          "regional": 20.435091
+        },
+        "quarterly": {
+          "previous": 20.924137,
+          "incumbent": 20.558834,
+          "regional": 19.761648
+        }
+      },
+      "recent": {
+        "n": 347,
+        "quarters": 8,
+        "mape": {
+          "previous": 19.227127,
+          "incumbent": 18.163074,
+          "regional": 17.036981
+        },
+        "quarterly": {
+          "previous": 18.159174,
+          "incumbent": 18.303551,
+          "regional": 16.930747
+        }
+      }
+    },
+    "성북구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1463,
+        "quarters": 27,
+        "mape": {
+          "previous": 21.229833,
+          "incumbent": 19.775337,
+          "regional": 19.657977
+        },
+        "quarterly": {
+          "previous": 20.530762,
+          "incumbent": 19.318216,
+          "regional": 19.029961
+        }
+      },
+      "recent": {
+        "n": 467,
+        "quarters": 8,
+        "mape": {
+          "previous": 10.969376,
+          "incumbent": 8.43519,
+          "regional": 9.134189
+        },
+        "quarterly": {
+          "previous": 10.191181,
+          "incumbent": 8.461452,
+          "regional": 8.942663
+        }
+      }
+    },
+    "송파구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1441,
+        "quarters": 27,
+        "mape": {
+          "previous": 21.333645,
+          "incumbent": 20.401833,
+          "regional": 19.862446
+        },
+        "quarterly": {
+          "previous": 20.557697,
+          "incumbent": 19.961372,
+          "regional": 19.367866
+        }
+      },
+      "recent": {
+        "n": 469,
+        "quarters": 8,
+        "mape": {
+          "previous": 18.991898,
+          "incumbent": 17.489261,
+          "regional": 17.118164
+        },
+        "quarterly": {
+          "previous": 17.411061,
+          "incumbent": 16.944736,
+          "regional": 16.328987
+        }
+      }
+    },
+    "양천구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1255,
+        "quarters": 27,
+        "mape": {
+          "previous": 21.304629,
+          "incumbent": 20.593986,
+          "regional": 20.3595
+        },
+        "quarterly": {
+          "previous": 20.106157,
+          "incumbent": 19.575933,
+          "regional": 19.233449
+        }
+      },
+      "recent": {
+        "n": 370,
+        "quarters": 8,
+        "mape": {
+          "previous": 11.753958,
+          "incumbent": 12.054315,
+          "regional": 11.839353
+        },
+        "quarterly": {
+          "previous": 11.866322,
+          "incumbent": 12.462667,
+          "regional": 12.037961
+        }
+      }
+    },
+    "영등포구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1575,
+        "quarters": 27,
+        "mape": {
+          "previous": 19.45251,
+          "incumbent": 18.749981,
+          "regional": 18.449154
+        },
+        "quarterly": {
+          "previous": 18.817732,
+          "incumbent": 18.061145,
+          "regional": 17.667278
+        }
+      },
+      "recent": {
+        "n": 502,
+        "quarters": 8,
+        "mape": {
+          "previous": 13.511126,
+          "incumbent": 13.761855,
+          "regional": 13.859387
+        },
+        "quarterly": {
+          "previous": 13.476816,
+          "incumbent": 13.876404,
+          "regional": 13.757649
+        }
+      }
+    },
+    "용산구": {
+      "reference": "macro",
+      "all": {
+        "n": 490,
+        "quarters": 27,
+        "mape": {
+          "previous": 17.209952,
+          "incumbent": 16.459844,
+          "regional": 15.99199
+        },
+        "quarterly": {
+          "previous": 16.544311,
+          "incumbent": 16.422853,
+          "regional": 15.310925
+        }
+      },
+      "recent": {
+        "n": 139,
+        "quarters": 8,
+        "mape": {
+          "previous": 13.256305,
+          "incumbent": 13.256305,
+          "regional": 12.755223
+        },
+        "quarterly": {
+          "previous": 11.69629,
+          "incumbent": 11.69629,
+          "regional": 11.12045
+        }
+      }
+    },
+    "은평구": {
+      "reference": "cycle",
+      "all": {
+        "n": 1104,
+        "quarters": 27,
+        "mape": {
+          "previous": 17.567489,
+          "incumbent": 16.918935,
+          "regional": 16.869257
+        },
+        "quarterly": {
+          "previous": 18.05496,
+          "incumbent": 17.411432,
+          "regional": 17.252521
+        }
+      },
+      "recent": {
+        "n": 351,
+        "quarters": 8,
+        "mape": {
+          "previous": 8.29993,
+          "incumbent": 8.532978,
+          "regional": 9.353431
+        },
+        "quarterly": {
+          "previous": 8.315486,
+          "incumbent": 8.739024,
+          "regional": 9.531978
+        }
+      }
+    },
+    "종로구": {
+      "reference": "cycle",
+      "all": {
+        "n": 298,
+        "quarters": 27,
+        "mape": {
+          "previous": 15.499184,
+          "incumbent": 14.749538,
+          "regional": 14.86256
+        },
+        "quarterly": {
+          "previous": 15.031725,
+          "incumbent": 14.357475,
+          "regional": 14.470392
+        }
+      },
+      "recent": {
+        "n": 77,
+        "quarters": 8,
+        "mape": {
+          "previous": 11.57039,
+          "incumbent": 10.220066,
+          "regional": 10.764057
+        },
+        "quarterly": {
+          "previous": 11.706162,
+          "incumbent": 10.36392,
+          "regional": 11.000678
+        }
+      }
+    },
+    "중구": {
+      "reference": "cycle",
+      "all": {
+        "n": 346,
+        "quarters": 27,
+        "mape": {
+          "previous": 16.480542,
+          "incumbent": 15.437291,
+          "regional": 15.285247
+        },
+        "quarterly": {
+          "previous": 16.124145,
+          "incumbent": 15.447665,
+          "regional": 15.171876
+        }
+      },
+      "recent": {
+        "n": 113,
+        "quarters": 8,
+        "mape": {
+          "previous": 14.555254,
+          "incumbent": 12.375164,
+          "regional": 12.619032
+        },
+        "quarterly": {
+          "previous": 14.033108,
+          "incumbent": 12.078929,
+          "regional": 12.182555
+        }
+      }
+    },
+    "중랑구": {
+      "reference": "district",
+      "all": {
+        "n": 991,
+        "quarters": 27,
+        "mape": {
+          "previous": 20.669022,
+          "incumbent": 19.871375,
+          "regional": 19.76458
+        },
+        "quarterly": {
+          "previous": 19.845745,
+          "incumbent": 18.447704,
+          "regional": 18.626261
+        }
+      },
+      "recent": {
+        "n": 278,
+        "quarters": 8,
+        "mape": {
+          "previous": 8.295628,
+          "incumbent": 6.713084,
+          "regional": 8.693044
+        },
+        "quarterly": {
+          "previous": 8.670863,
+          "incumbent": 6.110614,
+          "regional": 8.550654
+        }
+      }
+    }
+  },
+  "error80": 34.9215
+}

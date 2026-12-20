@@ -19,22 +19,30 @@ function points(value){
  return (pct>0?'+':'')+pct.toFixed(2)+'%p';
 }
 const outlookChoice=(gu,m)=>D.meta.complexOutlook?.selection?.periods[m]?.districts[gu];
-const approach={district:'자치구 기준',complex:'단지 특성',macro:'금리·심리와 단지',cycle:'금리·심리·거래량과 단지'};
+const approach={district:'자치구 기준',complex:'단지 특성',macro:'금리·심리와 단지',cycle:'금리·심리·거래량과 단지',regional:'지역 수급과 단지'};
+function regionalNote(pick,gu){
+ if(pick.active!=='regional')return '';
+ const r=pick.regional,when=String(r.month),last=r.recent.mape;
+ const compare=pick.source==='forward'?'':'<p>최근 검증 8개 분기에서 기존 모형의 오차율은 '+last.incumbent.toFixed(2)+'%, 지역 수급 모형은 '+last.regional.toFixed(2)+'%였습니다.</p>';
+ return compare+'<p><b>'+esc(gu)+' · '+when.slice(0,4)+'년 '+Number(when.slice(4))+'월 기준</b><br>아파트 전세가율 '+r.ratio.toFixed(2)+'% · 미분양 주택 '+num(r.unsold)+'호 · 12개월 순이동 '+(r.net>0?'+':'')+num(r.net)+'명</p>';
+}
 function choiceNote(gu,m){
  const pick=outlookChoice(gu,m);
  if(!pick)return '';
  const sel=D.meta.complexOutlook.selection,used=pick.active;
- const actual=pick.source==='forward',score=actual?pick.forward:pick.history;
- const rows=sel.codes.map(k=>{
+ const actual=pick.source==='forward',regional=used==='regional';
+ const score=actual?(regional?pick.forward.paired:pick.forward):pick.history;
+ const rows=Object.keys(score.mape).map(k=>{
   const off=!sel.signals&&['cycle','macro'].includes(k);
   return '<tr'+(used===k?' class="winner"':'')+'><th scope="row">'+approach[k]+(used===k?' · 적용':off?' · 보류':'')+'</th>'+
    '<td>'+score.mape[k].toFixed(2)+'%</td><td>'+score.quarterly[k].toFixed(2)+'%</td></tr>';
  }).join('');
- const why=pick.source==='insufficient'?'비교 표본이 부족해 자치구 기준을 유지합니다.':
+ const why=regional?'기존 모형보다 전체 오차가 '+(score.mape[pick.regional.previous]-score.mape[used]).toFixed(2)+'%p 낮고 분기 평균 오차도 줄었습니다.':
+  pick.source==='insufficient'?'비교 표본이 부족해 자치구 기준을 유지합니다.':
   used==='district'?'두 오차 기준을 모두 통과한 후보가 없어 자치구 기준을 유지합니다.':
   '자치구 기준보다 전체 오차가 '+(score.mape.district-score.mape[used]).toFixed(2)+'%p 낮고 분기 평균 오차도 줄었습니다.';
  return '<details class="outlookNote modelPick"><summary><span>'+esc(gu)+' 적용 모형</span><b>'+approach[used]+'</b>'+icon('right')+'</summary>'+
-  '<p>'+why+'</p><table class="outlookScores"><thead><tr><th>모형</th><th>전체 오차</th><th>분기 평균</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+  '<p>'+why+'</p>'+regionalNote(pick,gu)+'<table class="outlookScores"><thead><tr><th>모형</th><th>전체 오차</th><th>분기 평균</th></tr></thead><tbody>'+rows+'</tbody></table>'+
   '<p>'+horizonLabel(m)+' · '+score.quarters+'개 분기 · '+num(score.n)+(actual?'건의 공개 예측가와 실거래가를 비교했습니다.':'개 단지·분기의 과거 가격 변동 배율을 비교했습니다.')+
   ' 전체 오차는 평균 절대오차율이고, 분기 평균은 각 분기의 오차에 같은 비중을 둡니다.</p>'+
   (actual?'':'<p>공개 후 검증 '+num(pick.forward.n)+'건 · '+pick.forward.quarters+'개 분기. '+sel.minForward[0]+'개 분기와 '+sel.minForward[1]+'건을 모두 채우면 실거래가 오차로 선택합니다.</p>')+
@@ -52,8 +60,9 @@ function complexDetails(id,base,m){
  const rule=outlookChoice(A[id][0],m);
  if(rule?.active==='district')return '<div class="forecastBase">'+gu+' 예상 변동률 <b>'+signedChange(ref/scale)+'</b> · 단지별 조정 없음</div>'+choiceNote(A[id][0],m);
  const values=local.effects[m],max=Math.max(1,...values.map(Math.abs));
- const market=rule&&['macro','cycle'].includes(rule.active)?
-  '<div class="marketEffect"><b>시장 전망 반영 '+points(local.market[m])+'</b><p>'+marketText(D.meta.complexOutlook.selection.signals,rule.active==='cycle')+'</p></div>':'';
+ const market=rule&&['macro','cycle','regional'].includes(rule.active)?
+  '<div class="marketEffect"><b>시장 전망 반영 '+points(local.market[m])+'</b><p>'+marketText(D.meta.complexOutlook.selection.signals,rule.active!=='macro')+
+  (rule.active==='regional'?' · 전세가율, 미분양, 순이동 포함':'')+'</p></div>':'';
  const meters=subwayMeters(id),count=individualHouseholds(id),year=A[id][4];
  const trend=local.pairs?(local.years===2?'2년 연평균 ':'전년 대비 ')+signedChange(1+local.trend/100):'비교 거래 부족';
  const sources=[
@@ -105,6 +114,7 @@ function syncOutlook(){
  }
 }
 function selectionHelp(s){
+ const long=s.periods[24],regional=long.regional;
  const body=horizons.slice(1).map(m=>{
   const r=s.periods[m].replay;
   return '<tr><th scope="row">'+horizonLabel(m)+'</th><td>'+num(r.n)+'</td><td class="blue">'+r.selected.toFixed(2)+'%</td><td>'+r.district.toFixed(2)+'%</td></tr>';
@@ -114,6 +124,8 @@ function selectionHelp(s){
  '<p>공개한 예측가도 목표일 전후 45일의 같은 단지·면적·층 구간 중개거래와 대조합니다. 비교 기간 종료 후 30일이 지나고 '+s.minForward[0]+'개 분기, '+s.minForward[1]+'건 이상이면 이 결과로 다시 선택합니다. 기준을 넘는 후보가 없으면 자치구 전망을 씁니다.</p>'+
  '<h3>자동 선택을 과거에 적용한 결과</h3><p>서울 전체 · 2018년부터 분기별로 당시 결과가 나온 사례만 사용해 모형을 골랐습니다. 같은 단지·면적·층 구간의 가격 변동 배율에 대한 평균 절대오차율입니다.</p>'+
  '<table class="outlookScores"><thead><tr><th>시점</th><th>단지·분기</th><th>자동 선택</th><th>구 기준</th></tr></thead><tbody>'+body+'</tbody></table>'+
+ (regional?'<h3>2년 뒤 · 지역 수급 반영 '+regional.active+'개 구</h3><p>금리·심리·거래량에 전세가율, 미분양 주택, 인구이동을 추가했습니다. 전체 기간과 최근 8개 분기 모두에서 기존 방식보다 오차가 줄어든 구만 적용 대상으로 삼았습니다. 입주예정 물량은 최근 오차가 커져 제외했습니다.</p>'+
+ '<p>자동 선택을 재현한 서울 전체 오차율은 기존 '+long.replay.previous.toFixed(4)+'%에서 '+long.replay.selected.toFixed(4)+'%로 바뀌었습니다. <a href="https://github.com/hardids/seoul-apt-lab/blob/main/regional-validation.md" target="_blank" rel="noopener">구별 비교 결과와 자료 출처 ↗</a></p>':'')+
  '<p>현재 추정가의 오차는 포함되지 않습니다. 검증 기간이 겹치고, 변수 선정 과정에서도 이 자료를 검토했습니다. 앞으로도 오차가 줄어든다는 보장은 없습니다.</p>'+
  '<h3>시장 지표</h3>'+(info?'<p>'+marketText(info,true)+'</p><p>한국은행 <a target="_blank" rel="noopener" href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200656">기준금리</a> '+fullDay(info.policyDay)+' 변경 · <a target="_blank" rel="noopener" href="https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=201263&amp;nttId='+Number(info.ref)+'">소비자동향조사</a> '+fullDay(info.published)+' 발표</p>':'<p>시장 지표를 확인할 수 없어 두 후보를 보류했습니다.</p>')+
  '<p>금리와 기대심리로 서울 전체의 가격 변화를 추정해 구 전망과 절반씩 섞습니다. 거래량을 쓰는 모형은 2년간 가격이 물가 기대치보다 많이 오르고 최근 거래가 줄면 상승 전망을 낮춥니다. <a target="_blank" rel="noopener" href="https://github.com/hardids/seoul-apt-lab/blob/main/horizon-research.md">연구 근거와 검증 방법 ↗</a></p>';
