@@ -13,7 +13,7 @@ from training import before
 
 PANEL = Path(__file__).with_name("direct24.npz")
 ARMS = ('rolling', 'fixed', 'light', 'tab', 'equal', 'guarded')
-MAX_CONTEXT = 1024
+MAX_CONTEXT = 1000
 FIRST = {'regional': 20150401, 'long': 20090401}
 
 
