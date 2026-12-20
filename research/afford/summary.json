@@ -1,0 +1,962 @@
+{
+ "previous": {
+  "city": {
+   "full": {
+    "n": 28426,
+    "quarters": 27,
+    "first": 20180101,
+    "last": 20240701,
+    "mape": {
+     "rolling": 20.02658959,
+     "fixed": 19.045616,
+     "light": 21.22969665,
+     "tab": 20.63268841,
+     "soft": 20.86265591,
+     "hard": 21.38970262,
+     "guarded": 20.13973792
+    },
+    "quarterly": {
+     "rolling": 19.63888813,
+     "fixed": 18.67684099,
+     "light": 22.00603865,
+     "tab": 21.64808313,
+     "soft": 21.75955823,
+     "hard": 24.4987345,
+     "guarded": 20.05051796
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 18,
+     "light": 13,
+     "tab": 18,
+     "soft": 15,
+     "hard": 14,
+     "guarded": 18
+    }
+   },
+   "recent": {
+    "n": 8737,
+    "quarters": 8,
+    "first": 20221001,
+    "last": 20240701,
+    "mape": {
+     "rolling": 12.81792753,
+     "fixed": 11.76654006,
+     "light": 13.85971593,
+     "tab": 12.79256933,
+     "soft": 13.14484244,
+     "hard": 13.21345953,
+     "guarded": 12.77882749
+    },
+    "quarterly": {
+     "rolling": 12.47476884,
+     "fixed": 11.62966392,
+     "light": 13.44532304,
+     "tab": 12.48825795,
+     "soft": 12.79513791,
+     "hard": 13.81897802,
+     "guarded": 12.43871649
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 6,
+     "light": 1,
+     "tab": 5,
+     "soft": 3,
+     "hard": 3,
+     "guarded": 6
+    }
+   },
+   "passed": []
+  },
+  "eligible": {},
+  "direction": {
+   "full": {
+    "n": 27,
+    "correct": 18,
+    "up": 19,
+    "down": 8,
+    "correctUp": 17,
+    "correctDown": 1,
+    "brier": 0.22963098,
+    "priorBrier": 0.21538533
+   },
+   "recent": {
+    "n": 8,
+    "correct": 6,
+    "up": 8,
+    "down": 0,
+    "correctUp": 6,
+    "correctDown": 0,
+    "brier": 0.17693952,
+    "priorBrier": 0.0683182
+   }
+  },
+  "up": {
+   "n": 22752,
+   "quarters": 19,
+   "first": 20180101,
+   "last": 20240701,
+   "mape": {
+    "rolling": 19.45165056,
+    "fixed": 18.41353855,
+    "light": 17.63316694,
+    "tab": 16.82847856,
+    "soft": 17.15487541,
+    "hard": 13.99117875,
+    "guarded": 18.82717298
+   },
+   "quarterly": {
+    "rolling": 18.73970833,
+    "fixed": 17.8378239,
+    "light": 17.00270322,
+    "tab": 16.45261443,
+    "soft": 16.64899534,
+    "hard": 14.43038013,
+    "guarded": 18.15656468
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 15,
+    "light": 12,
+    "tab": 16,
+    "soft": 14,
+    "hard": 13,
+    "guarded": 17
+   }
+  },
+  "down": {
+   "n": 5674,
+   "quarters": 8,
+   "first": 20201001,
+   "last": 20220701,
+   "mape": {
+    "rolling": 22.33202011,
+    "fixed": 21.58016414,
+    "light": 35.65131175,
+    "tab": 35.88707378,
+    "soft": 35.73037216,
+    "hard": 51.05681842,
+    "guarded": 25.40295216
+   },
+   "quarterly": {
+    "rolling": 21.77444013,
+    "fixed": 20.66950658,
+    "light": 33.8889603,
+    "tab": 33.98732127,
+    "soft": 33.89714509,
+    "hard": 48.41107612,
+    "guarded": 24.548657
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 3,
+    "light": 1,
+    "tab": 2,
+    "soft": 1,
+    "hard": 1,
+    "guarded": 1
+   }
+  }
+ },
+ "gateOnly": {
+  "city": {
+   "full": {
+    "n": 28426,
+    "quarters": 27,
+    "first": 20180101,
+    "last": 20240701,
+    "mape": {
+     "rolling": 20.02658959,
+     "fixed": 19.045616,
+     "light": 22.09897046,
+     "tab": 21.48997291,
+     "soft": 21.76432098,
+     "hard": 24.24472042,
+     "guarded": 20.22935938
+    },
+    "quarterly": {
+     "rolling": 19.63888813,
+     "fixed": 18.67684099,
+     "light": 22.86004185,
+     "tab": 22.48073756,
+     "soft": 22.6384552,
+     "hard": 26.53090934,
+     "guarded": 20.14233683
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 18,
+     "light": 13,
+     "tab": 12,
+     "soft": 13,
+     "hard": 10,
+     "guarded": 15
+    }
+   },
+   "recent": {
+    "n": 8737,
+    "quarters": 8,
+    "first": 20221001,
+    "last": 20240701,
+    "mape": {
+     "rolling": 12.81792753,
+     "fixed": 11.76654006,
+     "light": 17.80003196,
+     "tab": 16.51821759,
+     "soft": 17.10439559,
+     "hard": 23.15315896,
+     "guarded": 13.36623596
+    },
+    "quarterly": {
+     "rolling": 12.47476884,
+     "fixed": 11.62966392,
+     "light": 16.86509561,
+     "tab": 15.61442387,
+     "soft": 16.1825491,
+     "hard": 22.12582313,
+     "guarded": 12.90384717
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 6,
+     "light": 0,
+     "tab": 0,
+     "soft": 0,
+     "hard": 0,
+     "guarded": 2
+    }
+   },
+   "passed": []
+  },
+  "eligible": {},
+  "direction": {
+   "full": {
+    "n": 27,
+    "correct": 10,
+    "up": 19,
+    "down": 8,
+    "correctUp": 8,
+    "correctDown": 2,
+    "brier": 0.3219228,
+    "priorBrier": 0.21538533
+   },
+   "recent": {
+    "n": 8,
+    "correct": 0,
+    "up": 8,
+    "down": 0,
+    "correctUp": 0,
+    "correctDown": 0,
+    "brier": 0.45080663,
+    "priorBrier": 0.0683182
+   }
+  },
+  "up": {
+   "n": 22752,
+   "quarters": 19,
+   "first": 20180101,
+   "last": 20240701,
+   "mape": {
+    "rolling": 19.45165056,
+    "fixed": 18.41353855,
+    "light": 18.98599678,
+    "tab": 18.0492101,
+    "soft": 18.48771993,
+    "hard": 19.09576278,
+    "guarded": 19.00172323
+   },
+   "quarterly": {
+    "rolling": 18.73970833,
+    "fixed": 17.8378239,
+    "light": 18.56755799,
+    "tab": 17.81399262,
+    "soft": 18.15964201,
+    "hard": 19.60540988,
+    "guarded": 18.37675102
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 15,
+    "light": 11,
+    "tab": 10,
+    "soft": 11,
+    "hard": 8,
+    "guarded": 13
+   }
+  },
+  "down": {
+   "n": 5674,
+   "quarters": 8,
+   "first": 20201001,
+   "last": 20220701,
+   "mape": {
+    "rolling": 22.33202011,
+    "fixed": 21.58016414,
+    "light": 34.5815889,
+    "tab": 35.28698304,
+    "soft": 34.90306385,
+    "hard": 44.89136904,
+    "guarded": 25.15202021
+   },
+   "quarterly": {
+    "rolling": 21.77444013,
+    "fixed": 20.66950658,
+    "light": 33.05469103,
+    "tab": 33.56425677,
+    "soft": 33.27563653,
+    "hard": 42.97897056,
+    "guarded": 24.33560313
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 3,
+    "light": 2,
+    "tab": 2,
+    "soft": 2,
+    "hard": 2,
+    "guarded": 2
+   }
+  }
+ },
+ "full": {
+  "city": {
+   "full": {
+    "n": 28426,
+    "quarters": 27,
+    "first": 20180101,
+    "last": 20240701,
+    "mape": {
+     "rolling": 20.02658959,
+     "fixed": 19.045616,
+     "light": 22.226655,
+     "tab": 21.96425239,
+     "soft": 22.07739684,
+     "hard": 24.18882203,
+     "guarded": 20.29528918
+    },
+    "quarterly": {
+     "rolling": 19.63888813,
+     "fixed": 18.67684099,
+     "light": 23.03434368,
+     "tab": 22.83298496,
+     "soft": 22.91375677,
+     "hard": 26.33415427,
+     "guarded": 20.2022326
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 18,
+     "light": 13,
+     "tab": 13,
+     "soft": 13,
+     "hard": 10,
+     "guarded": 15
+    }
+   },
+   "recent": {
+    "n": 8737,
+    "quarters": 8,
+    "first": 20221001,
+    "last": 20240701,
+    "mape": {
+     "rolling": 12.81792753,
+     "fixed": 11.76654006,
+     "light": 17.985676,
+     "tab": 17.48379009,
+     "soft": 17.71306221,
+     "hard": 23.04967237,
+     "guarded": 13.45598608
+    },
+    "quarterly": {
+     "rolling": 12.47476884,
+     "fixed": 11.62966392,
+     "light": 17.01223118,
+     "tab": 16.39825871,
+     "soft": 16.68180118,
+     "hard": 21.86060471,
+     "guarded": 12.97593922
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 6,
+     "light": 0,
+     "tab": 0,
+     "soft": 0,
+     "hard": 0,
+     "guarded": 2
+    }
+   },
+   "passed": []
+  },
+  "eligible": {},
+  "direction": {
+   "full": {
+    "n": 27,
+    "correct": 10,
+    "up": 19,
+    "down": 8,
+    "correctUp": 8,
+    "correctDown": 2,
+    "brier": 0.3219228,
+    "priorBrier": 0.21538533
+   },
+   "recent": {
+    "n": 8,
+    "correct": 0,
+    "up": 8,
+    "down": 0,
+    "correctUp": 0,
+    "correctDown": 0,
+    "brier": 0.45080663,
+    "priorBrier": 0.0683182
+   }
+  },
+  "up": {
+   "n": 22752,
+   "quarters": 19,
+   "first": 20180101,
+   "last": 20240701,
+   "mape": {
+    "rolling": 19.45165056,
+    "fixed": 18.41353855,
+    "light": 19.00211853,
+    "tab": 18.67557916,
+    "soft": 18.8228228,
+    "hard": 19.17671839,
+    "guarded": 19.06509827
+   },
+   "quarterly": {
+    "rolling": 18.73970833,
+    "fixed": 17.8378239,
+    "light": 18.58290165,
+    "tab": 18.26820401,
+    "soft": 18.40889143,
+    "hard": 19.51909171,
+    "guarded": 18.41919898
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 15,
+    "light": 11,
+    "tab": 11,
+    "soft": 11,
+    "hard": 8,
+    "guarded": 13
+   }
+  },
+  "down": {
+   "n": 5674,
+   "quarters": 8,
+   "first": 20201001,
+   "last": 20220701,
+   "mape": {
+    "rolling": 22.33202011,
+    "fixed": 21.58016414,
+    "light": 35.1566257,
+    "tab": 35.1514031,
+    "soft": 35.12781425,
+    "hard": 44.28670397,
+    "guarded": 25.22819431
+   },
+   "quarterly": {
+    "rolling": 21.77444013,
+    "fixed": 20.66950658,
+    "light": 33.60651851,
+    "tab": 33.6743397,
+    "soft": 33.61281193,
+    "hard": 42.51992784,
+    "guarded": 24.43693746
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 3,
+    "light": 2,
+    "tab": 2,
+    "soft": 2,
+    "hard": 2,
+    "guarded": 2
+   }
+  }
+ },
+ "constrained": {
+  "city": {
+   "full": {
+    "n": 28426,
+    "quarters": 27,
+    "first": 20180101,
+    "last": 20240701,
+    "mape": {
+     "rolling": 20.02658959,
+     "fixed": 19.045616,
+     "light": 21.80472183,
+     "tab": 21.58256654,
+     "soft": 21.67727697,
+     "hard": 23.56571697,
+     "guarded": 20.22905827
+    },
+    "quarterly": {
+     "rolling": 19.63888813,
+     "fixed": 18.67684099,
+     "light": 21.64437001,
+     "tab": 21.5474045,
+     "soft": 21.57456299,
+     "hard": 23.64427662,
+     "guarded": 19.90458053
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 18,
+     "light": 11,
+     "tab": 13,
+     "soft": 12,
+     "hard": 10,
+     "guarded": 14
+    }
+   },
+   "recent": {
+    "n": 8737,
+    "quarters": 8,
+    "first": 20221001,
+    "last": 20240701,
+    "mape": {
+     "rolling": 12.81792753,
+     "fixed": 11.76654006,
+     "light": 17.65435793,
+     "tab": 17.08732553,
+     "soft": 17.35015872,
+     "hard": 23.04967237,
+     "guarded": 13.36999651
+    },
+    "quarterly": {
+     "rolling": 12.47476884,
+     "fixed": 11.62966392,
+     "light": 16.83662347,
+     "tab": 16.1498819,
+     "soft": 16.46883647,
+     "hard": 21.86060471,
+     "guarded": 12.91093104
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 6,
+     "light": 0,
+     "tab": 0,
+     "soft": 0,
+     "hard": 0,
+     "guarded": 2
+    }
+   },
+   "passed": []
+  },
+  "eligible": {},
+  "direction": {
+   "full": {
+    "n": 27,
+    "correct": 11,
+    "up": 19,
+    "down": 8,
+    "correctUp": 6,
+    "correctDown": 5,
+    "brier": 0.30212242,
+    "priorBrier": 0.21538533
+   },
+   "recent": {
+    "n": 8,
+    "correct": 0,
+    "up": 8,
+    "down": 0,
+    "correctUp": 0,
+    "correctDown": 0,
+    "brier": 0.44556982,
+    "priorBrier": 0.0683182
+   }
+  },
+  "up": {
+   "n": 22752,
+   "quarters": 19,
+   "first": 20180101,
+   "last": 20240701,
+   "mape": {
+    "rolling": 19.45165056,
+    "fixed": 18.41353855,
+    "light": 20.26875262,
+    "tab": 19.82737589,
+    "soft": 20.03521902,
+    "hard": 22.15568634,
+    "guarded": 19.36843426
+   },
+   "quarterly": {
+    "rolling": 18.73970833,
+    "fixed": 17.8378239,
+    "light": 19.61230011,
+    "tab": 19.18539815,
+    "soft": 19.38282795,
+    "hard": 22.41060646,
+    "guarded": 18.64983046
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 15,
+    "light": 9,
+    "tab": 11,
+    "soft": 10,
+    "hard": 5,
+    "guarded": 12
+   }
+  },
+  "down": {
+   "n": 5674,
+   "quarters": 8,
+   "first": 20201001,
+   "last": 20220701,
+   "mape": {
+    "rolling": 22.33202011,
+    "fixed": 21.58016414,
+    "light": 27.96375805,
+    "tab": 28.62065212,
+    "soft": 28.26171519,
+    "hard": 29.2197559,
+    "guarded": 23.68004829
+   },
+   "quarterly": {
+    "rolling": 21.77444013,
+    "fixed": 20.66950658,
+    "light": 26.47053604,
+    "tab": 27.15716957,
+    "soft": 26.77993372,
+    "hard": 26.57424327,
+    "guarded": 22.88461194
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 3,
+    "light": 2,
+    "tab": 2,
+    "soft": 2,
+    "hard": 5,
+    "guarded": 2
+   }
+  }
+ },
+ "alternate": {
+  "city": {
+   "full": {
+    "n": 28426,
+    "quarters": 27,
+    "first": 20180101,
+    "last": 20240701,
+    "mape": {
+     "rolling": 20.02658959,
+     "fixed": 19.045616,
+     "light": 22.22690707,
+     "tab": 21.94935164,
+     "soft": 22.06944478,
+     "hard": 24.1823975,
+     "guarded": 20.29473692
+    },
+    "quarterly": {
+     "rolling": 19.63888813,
+     "fixed": 18.67684099,
+     "light": 23.03112415,
+     "tab": 22.83262971,
+     "soft": 22.91119406,
+     "hard": 26.33697497,
+     "guarded": 20.20266099
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 18,
+     "light": 13,
+     "tab": 13,
+     "soft": 13,
+     "hard": 10,
+     "guarded": 15
+    }
+   },
+   "recent": {
+    "n": 8737,
+    "quarters": 8,
+    "first": 20221001,
+    "last": 20240701,
+    "mape": {
+     "rolling": 12.81792753,
+     "fixed": 11.76654006,
+     "light": 18.00800637,
+     "tab": 17.45449844,
+     "soft": 17.70637901,
+     "hard": 23.04234548,
+     "guarded": 13.45800743
+    },
+    "quarterly": {
+     "rolling": 12.47476884,
+     "fixed": 11.62966392,
+     "light": 17.03425113,
+     "tab": 16.37478178,
+     "soft": 16.67793625,
+     "hard": 21.8548984,
+     "guarded": 12.97763678
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 6,
+     "light": 0,
+     "tab": 0,
+     "soft": 0,
+     "hard": 0,
+     "guarded": 2
+    }
+   },
+   "passed": []
+  },
+  "eligible": {},
+  "direction": {
+   "full": {
+    "n": 27,
+    "correct": 10,
+    "up": 19,
+    "down": 8,
+    "correctUp": 8,
+    "correctDown": 2,
+    "brier": 0.32176514,
+    "priorBrier": 0.21538533
+   },
+   "recent": {
+    "n": 8,
+    "correct": 0,
+    "up": 8,
+    "down": 0,
+    "correctUp": 0,
+    "correctDown": 0,
+    "brier": 0.4513005,
+    "priorBrier": 0.0683182
+   }
+  },
+  "up": {
+   "n": 22752,
+   "quarters": 19,
+   "first": 20180101,
+   "last": 20240701,
+   "mape": {
+    "rolling": 19.45165056,
+    "fixed": 18.41353855,
+    "light": 19.01069362,
+    "tab": 18.66380534,
+    "soft": 18.81998922,
+    "hard": 19.17368053,
+    "guarded": 19.06580647
+   },
+   "quarterly": {
+    "rolling": 18.73970833,
+    "fixed": 17.8378239,
+    "light": 18.59217321,
+    "tab": 18.25796465,
+    "soft": 18.40708395,
+    "hard": 19.51653785,
+    "guarded": 18.41986788
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 15,
+    "light": 11,
+    "tab": 11,
+    "soft": 11,
+    "hard": 8,
+    "guarded": 13
+   }
+  },
+  "down": {
+   "n": 5674,
+   "quarters": 8,
+   "first": 20201001,
+   "last": 20220701,
+   "mape": {
+    "rolling": 22.33202011,
+    "fixed": 21.58016414,
+    "light": 35.12350357,
+    "tab": 35.12396382,
+    "soft": 35.0993378,
+    "hard": 44.26669933,
+    "guarded": 25.22258772
+   },
+   "quarterly": {
+    "rolling": 21.77444013,
+    "fixed": 20.66950658,
+    "light": 33.57363264,
+    "tab": 33.69745925,
+    "soft": 33.60845557,
+    "hard": 42.53551314,
+    "guarded": 24.43679464
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 3,
+    "light": 2,
+    "tab": 2,
+    "soft": 2,
+    "hard": 2,
+    "guarded": 2
+   }
+  }
+ },
+ "alternateConstrained": {
+  "city": {
+   "full": {
+    "n": 28426,
+    "quarters": 27,
+    "first": 20180101,
+    "last": 20240701,
+    "mape": {
+     "rolling": 20.02658959,
+     "fixed": 19.045616,
+     "light": 21.80491498,
+     "tab": 21.56054475,
+     "soft": 21.66589516,
+     "hard": 23.52521086,
+     "guarded": 20.22793806
+    },
+    "quarterly": {
+     "rolling": 19.63888813,
+     "fixed": 18.67684099,
+     "light": 21.64226858,
+     "tab": 21.53528126,
+     "soft": 21.56689953,
+     "hard": 23.60599173,
+     "guarded": 19.90414869
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 18,
+     "light": 11,
+     "tab": 13,
+     "soft": 12,
+     "hard": 10,
+     "guarded": 14
+    }
+   },
+   "recent": {
+    "n": 8737,
+    "quarters": 8,
+    "first": 20221001,
+    "last": 20240701,
+    "mape": {
+     "rolling": 12.81792753,
+     "fixed": 11.76654006,
+     "light": 17.67650092,
+     "tab": 17.05551888,
+     "soft": 17.34279113,
+     "hard": 23.04234548,
+     "guarded": 13.37222557
+    },
+    "quarterly": {
+     "rolling": 12.47476884,
+     "fixed": 11.62966392,
+     "light": 16.85757569,
+     "tab": 16.12443568,
+     "soft": 16.46417034,
+     "hard": 21.8548984,
+     "guarded": 12.9128338
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 6,
+     "light": 0,
+     "tab": 0,
+     "soft": 0,
+     "hard": 0,
+     "guarded": 2
+    }
+   },
+   "passed": []
+  },
+  "eligible": {},
+  "direction": {
+   "full": {
+    "n": 27,
+    "correct": 11,
+    "up": 19,
+    "down": 8,
+    "correctUp": 6,
+    "correctDown": 5,
+    "brier": 0.30195552,
+    "priorBrier": 0.21538533
+   },
+   "recent": {
+    "n": 8,
+    "correct": 0,
+    "up": 8,
+    "down": 0,
+    "correctUp": 0,
+    "correctDown": 0,
+    "brier": 0.44587667,
+    "priorBrier": 0.0683182
+   }
+  },
+  "up": {
+   "n": 22752,
+   "quarters": 19,
+   "first": 20180101,
+   "last": 20240701,
+   "mape": {
+    "rolling": 19.45165056,
+    "fixed": 18.41353855,
+    "light": 20.27725575,
+    "tab": 19.81464918,
+    "soft": 20.03213354,
+    "hard": 22.15264848,
+    "guarded": 19.36922566
+   },
+   "quarterly": {
+    "rolling": 18.73970833,
+    "fixed": 17.8378239,
+    "light": 19.6211221,
+    "tab": 19.17433831,
+    "soft": 19.38069049,
+    "hard": 22.40805259,
+    "guarded": 18.65058809
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 15,
+    "light": 9,
+    "tab": 11,
+    "soft": 10,
+    "hard": 5,
+    "guarded": 12
+   }
+  },
+  "down": {
+   "n": 5674,
+   "quarters": 8,
+   "first": 20201001,
+   "last": 20220701,
+   "mape": {
+    "rolling": 22.33202011,
+    "fixed": 21.58016414,
+    "light": 27.93062926,
+    "tab": 28.56135828,
+    "soft": 28.21706617,
+    "hard": 29.02900701,
+    "guarded": 23.67126277
+   },
+   "quarterly": {
+    "rolling": 21.77444013,
+    "fixed": 20.66950658,
+    "light": 26.44249149,
+    "tab": 27.14252077,
+    "soft": 26.75914601,
+    "hard": 26.45109717,
+    "guarded": 22.88135514
+   },
+   "wins": {
+    "rolling": 0,
+    "fixed": 3,
+    "light": 2,
+    "tab": 2,
+    "soft": 2,
+    "hard": 5,
+    "guarded": 2
+   }
+  }
+ }
+}
