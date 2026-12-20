@@ -1,0 +1,554 @@
+{
+ "stats": {
+  "long": {
+   "n": 27,
+   "down": 8,
+   "rebound": 7,
+   "correct": 18,
+   "correctDown": 1,
+   "correctRebound": 6,
+   "correctUp": 17,
+   "falseDown": 2,
+   "falseRebound": 0,
+   "flaggedRebound": 6,
+   "negative": 7
+  },
+  "prior": {
+   "n": 27,
+   "down": 8,
+   "rebound": 7,
+   "correct": 11,
+   "correctDown": 5,
+   "correctRebound": 0,
+   "correctUp": 6,
+   "falseDown": 13,
+   "falseRebound": 0,
+   "flaggedRebound": 0,
+   "negative": 7
+  },
+  "rolling": {
+   "n": 27,
+   "down": 8,
+   "rebound": 7,
+   "correct": 19,
+   "correctDown": 0,
+   "correctRebound": 7,
+   "correctUp": 19,
+   "falseDown": 0,
+   "falseRebound": 0,
+   "flaggedRebound": 7,
+   "negative": 7
+  },
+  "free": {
+   "n": 27,
+   "down": 8,
+   "rebound": 7,
+   "correct": 18,
+   "correctDown": 2,
+   "correctRebound": 5,
+   "correctUp": 16,
+   "falseDown": 3,
+   "falseRebound": 0,
+   "flaggedRebound": 5,
+   "negative": 7
+  },
+  "signed": {
+   "n": 27,
+   "down": 8,
+   "rebound": 7,
+   "correct": 17,
+   "correctDown": 2,
+   "correctRebound": 4,
+   "correctUp": 15,
+   "falseDown": 4,
+   "falseRebound": 0,
+   "flaggedRebound": 4,
+   "negative": 7
+  },
+  "freeAuto": {
+   "n": 27,
+   "down": 8,
+   "rebound": 7,
+   "correct": 19,
+   "correctDown": 0,
+   "correctRebound": 7,
+   "correctUp": 19,
+   "falseDown": 0,
+   "falseRebound": 0,
+   "flaggedRebound": 7,
+   "negative": 7
+  },
+  "signedAuto": {
+   "n": 27,
+   "down": 8,
+   "rebound": 7,
+   "correct": 18,
+   "correctDown": 0,
+   "correctRebound": 6,
+   "correctUp": 18,
+   "falseDown": 1,
+   "falseRebound": 0,
+   "flaggedRebound": 6,
+   "negative": 7
+  }
+ },
+ "summary": {
+  "free": {
+   "city": {
+    "full": {
+     "n": 28426,
+     "quarters": 27,
+     "first": 20180101,
+     "last": 20240701,
+     "mape": {
+      "rolling": 20.02658959,
+      "fixed": 19.045616,
+      "priorExperts": 21.19199689,
+      "light": 21.27850484,
+      "tab": 20.75249612,
+      "new": 20.97298259,
+      "quarter": 20.11667586,
+      "auto": 22.46269754
+     },
+     "quarterly": {
+      "rolling": 19.63888813,
+      "fixed": 18.67684099,
+      "priorExperts": 22.25897266,
+      "light": 22.27168668,
+      "tab": 21.63302147,
+      "new": 21.90578725,
+      "quarter": 20.040309,
+      "auto": 23.08929488
+     },
+     "wins": {
+      "rolling": 0,
+      "fixed": 18,
+      "priorExperts": 11,
+      "light": 11,
+      "tab": 14,
+      "new": 12,
+      "quarter": 15,
+      "auto": 12
+     }
+    },
+    "recent": {
+     "n": 8737,
+     "quarters": 8,
+     "first": 20221001,
+     "last": 20240701,
+     "mape": {
+      "rolling": 12.81792753,
+      "fixed": 11.76654006,
+      "priorExperts": 13.91890117,
+      "light": 13.82945426,
+      "tab": 14.52738903,
+      "new": 14.09903113,
+      "quarter": 12.83589458,
+      "auto": 13.70039949
+     },
+     "quarterly": {
+      "rolling": 12.47476884,
+      "fixed": 11.62966392,
+      "priorExperts": 13.59676502,
+      "light": 13.53795587,
+      "tab": 14.21075421,
+      "new": 13.7989116,
+      "quarter": 12.50116733,
+      "auto": 13.4364958
+     },
+     "wins": {
+      "rolling": 0,
+      "fixed": 6,
+      "priorExperts": 0,
+      "light": 0,
+      "tab": 2,
+      "new": 1,
+      "quarter": 4,
+      "auto": 1
+     }
+    },
+    "pricePass": false
+   },
+   "phase": {
+    "expansion": {
+     "n": 17,
+     "low": 0.0,
+     "high": 1.0,
+     "mean": 0.49411764705882355,
+     "correct": 11
+    },
+    "downturn": {
+     "n": 3,
+     "low": 1.0,
+     "high": 1.0,
+     "mean": 1.0,
+     "correct": 2
+    },
+    "rebound": {
+     "n": 5,
+     "low": 0.1,
+     "high": 0.95,
+     "mean": 0.5,
+     "correct": 5
+    },
+    "decline": {
+     "n": 2,
+     "low": 0.85,
+     "high": 1.0,
+     "mean": 0.925,
+     "correct": 0
+    }
+   },
+   "eligible": [],
+   "directionPass": false,
+   "down": {
+    "n": 5674,
+    "quarters": 8,
+    "first": 20201001,
+    "last": 20220701,
+    "mape": {
+     "rolling": 22.33202011,
+     "fixed": 21.58016414,
+     "priorExperts": 37.19232665,
+     "light": 37.41941028,
+     "tab": 33.45798185,
+     "new": 35.37385513,
+     "quarter": 25.33417582,
+     "auto": 35.37385513
+    },
+    "quarterly": {
+     "rolling": 21.77444013,
+     "fixed": 20.66950658,
+     "priorExperts": 35.25931235,
+     "light": 35.32029658,
+     "tab": 32.06799271,
+     "new": 33.63191673,
+     "quarter": 24.5025659,
+     "auto": 33.63191673
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 3,
+     "priorExperts": 0,
+     "light": 0,
+     "tab": 1,
+     "new": 0,
+     "quarter": 0,
+     "auto": 0
+    }
+   },
+   "rebound": {
+    "n": 7920,
+    "quarters": 7,
+    "first": 20191001,
+    "last": 20240701,
+    "mape": {
+     "rolling": 14.6041933,
+     "fixed": 13.72353533,
+     "priorExperts": 14.96240001,
+     "light": 14.69769978,
+     "tab": 16.06780794,
+     "new": 15.30432218,
+     "quarter": 14.48207551,
+     "auto": 15.44431864
+    },
+    "quarterly": {
+     "rolling": 14.43658726,
+     "fixed": 13.62341371,
+     "priorExperts": 14.86641585,
+     "light": 14.59919033,
+     "tab": 16.01535195,
+     "new": 15.22855601,
+     "quarter": 14.3306812,
+     "auto": 15.37823131
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 6,
+     "priorExperts": 1,
+     "light": 1,
+     "tab": 2,
+     "new": 2,
+     "quarter": 3,
+     "auto": 2
+    }
+   }
+  },
+  "signed": {
+   "city": {
+    "full": {
+     "n": 28426,
+     "quarters": 27,
+     "first": 20180101,
+     "last": 20240701,
+     "mape": {
+      "rolling": 20.02658959,
+      "fixed": 19.045616,
+      "priorExperts": 21.21543407,
+      "light": 21.30851186,
+      "tab": 20.8315527,
+      "new": 21.03106715,
+      "quarter": 20.1226804,
+      "auto": 22.12774789
+     },
+     "quarterly": {
+      "rolling": 19.63888813,
+      "fixed": 18.67684099,
+      "priorExperts": 21.92720976,
+      "light": 21.93750618,
+      "tab": 21.38643719,
+      "new": 21.61817732,
+      "quarter": 19.95680558,
+      "auto": 22.4805081
+     },
+     "wins": {
+      "rolling": 0,
+      "fixed": 18,
+      "priorExperts": 13,
+      "light": 13,
+      "tab": 14,
+      "new": 14,
+      "quarter": 17,
+      "auto": 15
+     }
+    },
+    "recent": {
+     "n": 8737,
+     "quarters": 8,
+     "first": 20221001,
+     "last": 20240701,
+     "mape": {
+      "rolling": 12.81792753,
+      "fixed": 11.76654006,
+      "priorExperts": 14.11079381,
+      "light": 14.0973663,
+      "tab": 14.68497267,
+      "new": 14.31846239,
+      "quarter": 12.83591076,
+      "auto": 13.61691387
+     },
+     "quarterly": {
+      "rolling": 12.47476884,
+      "fixed": 11.62966392,
+      "priorExperts": 13.85749727,
+      "light": 13.89563539,
+      "tab": 14.42013952,
+      "new": 14.08705246,
+      "quarter": 12.50274819,
+      "auto": 13.42710687
+     },
+     "wins": {
+      "rolling": 0,
+      "fixed": 6,
+      "priorExperts": 1,
+      "light": 1,
+      "tab": 1,
+      "new": 1,
+      "quarter": 4,
+      "auto": 2
+     }
+    },
+    "pricePass": false
+   },
+   "phase": {
+    "expansion": {
+     "n": 17,
+     "low": 0.0,
+     "high": 1.0,
+     "mean": 0.4617647058823529,
+     "correct": 11
+    },
+    "downturn": {
+     "n": 3,
+     "low": 0.95,
+     "high": 1.0,
+     "mean": 0.9833333333333334,
+     "correct": 2
+    },
+    "rebound": {
+     "n": 4,
+     "low": 0.1,
+     "high": 0.6,
+     "mean": 0.3125,
+     "correct": 4
+    },
+    "decline": {
+     "n": 3,
+     "low": 0.4,
+     "high": 1.0,
+     "mean": 0.7166666666666667,
+     "correct": 0
+    }
+   },
+   "eligible": [],
+   "directionPass": false,
+   "down": {
+    "n": 5674,
+    "quarters": 8,
+    "first": 20201001,
+    "last": 20220701,
+    "mape": {
+     "rolling": 22.33202011,
+     "fixed": 21.58016414,
+     "priorExperts": 34.74745994,
+     "light": 34.81158565,
+     "tab": 31.44777993,
+     "new": 33.07161876,
+     "quarter": 24.80399415,
+     "auto": 33.01573647
+    },
+    "quarterly": {
+     "rolling": 21.77444013,
+     "fixed": 20.66950658,
+     "priorExperts": 32.79086623,
+     "light": 32.70079791,
+     "tab": 30.00082926,
+     "new": 31.29331899,
+     "quarter": 23.9543336,
+     "auto": 31.19047078
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 3,
+     "priorExperts": 1,
+     "light": 1,
+     "tab": 2,
+     "new": 2,
+     "quarter": 2,
+     "auto": 2
+    }
+   },
+   "rebound": {
+    "n": 7920,
+    "quarters": 7,
+    "first": 20191001,
+    "last": 20240701,
+    "mape": {
+     "rolling": 14.6041933,
+     "fixed": 13.72353533,
+     "priorExperts": 15.23568752,
+     "light": 15.05765057,
+     "tab": 16.28663686,
+     "new": 15.60188875,
+     "quarter": 14.5007445,
+     "auto": 15.3769465
+    },
+    "quarterly": {
+     "rolling": 14.43658726,
+     "fixed": 13.62341371,
+     "priorExperts": 15.18233552,
+     "light": 15.01055687,
+     "tab": 16.26167772,
+     "new": 15.56638883,
+     "quarter": 14.35510021,
+     "auto": 15.34769371
+    },
+    "wins": {
+     "rolling": 0,
+     "fixed": 6,
+     "priorExperts": 2,
+     "light": 2,
+     "tab": 2,
+     "new": 2,
+     "quarter": 3,
+     "auto": 3
+    }
+   }
+  }
+ },
+ "near": {
+  "momentum": {
+   "n": 34,
+   "down": 7,
+   "rebound": 3,
+   "correct": 28,
+   "correctDown": 4,
+   "correctRebound": 0,
+   "correctUp": 24,
+   "falseDown": 3,
+   "falseRebound": 0,
+   "flaggedRebound": 0,
+   "negative": 7
+  },
+  "free": {
+   "n": 34,
+   "down": 7,
+   "rebound": 3,
+   "correct": 29,
+   "correctDown": 6,
+   "correctRebound": 1,
+   "correctUp": 23,
+   "falseDown": 4,
+   "falseRebound": 0,
+   "flaggedRebound": 1,
+   "negative": 7
+  },
+  "signed": {
+   "n": 34,
+   "down": 7,
+   "rebound": 3,
+   "correct": 28,
+   "correctDown": 6,
+   "correctRebound": 0,
+   "correctUp": 22,
+   "falseDown": 5,
+   "falseRebound": 0,
+   "flaggedRebound": 0,
+   "negative": 7
+  }
+ },
+ "sensitivity": {
+  "free": {
+   "full": {
+    "n": 28426,
+    "quarters": 27,
+    "mape": 20.856754601163832,
+    "quarterly": 20.99148250341446
+   },
+   "recent": {
+    "n": 8737,
+    "quarters": 8,
+    "mape": 12.822790634117478,
+    "quarterly": 12.486430322421313
+   },
+   "down": {
+    "n": 5674,
+    "quarters": 8,
+    "mape": 28.56065593863486,
+    "quarterly": 27.40799612927703
+   },
+   "rebound": {
+    "n": 7920,
+    "quarters": 7,
+    "mape": 14.509411528146202,
+    "quarterly": 14.355928681729498
+   }
+  },
+  "signed": {
+   "full": {
+    "n": 28426,
+    "quarters": 27,
+    "mape": 20.784160614686098,
+    "quarterly": 20.773465053716297
+   },
+   "recent": {
+    "n": 8737,
+    "quarters": 8,
+    "mape": 12.8379479396981,
+    "quarterly": 12.50275783740176
+   },
+   "down": {
+    "n": 5674,
+    "quarters": 8,
+    "mape": 27.442796789952364,
+    "quarterly": 26.31659680360376
+   },
+   "rebound": {
+    "n": 7920,
+    "quarters": 7,
+    "mape": 14.548952751394538,
+    "quarterly": 14.40319807371261
+   }
+  }
+ }
+}
