@@ -81,7 +81,7 @@ def supply_test(notices,start):
     return units
 
 
-def replay(blocks,info,regional,asof,notices):
+def replay(blocks,info,regional,asof,notices,*,observe=None):
     names=regional['names']
     by_gu=defaultdict(list)
     history,market,losses,spreads=[],[],[],[]
@@ -120,6 +120,8 @@ def replay(blocks,info,regional,asof,notices):
                 trial=(base+metro)/2+adj+deltas[names.index(g)]
                 supply=trial-min(.02,units[g]/100000)
                 predictions=np.stack([*initial,previous,trial,trial if switch else previous,supply])
+                if observe is not None:
+                    observe(start,g,predictions)
                 errors=100*np.abs(np.expm1(predictions-y))
                 record=(start,end,len(y),errors.mean(axis=1))
                 by_gu[g].append(record)
