@@ -24,6 +24,7 @@ from outlook import build_outlook
 from complex_outlook import build_complex
 from horizon_selection import selections
 from site_assets import STATIC
+from reader_report import publish as publish_reading
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -171,6 +172,7 @@ def build(window, dest):
     shutil.copyfile(window.parent/'market-series.json',dest/'market-series.json')
     for asset in STATIC:
         shutil.copyfile(ROOT/asset,dest/asset)
+    publish_reading(base, dest)
     data=json.dumps(base,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
     (dest/'prices.bin').write_bytes(gzip.compress(data,compresslevel=6,mtime=0))
     (dest/'status.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n',encoding='utf8')

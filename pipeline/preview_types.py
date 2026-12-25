@@ -8,6 +8,7 @@ import re
 import shutil
 
 from site_assets import STATIC
+from reader_report import publish as publish_reading
 from households import build_households
 from subway import build_subway
 from locations import apply_locations
@@ -84,6 +85,7 @@ def main():
     for asset in STATIC + ['market-series.json']:
         shutil.copyfile(ROOT / asset, dest / asset)
     preview = json.loads(gzip.decompress(blob))
+    publish_reading(preview, dest)
     (dest/'status.json').write_text(json.dumps(preview['meta'],ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     (dest / 'prices.bin').write_bytes(blob)
     write_report(preview, dest)

@@ -257,6 +257,7 @@ function chart(a){
 function pricebox(a){return '<div class="pricebox"><div><small><b class="dot"></b>AI 예측가 중앙값</small><strong class="blue">'+money(med(a,5))+'</strong></div><div><small><b class="dot green"></b>실거래가 중앙값</small><strong>'+money(med(a,4))+'</strong></div></div>'}
 function listRows(start=0,limit=5){return ranked.slice(start,start+limit).map(([id,a],i)=>'<button class="row" data-unit="'+id+'"><span class="rank">'+(i+start+1)+'</span><span class="name">'+esc(A[id][2])+'<small>'+esc(A[id][0]+' '+A[id][1])+' · '+complexFacts(id)+' · '+num(a.length)+'건</small>'+subwayRow(id)+'</span><span class="tail">'+short(med(a,model))+'<small>'+(model===5?'예측':'실거래')+' 중앙값</small></span>'+icon('right')+'</button>').join('')}
 function tx(a){return '<table><thead><tr><th>계약일</th><th>전용㎡ · 타입</th><th>층</th><th>예측가</th><th>실거래가</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+date(r[1]).slice(2)+(r[6]?'*':'')+'</td>'+typeCell(r[0],r[2])+'<td>'+r[3]+'</td><td class="blue">'+short(r[5])+'</td><td>'+short(r[4])+'</td></tr>').join('')+'</tbody></table><p class="meta">* 표시된 계약은 직거래 · 가격은 0.1억 단위 반올림</p>'}
+let updatePanelAd;
 function side(){
  renderSide();
  const summary=rangeSummary();
@@ -274,6 +275,7 @@ function side(){
   else head.insertAdjacentHTML('beforeend',unitButton(apt));
   if(model!==5&&!currentHorizon())head.insertAdjacentHTML('afterend',accuracyPanel())
  }
+ if(updatePanelAd)updatePanelAd(local.length>0)
 }
 function renderSide(){
  if(model===6){decSide();return}
@@ -337,11 +339,19 @@ function info(){
 }
 function reset(){clearFilters();districtMode=false;horizon=0;model=4;render();overview()}
 async function init(){
+ $('loadStatus').textContent='지도용 거래 자료를 불러오는 중입니다.';
+ $('loadStatus').previousElementSibling.textContent='구별 거래와 가격 변화를 아래 요약에서 먼저 확인할 수 있습니다.';
  const resp=await fetch('prices.bin?v=19',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
  D=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json();
  A=D.apts;H=D.hist;E=D.est;histGroups=by(H,r=>r[0]);liveGroups=by(D.live,r=>r[0]);groups=liveGroups;
  order=A.map((_,id)=>id).sort((a,b)=>(liveGroups.get(b)?.length||0)-(liveGroups.get(a)?.length||0));
- const favKeys=new Set(JSON.parse(safeStored('aptFavKeys')||'[]'));if(safeStored('aptFavKeys'))fav=new Set(order.filter(i=>favKeys.has(JSON.stringify(A[i]))));
+ try{
+  const saved=safeStored('aptFavKeys');
+  if(saved){
+   const keys=new Set(JSON.parse(saved));
+   fav=new Set(order.filter(i=>keys.has(JSON.stringify(A[i]))));
+  }
+ }catch{fav=new Set()}
  terms=A.map((a,id)=>[a.join(' '),a[0]+a[2],...apartmentAliases(D.unitTypes,id).flatMap(n=>
    [n,a[0]+n,a[1]+n,a[0]+a[1]+n])].map(norm).join(' '));
  $('gu').innerHTML=opt('','서울 전체')+gus.map(x=>opt(x,x)).join('');
@@ -375,9 +385,19 @@ async function init(){
   if(d.unit!=null)openApt(+d.unit);
   if(d.updates)details();if(d.history!=null){clearFilters(+d.history);model=4;openApt(+d.history,true)}if(d.calc!=null)calculator(+d.calc)
  });
- mapEvents();render();initialView()
+ document.body.classList.remove('mapPending');
+ mapEvents();
+ const requested=new URLSearchParams(location.search).get('gu');
+ if(gus.includes(requested))district(requested);
+ else{render();initialView()}
  if(typeof startPanelAd==='function'){
-  try{startPanelAd()}catch(e){console.warn('Ad unavailable',e)}
+  try{updatePanelAd=startPanelAd(local.length>0)}catch(e){console.warn('Ad unavailable',e)}
  }
 }
-init().catch(err=>{console.error(err);$('sideContent').textContent='자료를 불러오지 못했습니다. 최신 Chrome 또는 Edge에서 열어 주세요.'});
+init().catch(err=>{
+ console.error(err);
+ document.body.classList.add('mapPending');
+ $('sideContent').innerHTML='<section class="block"><h1>지도를 불러오지 못했습니다</h1>'+
+  '<p class="meta">연결을 확인하고 최신 브라우저에서 다시 시도해 주세요. 아래 요약과 구별 분석은 계속 이용할 수 있습니다.</p>'+
+  '<a class="plainLink" href="./">지도 다시 열기</a> · <a class="plainLink" href="report.html">구별 실거래 분석 읽기</a></section>'
+});

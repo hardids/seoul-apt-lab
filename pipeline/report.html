@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울 25개 구 아파트 실거래 분석 · 서울아파트랩</title>
+<meta name="description" content="$asof 기준 서울 아파트 실거래 $total건을 분석했습니다. 구별 거래 건수와 가격 중앙값, 같은 단지·전용면적·층 구간의 90일간 가격 변화를 비교하세요.">
+<link rel="canonical" href="https://hardids.github.io/seoul-apt-lab/report.html">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="reader.css?v=1">
+</head>
+<body>
+<header><a class="brand" href="https://hardids.github.io/"><img src="icon.svg" width="31" height="31" alt="">서울아파트랩</a>
+<nav aria-label="서비스"><a href="./">가격 지도</a><a aria-current="page" href="report.html">구별 분석</a><a href="methods.html">자료와 검증</a></nav></header>
+<main>
+<p class="overline">서울아파트랩 실거래 분석 &nbsp; / &nbsp; $asof 기준</p>
+<h1>서울 아파트, 같은 조건에서<br>가격은 얼마나 달라졌을까?</h1>
+<p class="lead">최근 365일 동안 서울 $complexes개 단지에서 체결된 매매계약 중 $total건을 확인했습니다. 거래가격 중앙값은 <strong>$city_price</strong>입니다. 매달 거래되는 집이 달라지는 영향을 줄이기 위해 같은 단지 안에서 면적과 층 구간을 맞춰 가격 변화를 따로 계산했습니다.</p>
+<div class="finding">
+<h2>같은 조건의 두 기간 비교</h2>
+<p>$summary</p>
+<dl><dt>앞 90일</dt><dd>$prior <b>$older건</b></dd>
+<dt>뒤 90일</dt><dd>$recent <b>$newer건</b></dd></dl>
+<p class="fine">두 기간의 건수는 각각의 지상층 중개거래 전체입니다. 신고가 덜 들어온 최근 30일은 기간 비교에서 뺐습니다. 이 수치로 오늘의 시세나 향후 상승·하락을 판단하기는 어렵습니다.</p>
+</div>
+<section id="districts">
+<h2>우리 구의 거래와 가격 변화</h2>
+<p>구 이름을 누르면 지도에서 해당 구의 단지를 볼 수 있습니다. <strong>거래 수와 중앙값</strong>은 $base 계약분으로 직거래를 포함합니다. <strong>공통 조건 수와 변동률</strong>은 위 두 기간의 지상층 중개거래만 사용합니다.</p>
+<table>
+<caption>서울 25개 자치구 · 이름순 · 중앙값은 억 원 단위</caption>
+<thead><tr><th scope="col">자치구</th><th scope="col">거래 수<br><span>건</span></th><th scope="col">중앙값<br><span>억 원</span></th><th scope="col">공통 조건<br><span>개</span></th><th scope="col">변동률<br><span>%</span></th></tr></thead>
+<tbody>
+$district_rows
+</tbody>
+</table>
+<p class="fine">10개 미만의 공통 조건은 변동률을 생략합니다. 단지마다 거래량과 면적 구성이 다르므로 구별 변동률로 개별 단지의 매매가를 환산하기 어렵습니다.</p>
+</section>
+<section id="comparison">
+<h2>왜 단순 중앙값과 차이가 날까요?</h2>
+<p>한 단지에서 59㎡가 8억 원, 84㎡가 11억 원에 거래된다고 가정해 보겠습니다. 첫 기간에는 59㎡가 세 건, 84㎡가 한 건이면 중앙값은 8억 원입니다. 두 번째 기간에 거래 건수만 반대로 바뀌면 두 면적 모두 가격이 그대로여도 중앙값은 11억 원이 됩니다.</p>
+<p>서울아파트랩은 단지와 신고 전용면적이 같고 층 구간도 같은 거래를 묶습니다. 층은 1~3층, 4~9층, 10~15층, 16층 이상으로 나눕니다. 양쪽 기간에 모두 거래된 묶음마다 앞 기간의 가격 중앙값 대비 뒤 기간의 변동률을 구한 다음, 그 변동률의 중앙값을 표시합니다. 한 묶음은 거래 건수에 관계없이 한 번만 셉니다.</p>
+<p>예시에서 면적별 층 구간이 그대로라면 두 묶음의 변동률은 모두 0%입니다. 실제로는 같은 층 구간에도 향·동·수리 상태 차이가 남습니다. 거래가 잦은 단지가 비교에 더 많이 들어가며 같은 집의 재매매를 추적한 통계는 아닙니다.</p>
+</section>
+<section id="validation">
+<h2>실제 계약 전의 추정가는 얼마나 맞았나요?</h2>
+<p>$accuracy</p>
+<p>계약일보다 앞서 공개한 가장 최근 기록에서 단지와 면적, 층 구간을 맞췄습니다. 비교한 거래 중 직거래는 $direct건입니다. 사전 기록은 있으나 해당 조건의 추정가를 찾지 못한 $excluded건은 오차 계산에서 제외했습니다.</p>
+<p>신고가 더 들어오면 표본과 오차가 바뀝니다. 여기서 비교한 값은 계약 전의 현재가 추정치입니다. <a href="methods.html#horizon">1년·2년 뒤 전망과 검증의 한계</a>도 함께 확인하세요.</p>
+</section>
+<section>
+<h2>집계 시점과 원자료</h2>
+<p>서울아파트랩이 <a href="https://land.seoul.go.kr/land/rtms/transactionInfo.do">서울부동산정보광장</a>의 서울 아파트 매매 자료에서 해제 표시가 있는 계약을 제외하고 직접 집계합니다. 가장 최근에 확인된 계약일은 $latest입니다. 이 페이지와 지도는 같은 배포 자료를 사용합니다.</p>
+<div class="links"><a href="./">가격 지도 열기 →</a><a href="methods.html">자료 출처와 산식</a><a href="https://github.com/hardids/seoul-apt-lab/blob/main/pipeline/reader_report.py">집계 코드</a></div>
+</section>
+</main>
+<footer><a href="https://hardids.github.io/">서비스 소개</a><a href="methods.html#contact">문의·오류 제보</a><a href="privacy.html">개인정보처리방침</a></footer>
+</body>
+</html>
