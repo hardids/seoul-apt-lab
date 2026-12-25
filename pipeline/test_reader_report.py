@@ -1,4 +1,7 @@
 import unittest
+import json
+import re
+from xml.etree import ElementTree as ET
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -30,12 +33,13 @@ class ReportTest(unittest.TestCase):
     def test_reader_matches_public_bundle_without_scripting(self):
         self.assertEqual(price(100000), '10억원')
         self.assertEqual(price(91500.5), '9억 1,500.5만원')
-        districts = [f'구{i}' for i in range(25)]
+        from search_pages import SEOUL
+        districts = list(SEOUL)
         rows = [sale(i, 260530, 91500) for i in range(25)]
         forward = dict(n=0, direct=0, unmatched=0)
         meta = dict(first=20251226, last=20261225, latest=20260530, total=25,
                     complexes=25, counts=dict.fromkeys(districts, 1), forward=forward)
-        data = dict(meta=meta, live=rows, apts=[[g] for g in districts])
+        data = dict(meta=meta, live=rows, apts=[[g, '테스트동', 'A&B <단지>'] for g in districts])
         with TemporaryDirectory() as folder:
             out = Path(folder)
             index = out/'index.html'
@@ -50,6 +54,26 @@ class ReportTest(unittest.TestCase):
             self.assertEqual(page.count('href="./?gu='), 25)
             self.assertEqual(page.count('표본 부족'), 25)
             self.assertIn('아직 계약일 전', page)
+            from search_pages import BASE, path_for
+            locs = {node.findtext('{*}loc'): node.findtext('{*}lastmod')
+                    for node in ET.parse(out/'sitemap.xml').getroot()}
+            self.assertEqual(len(locs), 29)
+            self.assertEqual(locs[BASE], '2026-12-25')
+            self.assertIsNone(locs[BASE+'methods.html'])
+            self.assertFalse(any('?' in url or 'google' in url for url in locs))
+            for gu in SEOUL:
+                path = path_for(gu)
+                self.assertIn(f'href="{path}"', page)
+                self.assertEqual(locs[BASE+path], '2026-12-25')
+                detail = (out/path).read_text(encoding='utf8')
+                self.assertIn(f'<link rel="canonical" href="{BASE+path}">', detail)
+                self.assertIn('A&amp;B &lt;단지&gt;', detail)
+                self.assertNotIn('adsbygoogle', detail)
+                schema = json.loads(re.search(r'application/ld\+json">(.+?)</script>',detail)[1])
+                self.assertEqual(schema['itemListElement'][-1]['item'], BASE + path)
+                self.assertIn('2026.11', detail)
+                self.assertIn('2026.06', detail)
+                self.assertNotIn('2026.05</th>', detail)
             rows.pop()
             with self.assertRaises(ValueError):
                 publish(data, out)

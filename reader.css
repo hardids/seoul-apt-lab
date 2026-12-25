@@ -42,6 +42,31 @@ tbody th{padding-top:0;padding-bottom:0}
 tbody a{display:inline-flex;align-items:center;min-height:46px}
 tbody tr:hover{background:#f8faff}
 .gain{color:#a53928;font-weight:650}.fall{color:#184bb3;font-weight:650}
+.trail{gap:4px 10px;margin-bottom:22px;font-size:14px;color:#627692}
+.trail a,.mapAction{display:inline-flex;align-items:center;min-height:44px}
+.trail a{color:var(--blue)}
+.trail [aria-current]{color:#415271}
+.district h1{margin-bottom:10px}
+.district .lead{margin-bottom:20px}
+.mapAction{background:var(--blue);color:white;padding:9px 19px;border-radius:9px;text-decoration:none}
+.mapAction:hover{background:#103b9f;color:white}
+.volume{width:34%;padding-inline:8px}
+.volume span{display:block;height:12px;border-radius:2px;background:#3474d7}
+.buildings th:first-child{width:44%}
+.buildings td:nth-child(2){width:21%;color:#51647d}
+.district tbody th{padding-block:13px;font-weight:600}
+.goMap{padding-block:0}
+.goMap a{font-size:.9em}
+@media(max-width:520px){
+ .trail{gap:0 6px;font-size:13px;margin-bottom:10px}
+ .district table{width:100%;table-layout:auto}
+ .district .volume{width:23%}
+ .district .links{gap:6px 13px}
+ .buildings th:first-child{width:38%}
+ .buildings td:nth-child(2){width:24%}
+ .districtIndex thead th,.districtIndex td,.districtIndex tbody th{font-size:clamp(11px,3.25vw,14px);padding-inline:2px}
+ .goMap a{font-size:inherit}
+}
 @media(max-width:620px){
  body{font-size:16px;line-height:1.73}
  header{padding:12px 0 4px;flex-direction:column;align-items:flex-start}

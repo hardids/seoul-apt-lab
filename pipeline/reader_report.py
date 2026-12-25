@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import median
 from string import Template
 from urllib.parse import quote
+from search_pages import SEOUL, path_for, profile, sitemap
 
 
 TEMPLATE = Path(__file__).with_name('report.html')
@@ -72,22 +73,26 @@ def publish(data, dest):
     by_gu = defaultdict(list)
     for row in live:
         by_gu[apts[row[0]][0]].append(row)
-    if (len(live) != meta['total'] or len(by_gu) != 25 or
+    if (len(live) != meta['total'] or set(by_gu) != set(SEOUL) or
             {k: len(v) for k, v in by_gu.items()} != meta['counts']):
         raise ValueError('District counts do not match the map')
     overall = compare(live, *windows)
+    base = period(date(meta['first']), last)
+    recent = period(split, end)
+    prior = period(start, split - timedelta(days=1))
+    (dest/'district').mkdir(exist_ok=True)
     table = []
     for gu, rows in sorted(by_gu.items()):
         stats = compare(rows, *windows)
         matched = stats['matched']
         side = 'flat' if matched is None or abs(matched) < .05 else 'gain' if matched > 0 else 'fall'
+        profile(dest, gu, rows, apts, last, base, prior, recent,
+                change(matched), stats['count'], price(median(r[4] for r in rows)))
         table.append(
-            f'<tr><th scope="row"><a href="./?gu={quote(gu)}">{escape(gu)}</a></th>'
+            f'<tr><th scope="row"><a href="{path_for(gu)}">{escape(gu)}</a></th>'
             f'<td>{len(rows):,}</td><td>{median(r[4] for r in rows)/10000:.2f}</td>'
-            f'<td>{stats["count"]:,}</td><td class="{side}">{change(matched)}</td></tr>')
-    base = period(date(meta['first']), last)
-    recent = period(split, end)
-    prior = period(start, split - timedelta(days=1))
+            f'<td>{stats["count"]:,}</td><td class="{side}">{change(matched)}</td>'
+            f'<td class="goMap"><a href="./?gu={quote(gu)}" aria-label="{escape(gu)} 가격 지도">지도</a></td></tr>')
     total = f'{len(live):,}'
     city_price = price(median(r[4] for r in live))
     forecast = meta['forward']
@@ -123,3 +128,4 @@ def publish(data, dest):
         excluded=f'{forecast["unmatched"]:,}', direct=f'{forecast["direct"]:,}')
     (dest / 'report.html').write_text(page, encoding='utf8')
     index.write_text(source.replace(MARKER, note), encoding='utf8')
+    sitemap(dest, last)

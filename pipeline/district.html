@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$gu 아파트 실거래가 · 동별 매매가격과 거래량 | 서울아파트랩</title>
+<meta name="description" content="$asof 기준 서울 $gu 아파트 $complexes개 단지의 매매 $total건을 집계했습니다. 실거래가 중앙값은 ${city_price}입니다. 전용면적과 법정동별 가격, 거래가 많은 단지와 월별 거래량을 비교하세요.">
+<link rel="canonical" href="$url">
+<meta property="og:site_name" content="서울아파트랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$gu 아파트 실거래가와 거래량 | 서울아파트랩">
+<meta property="og:url" content="$url">
+<meta property="og:description" content="$asof 기준 최근 365일간 $gu 아파트 매매 $total건의 중앙값은 ${city_price}입니다. 법정동별 거래와 면적별 가격을 비교하세요.">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../reader.css?v=2">
+<script type="application/ld+json">$crumbs</script>
+</head>
+<body>
+<header><a class="brand" href="https://hardids.github.io/"><img src="../icon.svg" width="31" height="31" alt="">서울아파트랩</a>
+<nav aria-label="서비스"><a href="$map_url">가격 지도</a><a href="../report.html">구별 분석</a><a href="../methods.html">자료와 검증</a></nav></header>
+<main class="district">
+<nav class="trail" aria-label="현재 위치"><a href="../">서울아파트랩</a> / <a href="../report.html">구별 분석</a> / <span aria-current="page">$gu 아파트 실거래가</span></nav>
+<h1>$gu 아파트 실거래가</h1>
+<p class="overline">$asof 기준 &nbsp; · &nbsp; 최근 365일 계약</p>
+<p class="lead">서울 $gu 아파트 $complexes개 단지에서 거래된 $total건의 매매가격 중앙값은 <strong>$city_price</strong>입니다. 거래가 가장 많았던 법정동은 $top_dong($dong_n건)입니다.</p>
+<div class="links"><a class="mapAction" href="$map_url">$gu 가격 지도 열기 →</a><a href="#neighborhoods">동별 비교</a><a href="#complexes">단지별 비교</a></div>
+<section>
+<h2>전용면적별 매매가격</h2>
+<p>가장 많이 거래된 면적 구간은 $popular($popular_n건)입니다. 구 전체 중앙값과 관심 있는 면적 구간의 중앙값을 함께 확인하세요.</p>
+<table>
+<caption>$base &nbsp; · &nbsp; 직거래 $direct건 포함</caption>
+<thead><tr><th scope="col">전용면적</th><th scope="col">거래 수(건)</th><th scope="col">중앙값(억 원)</th></tr></thead>
+<tbody>$area_rows</tbody></table>
+<p class="fine">계약이 5건 미만인 항목은 이 페이지의 표에서 가격을 ‘—’로 표시합니다. 해제 표시가 있는 거래는 모든 표에서 제외합니다.</p>
+</section>
+<section>
+<h2>최근 6개월 거래량과 가격 흐름</h2>
+<table><caption>이번 달을 제외한 6개월 · 계약일 기준</caption>
+<thead><tr><th scope="col">계약월</th><th scope="col">거래량</th><th scope="col">건수</th><th scope="col">중앙값(억 원)</th></tr></thead>
+<tbody>$series</tbody></table>
+<p class="fine">막대 길이는 거래가 가장 많았던 달을 기준으로 합니다. 최근 신고가 추가되면 건수와 가격이 달라질 수 있습니다.</p>
+<div class="finding">
+<h2>비슷한 집끼리 비교하면</h2>
+<p>$price_move</p>
+<p class="fine">$prior 계약과 $recent 계약을 비교했습니다. 신고 지연을 고려해 최근 30일을 빼고, 같은 단지·전용면적·층 구간의 지상층 중개거래를 묶었습니다. 거래된 집의 구성이 달라지면 위 월별 중앙값과 다른 흐름이 나올 수 있습니다.</p>
+<a href="../report.html#comparison">계산 예시와 한계</a>
+</div>
+</section>
+<section id="neighborhoods">
+<h2>$gu 동별 실거래가</h2>
+<table><caption>매매계약이 확인된 법정동 · 최근 365일 거래 건수 순</caption>
+<thead><tr><th scope="col">법정동</th><th scope="col">거래 수(건)</th><th scope="col">중앙값(억 원)</th></tr></thead>
+<tbody>$dong_rows</tbody></table>
+</section>
+<section id="complexes">
+<h2>거래가 많았던 아파트</h2>
+<p>법정동과 단지명을 함께 확인하세요. 같은 이름의 단지도 지번과 준공연도에 따라 나뉠 수 있습니다. 면적과 연식, 층이 섞여 있어 개별 매물의 시세와 차이가 날 수 있습니다.</p>
+<table class="buildings"><caption>최근 365일 거래 건수 순 · 최대 10개 단지</caption>
+<thead><tr><th scope="col">단지명</th><th scope="col">법정동</th><th scope="col">건수</th><th scope="col">중앙값<br>(억 원)</th></tr></thead>
+<tbody>$complex_rows</tbody></table>
+<a class="mapAction" href="$map_url">$gu 지도에서 단지 찾기 →</a>
+</section>
+<section>
+<h2>자료 출처와 기준</h2>
+<p>서울아파트랩은 <a href="https://land.seoul.go.kr/land/rtms/transactionInfo.do">서울부동산정보광장</a>의 신고 자료를 매일 확인해 집계합니다. 위 표는 $base 매매계약 기준입니다. 실거래와 예측을 비교하려면 지도에서 면적과 기간을 먼저 맞춰 주세요.</p>
+<div class="links"><a href="../report.html#districts">서울 25개 구 비교</a><a href="../methods.html">자료 처리와 검증 방법</a></div>
+</section>
+</main>
+<footer><a href="https://hardids.github.io/">서비스 소개</a><a href="../methods.html#contact">문의·오류 제보</a><a href="../privacy.html">개인정보처리방침</a></footer>
+</body>
+</html>
