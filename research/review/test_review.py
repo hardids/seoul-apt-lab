@@ -6,6 +6,7 @@ import unittest
 import numpy as np
 
 import audit
+import anchor
 
 
 class ReviewTests(unittest.TestCase):
@@ -61,6 +62,23 @@ class ReviewTests(unittest.TestCase):
     def test_zero_does_not_count_as_down(self):
         x = audit.directional([0,1,0], [False,True,True], [-1,1,1])
         self.assertEqual((x['down'],x['rebound'],x['all']),(0,1,1))
+
+    def test_known_anchors_are_aged_and_spaced(self):
+        for row in self.rows[-27:]:
+            t = row['t']
+            start,stop,left,right = anchor.periods(t)
+            self.assertLessEqual(audit.before(stop,1),audit.before(t,30))
+            self.assertEqual((left,right),(start+20000,stop+20000))
+            self.assertEqual(audit.compare.offset(start//100,3),stop//100)
+
+    def test_pressure_has_an_independent_formula(self):
+        with np.load(audit.fit.PANEL,allow_pickle=False) as panel:
+            for row in self.rows[-27:]:
+                x = panel['x'][panel['meta'][:,0]==row['t']][0].astype(float)
+                pressure = max(x[10]-2*np.log1p(x[9]/100),0)*max(0,1-np.exp(x[11]))
+                self.assertAlmostEqual(pressure,row['stress']['pressure'],places=6)
+                for v in row['stress']['absorbed']:
+                    self.assertTrue(abs(v)<1e-10 or abs(2*v-pressure)<1e-6)
 
     def test_avoid_double_counting(self):
         v = dict(x=[.1,0,0,0,0,-.25],stress=dict(pressure=.1,absorbed=[.05,0]))
