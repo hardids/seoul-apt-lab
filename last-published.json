@@ -2,7 +2,7 @@
   "first": 20251226,
   "last": 20261225,
   "latest": 20261224,
-  "updated": "2026-12-25T17:54:45+09:00",
+  "updated": "2026-12-25T21:57:50+09:00",
   "counts": {
     "종로구": 513,
     "중구": 806,
@@ -34,7 +34,7 @@
   "total": 63470,
   "historyFirst": 20230928,
   "older": 131398,
-  "run": "51758051732",
+  "run": "51788117868",
   "attempt": 1,
   "forward": {
     "first": 20261219,
@@ -1449,9 +1449,9 @@
       "recent": 57693,
       "older": 71876,
       "tabSamples": 2400,
-      "seconds": 389.68,
-      "lightSeconds": 79.51,
-      "tabSeconds": 302.94
+      "seconds": 387.07,
+      "lightSeconds": 80.19,
+      "tabSeconds": 299.63
     },
     "validation": {
       "days": 730,
@@ -1461,9 +1461,9 @@
       "recent": 59614,
       "older": 70428,
       "tabSamples": 2400,
-      "seconds": 73.54,
-      "lightSeconds": 14.02,
-      "tabSeconds": 52.51
+      "seconds": 74.27,
+      "lightSeconds": 12.86,
+      "tabSeconds": 54.24
     },
     "baseline": {
       "days": 365,
@@ -1473,9 +1473,9 @@
       "recent": 59614,
       "older": 0,
       "tabSamples": 800,
-      "seconds": 31.14,
-      "lightSeconds": 5.74,
-      "tabSeconds": 19.94,
+      "seconds": 33.29,
+      "lightSeconds": 7.44,
+      "tabSeconds": 20.4,
       "componentMAPE": {
         "lightGBM": 4.3014,
         "tabPFN": 4.5568,
