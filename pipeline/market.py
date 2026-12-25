@@ -3,6 +3,7 @@ import datetime as dt
 import gzip
 from io import BytesIO
 import json
+import math
 from pathlib import Path
 import re
 import time
@@ -18,6 +19,8 @@ ROOT=Path(__file__).resolve().parent.parent
 BOK='https://www.bok.or.kr'
 REB='https://www.reb.or.kr/r-one/portal/bbs/'
 SEOUL='https://land.seoul.go.kr/land/rent/getRentPriceExcel.do'
+MAX_OVERSIZED_RENTS = 10
+MAX_OVERSIZED_SHARE = .001
 
 
 def ymd(date):
@@ -32,6 +35,7 @@ def parse_rents(blob,gu,first,last):
         raise ValueError(f'{gu}: unexpected rent workbook')
     prev=None
     rows=[]
+    oversized=0
     for j in range(1,sheet.nrows):
         name,lot,area,dates,_,prices=map(lambda v:str(v).strip(),sheet.row_values(j)[:6])
         if name:
@@ -42,9 +46,18 @@ def parse_rents(blob,gu,first,last):
         for when,deposit in zip(dates.split(),prices.split(),strict=True):
             d=int('20'+when.replace('.',''))
             price=int(deposit.replace(',',''))
-            if not first<=d<=last or price<=0 or not 0<prev[4]<1500:
+            if not first<=d<=last or price<=0 or not math.isfinite(prev[4]) or prev[4]<=0:
                 raise ValueError(f'{gu}: invalid rent observation')
+            # Isolated oversized units have occurred in the Seoul export. Keep
+            # their identity through continuation rows, but never infer an area.
+            if prev[4]>=1500:
+                oversized+=1
+                continue
             rows.append([*prev,d,price])
+    if oversized:
+        print(gu,oversized,'jeonse contracts excluded for oversized area',flush=True)
+        if oversized>MAX_OVERSIZED_RENTS or oversized>MAX_OVERSIZED_SHARE*(len(rows)+oversized):
+            raise ValueError(f'{gu}: too many oversized rent observations')
     if (len(rows)<100 or len({r[5]//100 for r in rows})<12
             or min(r[5] for r in rows)>before(first,-31)):
         raise ValueError(f'{gu}: incomplete jeonse workbook')

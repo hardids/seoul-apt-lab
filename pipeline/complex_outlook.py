@@ -183,6 +183,11 @@ def build_complex(data, older, selection=None):
                               factors=factors, effects=effects)
         if selection:
             output[str(i)].update(candidates=candidates,market=market)
+            risk = selection.get('risk24')
+            if risk and risk['signal']:
+                from downside import pair
+                code = selection['periods']['24']['districts'][gu]['active']
+                output[str(i)]['correction24'] = pair(factors['24'],code,risk)
     summary = dict(model, complexes=len(output), trendThrough=before(asof,LAG),
                    matched=sum(v['pairs']>0 for v in output.values()),
                    twoYear=sum(v['years']==2 for v in output.values()))

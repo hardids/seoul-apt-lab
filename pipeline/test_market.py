@@ -5,7 +5,7 @@ from unittest.mock import Mock, call, patch
 import numpy as np
 import requests
 
-from market import SEOUL, fetch, release_calendar
+from market import SEOUL, fetch, parse_rents, release_calendar
 from signals import Signals, augment, earlier
 
 
@@ -27,6 +27,43 @@ class TestRentDownload(unittest.TestCase):
             fetch(session,SEOUL,{'sggCd':'11110'})
         self.assertEqual(session.get.call_count,5)
         self.assertEqual(sleep.call_count,4)
+
+
+class TestRentWorkbook(unittest.TestCase):
+    def parse(self,extra,count=200):
+        rows=[['단지','지번','전용면적','계약일','계약기간','보증금']]
+        rows.extend([['테스트[2000]','1','84.7',f'25.{m:02}.10 '*count,'','50,000 '*count]
+                     for m in range(1,13)])
+        rows.extend(extra)
+        sheet=Mock(nrows=len(rows))
+        sheet.row_values.side_effect=rows.__getitem__
+        reader=Mock()
+        reader.open_workbook.return_value.sheet_by_index.return_value=sheet
+        with patch.dict('sys.modules',{'xlrd':reader}):
+            return parse_rents(b'xls','중구',20250101,20261225)
+
+    @patch('builtins.print')
+    def test_only_oversized_contracts_and_their_continuations_are_removed(self,log):
+        rows=self.parse([['오류[2009]','1','77218.725','26.11.20','','84,000'],
+                         ['','','','26.11.21','','84,000'],
+                         ['오류2[2005]','2','2033.2','26.01.10','','60,000'],
+                         ['정상[2001]','3','59.8','26.11.22','','30,000']],count=250)
+        self.assertEqual(len(rows),3001)
+        self.assertEqual(rows[-1],['중구','정상','3',2001,59.8,20261122,30000])
+        log.assert_called_once_with('중구',3,'jeonse contracts excluded for oversized area',flush=True)
+
+    def test_other_errors_still_fail(self):
+        for area,day,price in [('0','26.01.10','1'),('nan','26.01.10','1'),('inf','26.01.10','1'),
+                               ('1500','24.01.10','1'),('2033.2','26.01.10','0'),
+                               ('2033.2','26.01.10 26.02.10','1')]:
+            with self.subTest(area=area,day=day,price=price),self.assertRaises(ValueError):
+                self.parse([['오류[2000]','1',area,day,'',price]])
+
+    @patch('builtins.print')
+    def test_rejects_high_share_or_high_count(self,log):
+        for count,n in [(200,3),(1000,11)]:
+            with self.subTest(count=count),self.assertRaisesRegex(ValueError,'too many oversized'):
+                self.parse([['오류[2000]','1','1500','26.01.10 '*n,'','50,000 '*n]],count)
 
 
 class TestMarket(unittest.TestCase):

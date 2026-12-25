@@ -246,5 +246,7 @@ def selections(data, older, macro, store=STORE):
         if m==24 and info and macro.get('regional'):
             apply_regional(result[key],macro['regional'],asof,features(info),anchor(info,m),
                            paths[0]-paths[1],CODES,MIN_GAIN,MIN_FORWARD)
-    return dict(version=VERSION,codes=list(CODES),signals=info,periods=result,
+    from downside import prepare
+    risk = prepare(meta,macro,info,rows,store) if 'indexHistory' in macro else None
+    return dict(version=VERSION,codes=list(CODES),signals=info,periods=result,risk24=risk,
                 minGain=MIN_GAIN,minHistory=list(MIN_HISTORY),minForward=list(MIN_FORWARD))

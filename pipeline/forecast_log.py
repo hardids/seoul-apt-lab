@@ -105,6 +105,16 @@ def snapshot(data, published, attempt):
                 if (type(factor) is not int or factor<=0 or len(terms)!=5
                         or any(type(t) is not int for t in terms) or factor!=ref+adjustment+sum(terms)):
                     raise ValueError('Inconsistent complex forecast adjustment')
+            risk = (detail.get('selection') or {}).get('risk24')
+            pair = values.get('correction24')
+            if risk and risk['signal']:
+                base = values['factors']['24']
+                if (not pair or pair['baselineFactor']!=base or type(pair['candidateFactor']) is not int
+                        or not 0<pair['candidateFactor']<=base or risk['signal']['asof']!=meta['last']
+                        or pair['applied'] is not (risk['enabled'] and pair['candidateFactor']!=base)):
+                    raise ValueError('Invalid 24-month price comparison')
+            elif pair is not None:
+                raise ValueError('Unexpected 24-month price comparison')
             saved.append([key,values])
         extra = dict(complexOutlook=dict(summary=detail,rows=sorted(saved)))
     return dict(version=VERSION,market=meta.get('market'),tabPFN=meta.get('tabPFN'),training=meta.get('training'),**extra,
