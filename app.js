@@ -126,7 +126,7 @@ function decSide(){
   html+=marketPanel(g||'서울',null,null);
   html+='<section class="block"><div class="between"><h2>거래 많은 단지</h2><button id="viewall" class="more">전체 보기'+icon('right')+'</button></div><p class="meta">최근 365일 전체 거래 건수 순</p><div class="rows">'+ids.slice(0,12).map(unitRow).join('')+'</div></section>'
  }else html+='<p class="empty">선택 조건에 맞는 추정가가 없습니다.</p><button class="primary" id="again">범위 필터 초기화</button></section>';
- $('side').innerHTML=html;
+ $('sideContent').innerHTML=html;
  if($('back'))$('back').onclick=()=>{if(unit){apt=null;render()}else district('')};
  if($('again'))$('again').onclick=()=>{resetRanges();render()};
  if($('districtCompare'))$('districtCompare').onclick=()=>districtCompare(unit?u[0]:g||'서울');
@@ -189,7 +189,7 @@ function realSide(){
   html+='<section class="block"><div class="between"><h2>'+(unit?'최근 거래 내역':'거래 많은 단지')+'</h2><button class="more" id="seeAll">전체 보기'+icon('right')+'</button></div>'+(unit?liveTable(local.slice(0,8)):listRows())+'</section>';
   html+='<section class="block"><h2>월별 실거래가 중앙값</h2><p class="meta">거래가 있는 달만 표시 · 최근 신고분은 변동 가능</p>'+bins.map(([m,n,p])=>'<div class="barline"><small>'+ym(m)+'</small><div><b style="width:'+100*p/top+'%"></b></div><strong>'+short(p)+'</strong><small>'+num(n)+'건</small></div>').join('')+'</section>'
  }
- $('side').innerHTML=html;
+ $('sideContent').innerHTML=html;
  if($('back'))$('back').onclick=()=>{if(unit){apt=null;render()}else district('')};
  if(unit)$('fav').onclick=()=>toggleFav(apt);
  if($('estimate'))$('estimate').onclick=()=>calculator(apt);
@@ -284,7 +284,7 @@ function renderSide(){
  let extra=unit?'<button id="fav" aria-label="관심 단지 전환" aria-pressed="'+fav.has(apt)+'" class="fav '+(fav.has(apt)?'saved':'')+'">'+icon('heart')+'</button>':'<span class="pill">'+(g?'서울특별시':new Set(local.map(r=>A[r[0]][0])).size+'개 자치구')+'</span>';
  let meta=(unit?esc(u[0]+' '+u[1]+' '+u[3]):'단지 '+num(ranked.length)+'곳')+' · 거래 '+num(local.length)+'건';
  let scope=$('period').value?H.filter(r=>(!g||A[r[0]][0]===g)&&(!unit||r[0]===apt)&&matchesTransaction(r)):local;
- $('side').innerHTML='<section class="block">'+back+'<div class="between"><h1>'+esc(title)+'</h1>'+extra+'</div><p class="meta">'+meta+'</p>'+
+ $('sideContent').innerHTML='<section class="block">'+back+'<div class="between"><h1>'+esc(title)+'</h1>'+extra+'</div><p class="meta">'+meta+'</p>'+
  (local.length?pricebox(local):'<p class="empty">선택한 조건에 맞는 거래가 없습니다.</p><button class="more" id="again">필터 초기화</button>')+
  (unit?'<button id="estimate" class="primary" '+(E[apt]?'':'disabled')+'>'+(E[apt]?'최신 가격 예측':'추정 자료 부족')+'</button>':'')+'</section>'+
  '<section class="block"><div class="between"><h2>월별 가격 추이</h2>'+dots+'</div>'+chart(scope)+($('period').value?'<p class="meta">추이 그래프는 전체 12개월 기준입니다.</p>':'')+'</section>'+
@@ -376,5 +376,8 @@ async function init(){
   if(d.updates)details();if(d.history!=null){clearFilters(+d.history);model=4;openApt(+d.history,true)}if(d.calc!=null)calculator(+d.calc)
  });
  mapEvents();render();initialView()
+ if(typeof startPanelAd==='function'){
+  try{startPanelAd()}catch(e){console.warn('Ad unavailable',e)}
+ }
 }
-init().catch(err=>{console.error(err);$('side').textContent='자료를 불러오지 못했습니다. 최신 Chrome 또는 Edge에서 열어 주세요.'});
+init().catch(err=>{console.error(err);$('sideContent').textContent='자료를 불러오지 못했습니다. 최신 Chrome 또는 Edge에서 열어 주세요.'});

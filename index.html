@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-7047311187553663">
+<link rel="stylesheet" href="sponsor.css?v=1">
 <link rel="icon" href="icon.svg"><title>서울아파트랩 · 서울 아파트 가격 지도</title>
 <link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css?v=14"><link rel="stylesheet" href="ranges.css?v=2"><link rel="stylesheet" href="outlook.css?v=3"><meta name="description" content="서울 아파트의 지하철역 거리, 준공연도, 세대수, 전용면적과 예산을 조정해 단지별 실거래가와 3개월·1년·2년 뒤 예측가를 지도에서 확인하세요."></head>
 <body>
@@ -38,7 +40,14 @@
 <button id="visibleList">이 지역 단지 보기</button>
 <div class="zoom"><button id="plus" title="확대" aria-label="확대"><i data-i="plus"></i></button><button id="minus" title="축소" aria-label="축소"><i data-i="minus"></i></button><button id="fit" title="지도 맞춤" aria-label="지도 맞춤"><i data-i="fit"></i></button></div>
 </section>
-<aside id="side"><p>거래 자료를 불러오는 중입니다.</p></aside>
+<aside id="side">
+ <div id="sideContent"><p>거래 자료를 불러오는 중입니다.</p></div>
+ <div id="panelSponsor" hidden>
+  <small>광고</small>
+  <ins class="adsbygoogle" data-ad-client="ca-pub-7047311187553663" data-ad-slot="4200741361"></ins>
+ </div>
+ <footer class="siteLinks"><a href="https://hardids.github.io/">서비스 소개</a><a href="privacy.html">개인정보처리방침</a></footer>
+</aside>
 </main>
 <dialog id="overlay"><div class="dh"><h2 id="dt"></h2><button id="close" aria-label="닫기"><i data-i="x"></i></button></div><div id="content"></div></dialog>
 <dialog id="rangeDialog" aria-labelledby="rangeTitle">
@@ -67,6 +76,6 @@
  </form>
 </dialog>
 <div id="message" role="status" hidden></div>
-<script src="leaflet.js"></script><script src="households.js?v=3"></script><script src="subway.js?v=1"></script><script src="unit-types.js?v=5"></script><script src="map.js?v=15"></script><script src="accuracy.js?v=6"></script><script src="market.js?v=11"></script><script src="outlook.js?v=5"></script><script src="ranges.js?v=3"></script><script src="app.js?v=19"></script>
+<script src="leaflet.js"></script><script src="households.js?v=3"></script><script src="subway.js?v=1"></script><script src="unit-types.js?v=5"></script><script src="map.js?v=15"></script><script src="accuracy.js?v=6"></script><script src="market.js?v=11"></script><script src="outlook.js?v=5"></script><script src="ranges.js?v=3"></script><script src="sponsor.js?v=1"></script><script src="app.js?v=20"></script>
 
 </body></html>

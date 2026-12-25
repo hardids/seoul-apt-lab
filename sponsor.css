@@ -1,0 +1,7 @@
+#sideContent>p{padding:25px clamp(22px,2.1vw,38px)}
+#panelSponsor{padding:26px 16px 18px;border-top:1px solid #e6ebf1;text-align:center;margin-top:20px}
+#panelSponsor[hidden]{display:none}
+#panelSponsor small{display:block;color:#637490;font-size:12px;line-height:18px;margin-bottom:9px}
+#panelSponsor ins{display:block;width:100%;max-width:728px;height:90px;margin:0 auto;background:transparent}
+.siteLinks{padding:24px 16px 32px;border-top:1px solid #ebeff5;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.siteLinks a{color:#526780;text-decoration:underline;text-underline-offset:4px;font-size:12px;line-height:20px}
