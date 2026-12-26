@@ -1,12 +1,10 @@
-#panelSponsor{padding:32px 16px 40px;border-top:1px solid #e6ebf1;text-align:center}
-#panelSponsor[hidden]{display:none}
-#panelSponsor small{display:block;color:#637490;font-size:12px;line-height:18px;margin-bottom:9px}
-#panelSponsor ins{display:block;width:100%;max-width:728px;height:90px;margin:0 auto;background:transparent}
 .siteLinks{padding:18px 16px 28px;border-top:1px solid #ebeff5;display:flex;justify-content:center;gap:0 18px;flex-wrap:wrap}
 .siteLinks a,.plainLink{display:inline-flex;align-items:center;min-height:42px;text-underline-offset:4px;font-size:14px;line-height:1.5;color:#144ed5}
 .siteLinks a{color:#435775;font-size:13px}
 .dailyReading{padding:26px clamp(20px,2vw,38px);border-top:1px solid #e3e8f1;line-height:1.7;word-break:keep-all}
 .dailyReading p,#loadStatus{color:#435775;font-size:15px;margin:10px 0}
+.dailyReading .marketShift{border-left:3px solid #245af3;padding-left:14px;margin:18px 0}
+.dailyReading .marketShift strong{color:#12243f}
 .dailyReading .readingDate{font-size:13px;color:#526780;margin-top:4px}
 .reportLink{display:flex;align-items:center;height:100%;font-size:16px;font-weight:640;color:#536078;text-decoration:none;white-space:nowrap}
 .reportLink:hover,.siteLinks a:hover{color:#144ed5;text-decoration:underline;text-underline-offset:4px}

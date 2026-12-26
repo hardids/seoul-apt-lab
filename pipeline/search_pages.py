@@ -43,7 +43,7 @@ def line(label, rows, extra=''):
             f'<td>{len(rows):,}</td><td>{display(rows)}</td></tr>')
 
 
-def profile(dest, gu, rows, apts, last, base, prior, recent, change_text, pair_count, price_text):
+def profile(dest, gu, rows, apts, last, base, prior, recent, change_text, pair_count, price_text, study):
     places, units, areas, months = (defaultdict(list) for _ in range(4))
     for row in rows:
         idx, date, area = row[:3]
@@ -77,7 +77,7 @@ def profile(dest, gu, rows, apts, last, base, prior, recent, change_text, pair_c
         popular=AREAS[popular], popular_n=f'{len(areas[popular]):,}',
         top_dong=escape(ranked[0]), dong_n=f'{len(places[ranked[0]]):,}',
         direct=f'{sum(row[6] for row in rows):,}',
-        series=series, prior=prior, recent=recent, price_move=price_move,
+        series=series, prior=prior, recent=recent, price_move=price_move, study=study,
         area_rows=''.join(line(label, areas[i]) for i, label in enumerate(AREAS)),
         dong_rows=''.join(line(dong, places[dong]) for dong in ranked), complex_rows=leaders)
     (dest / path).write_text(page, encoding='utf8')

@@ -25,10 +25,46 @@ class ReportTest(unittest.TestCase):
         data = compare(rows, 260530, 260828, 261125)
         self.assertEqual(data['count'], 10)
         self.assertEqual(data['volumes'], [15, 42])
+        self.assertEqual(data['directions'], (0, 0, 10))
+        self.assertEqual(data['covered'], [10, 40])
+        self.assertIsNone(data['example'])
         self.assertAlmostEqual(data['matched'], 10)
         self.assertAlmostEqual(data['unmatched'], 200)
         self.assertIsNone(compare(rows[1:], 260530, 260828, 261125)['matched'])
         self.assertIsNone(compare([], 260530, 260828, 261125)['unmatched'])
+
+    def test_directions_and_example_use_pairs_not_trade_weights(self):
+        rows = [sale(i, 260530, 100) for i in range(10)]
+        rows += [sale(i, 260828, 95 + i) for i in range(10)]
+        rows += [sale(1, 260601, 100), sale(1, 260827, 100)]
+        rows += [sale(1, 261001, 95), sale(1, 261102, 95)]
+        rows += [sale(8, 261125, 300)] * 50
+        rows += [sale(41, 261125, 200), sale(2, 260601, 150, direct=1)]
+        result = compare(rows, 260530, 260828, 261125)
+        self.assertEqual(result['directions'], (5, 1, 4))
+        self.assertEqual(result['covered'], [12, 62])
+        self.assertEqual(result['volumes'], [12, 63])
+        self.assertEqual(result['example'], ((1, 84.95, 0), (100, 95), (3, 3)))
+
+    def test_complete_report_has_one_placement_below_static_analysis(self):
+        from search_pages import SEOUL, path_for
+        rows = [sale(i, day, 10000) for i in range(25)
+                for day in (260530, 260601, 260827, 260828, 261001, 261125)]
+        meta = dict(first=20251226, last=20261225, latest=20261125, total=len(rows),
+                    complexes=25, counts=dict.fromkeys(SEOUL, 6), forward=dict(n=0, direct=0, unmatched=0))
+        data = dict(meta=meta, live=rows, apts=[[g, '테스트동', 'A&B <단지>'] for g in SEOUL])
+        with TemporaryDirectory() as folder:
+            out = Path(folder)
+            (out/'index.html').write_text(MARKER, encoding='utf8')
+            publish(data, out)
+            page = (out/'report.html').read_text(encoding='utf8')
+            self.assertIn('보합 <b>25개</b>', page)
+            self.assertIn('A&amp;B &lt;단지&gt;', page)
+            self.assertEqual(page.count('data-ad-slot='), 1)
+            self.assertLess(page.index('id="breadth"'), page.index('id="reportSponsor"'))
+            self.assertLess(page.index('id="validation"'), page.index('id="reportSponsor"'))
+            for item in ['index.html'] + [path_for(g) for g in SEOUL]:
+                self.assertNotIn('adsbygoogle', (out/item).read_text(encoding='utf8'))
 
     def test_reader_matches_public_bundle_without_scripting(self):
         self.assertEqual(price(100000), '10억원')

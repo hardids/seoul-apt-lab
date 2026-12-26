@@ -10,7 +10,9 @@ const script=fs.readFileSync(path.join(__dirname,'../sponsor.js'),'utf8');
 function fixture(options={}){
  const scripts=[];
  const box={clientWidth:350,dataset:{adClient:'example'},getAttribute(){return this.state}};
- const panel={dataset:{},hidden:true,querySelector:()=>box};
+ const panel={dataset:{},hidden:true,querySelector:()=>box,isConnected:true,
+  getBoundingClientRect:()=>({top:options.top??200,bottom:310})};
+ const story={getClientRects:()=>options.invisible?[]:[1]};
  let observe,mutate,change;
  class Observer{
   constructor(fn){observe=fn}
@@ -24,19 +26,20 @@ function fixture(options={}){
   disconnect(){}
  }
  const document={
-  visibilityState:'visible',getElementById:()=>panel,createElement:()=>({}),
+  visibilityState:'visible',getElementById:()=>options.missing?null:story,
+  querySelector:()=>panel,querySelectorAll:()=>Array(options.rows??25),createElement:()=>({}),
   head:{appendChild:tag=>scripts.push(tag)},
   addEventListener(_,fn){change=fn}, removeEventListener(){change=undefined}
  };
  const context={
-  location:{origin:'https://hardids.github.io',pathname:'/seoul-apt-lab/',...options.location},
+  location:{origin:'https://hardids.github.io',pathname:'/seoul-apt-lab/report.html',...options.location},
   document, navigator:{globalPrivacyControl:options.gpc},
   IntersectionObserver:Observer, MutationObserver:Monitor
  };
- context.window=context;
+ context.window=context;context.innerHeight=800;
+ context.top=options.frame?{}:context;context.self=context;
  vm.runInNewContext(script,context);
- const update=context.startPanelAd(options.active!==false);
- return {document,scripts,box,panel,update,again:context.startPanelAd,
+ return {document,scripts,box,panel,again:()=>vm.runInNewContext(script,context),
   seen(isIntersecting=true){observe?.([{isIntersecting}])},
   resume(){change?.()},
   status(v){box.state=v;mutate()},
@@ -44,8 +47,16 @@ function fixture(options={}){
  }
 }
 
-test('no script on other paths, previews, empty results or a GPC opt-out',()=>{
- for(const opts of [{location:{origin:'http://localhost'}},{location:{pathname:'/other/'}},{active:false},{gpc:true}]){
+test('no ad unit or script in map, filter, informational and district pages',()=>{
+ for(const file of ['index.html','app.js','methods.html','privacy.html','pipeline/district.html']){
+  const code=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  assert.doesNotMatch(code,/googlesyndication|data-ad-slot|adsbygoogle|sponsor\.js|startPanelAd/);
+ }
+});
+
+test('reject previews, map, incomplete reports, frames, queries or GPC',()=>{
+ for(const opts of [{location:{origin:'http://localhost'}},{location:{pathname:'/seoul-apt-lab/'}},
+   {location:{search:'?gu=test'}},{missing:true},{rows:24},{frame:true},{invisible:true},{gpc:true}]){
   const f=fixture(opts);
   f.seen();
   assert.equal(f.scripts.length,0);
@@ -53,7 +64,8 @@ test('no script on other paths, previews, empty results or a GPC opt-out',()=>{
  }
 });
 
-test('wait for visibility, space and results, including during async load',()=>{
+test('wait for space, viewport and visibility before and during asynchronous load',()=>{
+ const offscreen=fixture({top:1100});offscreen.seen();assert.equal(offscreen.scripts.length,0);
  const f=fixture();
  f.seen(false);
  f.box.clientWidth=200;f.seen();
@@ -61,13 +73,13 @@ test('wait for visibility, space and results, including during async load',()=>{
  assert.equal(f.scripts.length,0);
  f.document.visibilityState='visible';f.resume();f.seen();f.seen();
  assert.equal(f.scripts.length,1);
- f.update(false);f.scripts[0].onload();f.seen();
+ f.document.visibilityState='hidden';f.scripts[0].onload();f.seen();
  assert.equal(f.count(),0);
  assert.equal(f.panel.hidden,true);
- f.update(true);f.seen();
+ f.document.visibilityState='visible';f.resume();f.seen();
  assert.equal(f.count(),1);
  f.status('filled');
- f.again(true);f.update(false);f.update(true);f.seen();
+ f.again();f.resume();f.seen();
  assert.equal(f.panel.hidden,false);
  assert.equal(f.scripts.length,1);
  assert.equal(f.count(),1)
@@ -79,7 +91,7 @@ test('collapse unfilled slots or blocked scripts, without retries',()=>{
   f.seen();
   if(failed)f.scripts[0].onerror();
   else{f.scripts[0].onload();f.seen();f.status('unfilled')}
-  f.update(true);f.seen();
+  f.again();f.seen();
   assert.equal(f.panel.hidden,true);
   assert.equal(f.scripts.length,1);
   assert.equal(f.count(),failed?0:1)

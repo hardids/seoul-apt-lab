@@ -12,22 +12,24 @@
 <meta name="description" content="$asof 기준 서울 아파트 실거래 $total건을 분석했습니다. 구별 거래 건수와 가격 중앙값, 같은 단지·전용면적·층 구간의 90일간 가격 변화를 비교하세요.">
 <link rel="canonical" href="https://hardids.github.io/seoul-apt-lab/report.html">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="reader.css?v=2">
+<link rel="stylesheet" href="reader.css?v=3">
 </head>
 <body>
 <header><a class="brand" href="https://hardids.github.io/"><img src="icon.svg" width="31" height="31" alt="">서울아파트랩</a>
 <nav aria-label="서비스"><a href="./">가격 지도</a><a aria-current="page" href="report.html">구별 분석</a><a href="methods.html">자료와 검증</a></nav></header>
 <main>
 <p class="overline">서울아파트랩 실거래 분석 &nbsp; / &nbsp; $asof 기준</p>
-<h1>서울 아파트, 같은 조건에서<br>가격은 얼마나 달라졌을까?</h1>
+<h1>서울 아파트, 같은 조건에서<br> 가격은 얼마나 달라졌을까?</h1>
 <p class="lead">최근 365일 동안 서울 $complexes개 단지에서 체결된 매매계약 중 $total건을 확인했습니다. 거래가격 중앙값은 <strong>$city_price</strong>입니다. 매달 거래되는 집이 달라지는 영향을 줄이기 위해 같은 단지 안에서 면적과 층 구간을 맞춰 가격 변화를 따로 계산했습니다.</p>
+<div class="links"><a href="#districts">25개 구 비교표</a><a href="#comparison">계산 방법</a><a href="#validation">예측 성과</a></div>
 <div class="finding">
-<h2>같은 조건의 두 기간 비교</h2>
+<h2>같은 단지·전용면적·층 구간의 가격 변화</h2>
 <p>$summary</p>
 <dl><dt>앞 90일</dt><dd>$prior <b>$older건</b></dd>
 <dt>뒤 90일</dt><dd>$recent <b>$newer건</b></dd></dl>
 <p class="fine">두 기간의 건수는 각각의 지상층 중개거래 전체입니다. 신고가 덜 들어온 최근 30일은 기간 비교에서 뺐습니다. 이 수치로 오늘의 시세나 향후 상승·하락을 판단하기는 어렵습니다.</p>
 </div>
+$breadth
 <section id="districts">
 <h2>우리 구의 거래와 가격 변화</h2>
 <p>구 이름을 누르면 동별·전용면적별 실거래가를 볼 수 있습니다. 지도에서 단지를 찾으려면 오른쪽 ‘지도’를 누르세요. <strong>거래 수와 중앙값</strong>은 $base 계약분으로 직거래를 포함합니다. <strong>공통 조건 수와 변동률</strong>은 위 두 기간의 지상층 중개거래만 사용합니다.</p>
@@ -52,6 +54,7 @@ $district_rows
 <p>계약일보다 앞서 공개한 가장 최근 기록에서 단지와 면적, 층 구간을 맞췄습니다. 비교한 거래 중 직거래는 $direct건입니다. 사전 기록은 있으나 해당 조건의 추정가를 찾지 못한 $excluded건은 오차 계산에서 제외했습니다.</p>
 <p>신고가 더 들어오면 표본과 오차가 바뀝니다. 여기서 비교한 값은 계약 전의 현재가 추정치입니다. <a href="methods.html#horizon">1년·2년 뒤 전망과 검증의 한계</a>도 함께 확인하세요.</p>
 </section>
+$sponsor
 <section>
 <h2>집계 시점과 원자료</h2>
 <p>서울아파트랩이 <a href="https://land.seoul.go.kr/land/rtms/transactionInfo.do">서울부동산정보광장</a>의 서울 아파트 매매 자료에서 해제 표시가 있는 계약을 제외하고 직접 집계합니다. 가장 최근에 확인된 계약일은 $latest입니다. 이 페이지와 지도는 같은 배포 자료를 사용합니다.</p>
