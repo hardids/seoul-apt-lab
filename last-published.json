@@ -2,7 +2,7 @@
   "first": 20251227,
   "last": 20261226,
   "latest": 20261224,
-  "updated": "2026-12-26T07:25:40+09:00",
+  "updated": "2026-12-26T10:21:14+09:00",
   "counts": {
     "종로구": 510,
     "중구": 802,
@@ -34,12 +34,12 @@
   "total": 63255,
   "historyFirst": 20230929,
   "older": 131578,
-  "run": "51856669899",
+  "run": "51876291978",
   "attempt": 1,
   "forward": {
     "first": 20261219,
-    "last": 20261225,
-    "days": 6,
+    "last": 20261226,
+    "days": 7,
     "matchedComplexes": 36,
     "eligible": 98,
     "unmatched": 60,
@@ -61,10 +61,10 @@
   ],
   "score": [
     3661,
-    3010,
-    5239
+    3009,
+    5240
   ],
-  "mape": 4.3176,
+  "mape": 4.318,
   "eligibleRecent": 59275,
   "market": {
     "rateMonth": 202610,
@@ -1435,10 +1435,10 @@
   },
   "componentMAPE": {
     "lightGBM": 4.3032,
-    "tabPFN": 4.5908,
-    "blend": 4.3176,
-    "uniform": 4.3176,
-    "previous": 4.4642
+    "tabPFN": 4.593,
+    "blend": 4.318,
+    "uniform": 4.318,
+    "previous": 4.4647
   },
   "training": {
     "serving": {
@@ -1449,9 +1449,9 @@
       "recent": 57491,
       "older": 71972,
       "tabSamples": 2400,
-      "seconds": 231.65,
-      "lightSeconds": 63.95,
-      "tabSeconds": 162.19
+      "seconds": 119.69,
+      "lightSeconds": 56.42,
+      "tabSeconds": 58.28
     },
     "validation": {
       "days": 730,
@@ -1461,9 +1461,9 @@
       "recent": 59671,
       "older": 70453,
       "tabSamples": 2400,
-      "seconds": 44.23,
-      "lightSeconds": 10.33,
-      "tabSeconds": 28.53
+      "seconds": 24.08,
+      "lightSeconds": 9.13,
+      "tabSeconds": 10.08
     },
     "baseline": {
       "days": 365,
@@ -1473,13 +1473,13 @@
       "recent": 59671,
       "older": 0,
       "tabSamples": 800,
-      "seconds": 20.58,
-      "lightSeconds": 4.96,
-      "tabSeconds": 11.59,
+      "seconds": 15.36,
+      "lightSeconds": 4.45,
+      "tabSeconds": 7.32,
       "componentMAPE": {
         "lightGBM": 4.2806,
-        "tabPFN": 4.5702,
-        "blend": 4.2865
+        "tabPFN": 4.5678,
+        "blend": 4.2858
       }
     },
     "historyDays": 1185,
@@ -4786,7 +4786,7 @@
             "superseded": 0,
             "eligible": 0,
             "skipped": 0,
-            "waiting": 6,
+            "waiting": 7,
             "quarters": 0,
             "pairedQuarters": 0,
             "pairedInAllRecent8": false,
@@ -4811,7 +4811,7 @@
             "superseded": 0,
             "eligible": 0,
             "skipped": 0,
-            "waiting": 6,
+            "waiting": 7,
             "quarters": 0,
             "pairedQuarters": 0,
             "pairedInAllRecent8": false,
