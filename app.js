@@ -336,10 +336,22 @@ function info(){
  modal('자료 안내',outlookHelp()+typeHelp()+'<h3>가까운 지하철역과 역세권</h3><div class="hhSource">'+subwayGuide()+'</div>'+guide()+ '<h3>과거 예측 연구 자료</h3><p><a target="_blank" rel="noopener" href="https://land.seoul.go.kr/land/rtms/transactionInfo.do">서울부동산정보광장</a>의 서울 아파트 매매 자료를 활용했습니다. 2025년 11월~2026년 10월 계약 중 해제 표시를 제외한 65,383건입니다. 중개거래와 직거래를 포함합니다. 단지는 법정동·지번·건물명·건축연도로 구분합니다.</p><h3>지도 읽는 법</h3><p>실거래가는 최근 365일, 과거 예측은 기존 연구 기간에 해당합니다. 두 화면의 숫자는 선택한 기간과 조건에 맞는 거래별 가격의 중앙값입니다. 구를 누르면 단지 지도로 확대됩니다. 예산은 화면에 선택한 시점의 가격에 적용됩니다. 면적은 전용면적입니다. 필터의 막대는 다른 조건을 충족한 구간별 단지 수입니다. 같은 단지가 여러 구간에 포함될 수 있습니다. 연차는 자료 기준 연도에서 준공연도를 뺀 값입니다. 세대수 조건을 걸면 개별 세대수를 확인할 수 없는 단지는 제외됩니다. 월별 그래프에는 거래 구성 변화도 반영됩니다.</p><h3>예측값의 기준</h3><p>과거 예측가는 기존 연구의 TabPFN Fast 회귀 결과입니다. 매달 직전 12개월로 다음 달 거래를 사후 검증했습니다. 법정동·전용면적·층·건축연도·계약월을 사용했으며, 당시 신고 시점까지는 복원하지 못했습니다. 최신 가격은 별도 실험 모델로 추정합니다. 실제 매물이나 거래 보장 가격을 의미하지 않습니다.</p><h3>저장과 출처</h3><p>관심 단지는 현재 브라우저에 저장됩니다. 매일 오전 7시 17분(한국시간) 수집을 시작합니다. 수집 또는 배포가 지연되면 직전 자료를 표시합니다. 자치구 경계는 <a href="https://github.com/southkorea/seoul-maps" target="_blank" rel="noopener">southkorea/seoul-maps</a>의 2015년 JUSO 자료를 단순화해 사용했습니다. 글꼴은 Pretendard입니다.</p>')
 }
 function reset(){clearFilters();districtMode=false;horizon=0;model=4;render();overview()}
+async function unpack(resp){
+ if(!resp.ok)throw Error('데이터 로딩 실패');
+ return new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json()
+}
+async function previewSales(link){
+ const data=await unpack(await fetch(link.href,{priority:'high'}));
+ if(data.release===link.dataset.release)showEarlyLayer(data)
+}
 async function init(){
- $('loadStatus').textContent='지도용 거래 자료를 불러오는 중입니다.';
- const resp=await fetch('prices.bin?v=19',{cache:'no-cache'});if(!resp.ok)throw Error('데이터 로딩 실패');
- D=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json();
+ const link=$('mapStart');
+ bootMap();
+ const preview=link&&previewSales(link).catch(()=>{}); // Optional, including on older static previews.
+ try{
+  const resp=link?await fetch('prices.bin?v='+link.dataset.release,{priority:'low'}):await fetch('prices.bin?v=19',{cache:'no-cache'});
+  D=await unpack(resp);
+ }catch(err){await preview;throw err}
  A=D.apts;H=D.hist;E=D.est;histGroups=by(H,r=>r[0]);liveGroups=by(D.live,r=>r[0]);groups=liveGroups;
  order=A.map((_,id)=>id).sort((a,b)=>(liveGroups.get(b)?.length||0)-(liveGroups.get(a)?.length||0));
  try{
@@ -382,16 +394,14 @@ async function init(){
   if(d.unit!=null)openApt(+d.unit);
   if(d.updates)details();if(d.history!=null){clearFilters(+d.history);model=4;openApt(+d.history,true)}if(d.calc!=null)calculator(+d.calc)
  });
- document.body.classList.remove('mapPending');
- mapEvents();
- const requested=new URLSearchParams(location.search).get('gu');
- if(gus.includes(requested))district(requested);
- else{render();initialView()}
+ finishMap()
 }
 init().catch(err=>{
  console.error(err);
- document.body.classList.add('mapPending');
- $('sideContent').innerHTML='<section class="block"><h1>지도를 불러오지 못했습니다</h1>'+
+ const partial=!!(map&&earlyLayer&&mapStarting);
+ if(!partial)document.body.classList.add('mapPending');
+ if(partial)$('mapProgress').innerHTML='상세 자료 연결 실패 · <a href="">다시 시도</a>';
+ $('sideContent').innerHTML='<section class="block"><h1>'+(partial?'실거래가 요약만 표시합니다':'지도를 불러오지 못했습니다')+'</h1>'+
   '<p class="meta">연결을 확인하고 최신 브라우저에서 다시 시도해 주세요. 아래 요약과 구별 분석은 계속 이용할 수 있습니다.</p>'+
   '<a class="plainLink" href="./">지도 다시 열기</a> · <a class="plainLink" href="report.html">구별 실거래 분석 읽기</a></section>'
 });

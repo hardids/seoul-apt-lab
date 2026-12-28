@@ -15,6 +15,13 @@
 .mapPending .reportLink{min-height:42px}
 .mapPending nav:before{content:'서울아파트랩';font-size:19px;font-weight:800}
 .mapPending .meta{line-height:1.65;white-space:normal}
+body.mapPending,body.mapStarting,.mapStarting #street,.mapStarting #street .leaflet-control-attribution{font-family:system-ui,"Malgun Gothic",sans-serif}
+.mapStarting [inert]{opacity:.58}
+.mapStarting #visibleList,.mapStarting #status{display:none}
+#mapProgress:not([hidden]){position:absolute;z-index:2;left:50%;bottom:25px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:9px 15px;background:#172a48;color:white;border-radius:24px;box-shadow:var(--shadow);font-size:13px;font-weight:600;white-space:nowrap}
+#mapProgress:before{content:"";width:7px;height:7px;border-radius:50%;background:#54dfb6}
+#mapProgress a{color:inherit}
+@media(max-width:470px){#mapProgress:not([hidden]){left:12px;transform:none;font-size:12px}}
 @media(min-width:921px) and (max-width:1100px){body header{gap:18px}body nav{gap:16px}body nav button,.reportLink{font-size:14px}body #extras{gap:12px}}
 @media(max-width:920px){.reportLink{font-size:15px}}
 @media(max-width:560px){body header nav{gap:5px;justify-content:space-between}body header nav button,.reportLink{font-size:clamp(11px,3.25vw,15px);white-space:nowrap}}

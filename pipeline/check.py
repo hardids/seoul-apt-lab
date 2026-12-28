@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 from collections import Counter
 from build import read_gzip, ROOT, VERSION
+from map_preview import compact
 from district_selection import load_plan
 from auto_selection import select_defaults
 from forecast_log import evaluate
@@ -18,6 +19,7 @@ from training import FIT_DAYS,RECENT_DAYS,OLDER_WEIGHT,HISTORY_DAYS,HOLDOUT_OFFS
 
 out = ROOT / '_site'
 data = read_gzip(out/'prices.bin')
+assert read_gzip(out/'map-start.bin') == compact(data)
 meta = json.loads((out/'status.json').read_text(encoding='utf8'))
 a, live, est = data['apts'], data['live'], data['est']
 assert meta == data['meta']

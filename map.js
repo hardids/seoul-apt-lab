@@ -1,5 +1,61 @@
 'use strict';
 let map,pins,outline,tiles,visible=[],chosen=new Map,values=new Map,city={},redrawId=0;
+let mapStarting=false,earlyLayer=null,earlyGu='',earlyPick=null;
+function bootMap(){
+ mapStarting=true;
+ const requested=new URLSearchParams(location.search).get('gu');
+ earlyGu=gus.includes(requested)?requested:'';
+ if(earlyGu)$('gu').innerHTML=opt(earlyGu,earlyGu);
+ document.body.classList.replace('mapPending','mapStarting');
+ document.querySelectorAll('header button,.tools,#modes').forEach(el=>el.inert=true);
+ $('mapProgress').hidden=false;
+ mapEvents();
+ if(!earlyGu)initialView();
+ else $('plus').disabled=$('minus').disabled=true;
+}
+function showEarlyLayer(data){
+ if(!mapStarting||!data.rows.length)return;
+ earlyLayer=data;
+ if(earlyGu&&data.centers[earlyGu])map.setView(data.centers[earlyGu],13.75,{animate:false});
+ $('plus').disabled=$('minus').disabled=false;
+ $('mapProgress').textContent='실거래가 · 상세 자료 준비 중';
+ $('loadStatus').textContent='가격표를 누르면 최근 365일 거래 요약을 볼 수 있습니다.';
+ paint();
+}
+function paintEarly(){
+ if(!earlyLayer)return;
+ const bounds=map.getBounds(),rows=earlyLayer.rows.filter(r=>(!earlyGu||r[4]===earlyGu)&&bounds.contains(r[1]));
+ pins.clearLayers();
+ for(const {id:r} of clusterPoints(rows,r=>r[1])){
+  const [id,pt,price,count,gu,dong,name]=r;
+  const label=esc(name)+' · 실거래가 중앙값 '+money(price)+'원 · '+num(count)+'건';
+  pin(pt,'<div class="flag"><button class="aprice" data-early="'+id+'" title="'+label+'" aria-label="'+label+'"><b>'+short(price)+'</b><span>'+esc(name)+'</span></button></div>','actual',0);
+ }
+}
+function selectEarly(id){
+ const r=earlyLayer?.rows.find(row=>row[0]===id);
+ if(!r)return;
+ map.closePopup();earlyPick=id;
+ const [,pt,price,count,gu,dong,name]=r;
+ L.popup({autoPan:false,closeButton:true}).setLatLng(pt)
+  .setContent('<b>'+esc(name)+'</b><br>'+esc(gu+' '+dong)+' · 최근 365일 '+num(count)+'건<br>실거래가 중앙값 '+money(price)+'원')
+  .on('remove',()=>{if(earlyPick===id)earlyPick=null}).openOn(map);
+}
+function finishMap(){
+ for(const f of D.districts.features)city[f.properties.SIG_KOR_NM]=f;
+ const pick=earlyLayer?.release===D.meta.run+'-'+D.meta.attempt?earlyPick:null;
+ map.closePopup();
+ if(earlyGu)$('gu').value=earlyGu;
+ if(pick!=null&&liveGroups.has(pick))apt=pick;
+ if(map.getZoom()==null){if(earlyGu)focusArea(earlyGu);else initialView()}
+ mapStarting=false;
+ $('plus').disabled=$('minus').disabled=false;
+ render();
+ earlyLayer=null;
+ $('mapProgress').hidden=true;
+ document.body.classList.remove('mapStarting');
+ document.querySelectorAll('header button,.tools,#modes').forEach(el=>el.inert=false);
+}
 const modeName=()=>model===6?(trialMode()?'구별 후보':currentHorizon()?horizonLabel(currentHorizon())+' 예측가':'현재 추정가'):model===5?'과거 예측가':'실거래가';
 function mapEvents(){
  map=L.map('street',{zoomControl:false,attributionControl:false,zoomSnap:.25,zoomDelta:1,minZoom:9.5,maxZoom:19,zoomAnimation:false,markerZoomAnimation:false,maxBounds:[[37.235,126.54],[37.89,127.44]],maxBoundsViscosity:1});
@@ -7,12 +63,15 @@ function mapEvents(){
  tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
  let ok=0;tiles.on('tileload',()=>ok++).on('load',()=>{if(!ok)toast('배경지도를 불러오지 못했습니다. 인터넷 연결을 확인하세요.')});
  outline=L.layerGroup().addTo(map);pins=L.layerGroup().addTo(map);
- for(let f of D.districts.features)city[f.properties.SIG_KOR_NM]=f;
  map.on('moveend resize',()=>{cancelAnimationFrame(redrawId);redrawId=requestAnimationFrame(paint)});
- $('plus').onclick=()=>map.zoomIn();$('minus').onclick=()=>map.zoomOut();$('fit').onclick=()=>{apt=null;$('gu').value='';render();overview()};
+ $('plus').onclick=()=>map.zoomIn();$('minus').onclick=()=>map.zoomOut();$('fit').onclick=()=>{
+  if(mapStarting){earlyGu='';$('plus').disabled=$('minus').disabled=false;map.closePopup();$('gu').innerHTML=opt('','서울 전체');overview();return}
+  apt=null;$('gu').value='';render();overview()
+ };
  $('fit').title='서울 전체 보기';
  $('visibleList').onclick=()=>showUnits(visible,'지도 안의 단지');
- $('street').addEventListener('click',e=>{let b=e.target.closest('[data-pin],[data-pack],[data-city]');if(!b)return;
+ $('street').addEventListener('click',e=>{let b=e.target.closest('[data-pin],[data-pack],[data-city],[data-early]');if(!b)return;
+ if(mapStarting){if(b.dataset.early!=null)selectEarly(+b.dataset.early);return}
  if(b.dataset.pin!=null)openApt(+b.dataset.pin,false,true);
  if(b.dataset.pack)showUnits(b.dataset.pack.split(',').map(Number),'가까운 단지');
  if(b.dataset.city)district(b.dataset.city)
@@ -69,6 +128,7 @@ function pin(pt,html,cls,z){
 }
 function paint(){
  if(!map||map.getZoom()==null)return;
+ if(mapStarting){paintEarly();return}
  pins.clearLayers();outline.clearLayers();
  let wide=map.getZoom()<12.5,bounds=map.getBounds(),gu=$('gu').value;
  // A longer station link may need a slightly wider view on phones.
@@ -92,16 +152,8 @@ function paint(){
   return
  }
  if(gu)L.geoJSON(city[gu],{interactive:false,style:{color:'#3d6ae0',weight:2,dashArray:'6 8',fillOpacity:0}}).addTo(outline);
- let points=[],narrow=map.getSize().x<570;
- const w=narrow?91:111,h=narrow?63:70;
  let sorted=visible.slice().sort((i,j)=>(i===apt?-1:j===apt?1:0));
- for(let id of sorted){
-  let p=map.latLngToContainerPoint(D.coords[id]);
-  let coll=points.find(q=>Math.abs(q.p.x-p.x)<w&&Math.abs(q.p.y-p.y)<h);
-  if(coll){coll.ids.push(id);continue}
-  points.push({id,p,ids:[id]})
- }
- for(let {id,ids} of points){
+ for(let {id,ids} of clusterPoints(sorted,id=>D.coords[id])){
   let name=esc(A[id][2]),v=short(values.get(id)),more=ids.length-1;
   let extra=more?'<button class="pack" data-pack="'+ids.join(',')+'" title="주변 단지 '+more+'곳 더 보기" aria-label="주변 단지 '+more+'곳 더 보기">+'+more+'</button>':'';
   let label=model===6?esc(unitText(id,chosen.get(id)[0],true))+' · '+bands[chosen.get(id)[1]]:'거래 중앙값';
@@ -110,6 +162,16 @@ function paint(){
  }
  if(apt!==null&&visible.includes(apt))paintStation(apt,bounds);
  if(!visible.length)$('status').textContent='표시할 단지가 없습니다. 위치나 필터를 변경하세요.'
+}
+function clusterPoints(items,coords){
+ const points=[],narrow=map.getSize().x<570,w=narrow?91:111,h=narrow?63:70;
+ for(const id of items){
+  const p=map.latLngToContainerPoint(coords(id));
+  const coll=points.find(q=>Math.abs(q.p.x-p.x)<w&&Math.abs(q.p.y-p.y)<h);
+  if(coll)coll.ids.push(id);
+  else points.push({id,p,ids:[id]})
+ }
+ return points
 }
 function showUnits(ids,title){
  const summary=rangeSummary();

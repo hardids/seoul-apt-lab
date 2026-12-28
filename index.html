@@ -2,7 +2,9 @@
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-7047311187553663">
 <link rel="canonical" href="https://hardids.github.io/seoul-apt-lab/">
-<link rel="stylesheet" href="sponsor.css?v=3">
+<!-- map-start -->
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="sponsor.css?v=4">
 <link rel="icon" href="icon.svg"><title>서울아파트랩 | 서울 아파트 실거래가 지도와 단지별 가격 예측</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="서울아파트랩">
@@ -19,14 +21,14 @@
 <section class="tools">
 <div id="finder"><i data-i="search"></i><input id="query" placeholder="단지명, 자치구, 동 검색" autocomplete="off" aria-label="단지 및 지역 검색"><button id="clear" aria-label="검색 취소" hidden><i data-i="x"></i></button><div id="matches" hidden></div></div>
 <div class="filters">
-<label><i data-i="pin"></i><select id="gu" aria-label="자치구 선택"></select></label>
+<label><i data-i="pin"></i><select id="gu" aria-label="자치구 선택"><option value="">서울 전체</option></select></label>
 <button class="rangeTrigger" id="area" aria-haspopup="dialog"><span>전용면적</span></button>
 <button class="rangeTrigger" id="budget" aria-haspopup="dialog"><span>예산</span></button>
 <button class="rangeTrigger" id="households" aria-haspopup="dialog"><span>세대수</span></button>
 <button class="rangeTrigger" id="year" aria-haspopup="dialog"><span>준공연도</span></button>
 <button class="rangeTrigger" id="subway" aria-haspopup="dialog"><span>역세권</span></button>
 <button id="reset" title="필터 초기화" aria-label="필터 초기화"><i data-i="reset"></i></button>
-<label class="date"><i data-i="calendar"></i><select id="period" aria-label="가격 기준 기간"></select></label></div>
+<label class="date"><i data-i="calendar"></i><select id="period" aria-label="가격 기준 기간"><option value="">최근 365일</option></select></label></div>
 </section>
 <main>
 <section class="map" aria-label="서울 아파트 단지별 가격 지도">
@@ -44,6 +46,7 @@
 <div id="street" aria-label="단지 가격을 누르면 상세 정보를 볼 수 있습니다"></div>
 <div id="status" aria-live="polite"></div>
 <button id="visibleList">이 지역 단지 보기</button>
+<div id="mapProgress" role="status" hidden>실거래가 표시 중</div>
 <div class="zoom"><button id="plus" title="확대" aria-label="확대"><i data-i="plus"></i></button><button id="minus" title="축소" aria-label="축소"><i data-i="minus"></i></button><button id="fit" title="지도 맞춤" aria-label="지도 맞춤"><i data-i="fit"></i></button></div>
 </section>
 <aside id="side">
@@ -92,6 +95,6 @@
  </form>
 </dialog>
 <div id="message" role="status" hidden></div>
-<script src="leaflet.js"></script><script src="households.js?v=3"></script><script src="subway.js?v=1"></script><script src="unit-types.js?v=5"></script><script src="map.js?v=15"></script><script src="accuracy.js?v=6"></script><script src="market.js?v=11"></script><script src="outlook.js?v=5"></script><script src="ranges.js?v=3"></script><script src="app.js?v=22"></script>
+<script src="leaflet.js"></script><script src="households.js?v=3"></script><script src="subway.js?v=1"></script><script src="unit-types.js?v=5"></script><script src="map.js?v=16"></script><script src="accuracy.js?v=6"></script><script src="market.js?v=11"></script><script src="outlook.js?v=5"></script><script src="ranges.js?v=3"></script><script src="app.js?v=23"></script>
 
 </body></html>
