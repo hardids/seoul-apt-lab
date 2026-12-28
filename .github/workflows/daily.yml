@@ -42,6 +42,16 @@ jobs:
           CRON: ${{ github.event.schedule }}
         run: |
           ready=true
+          # A presentation-only push pins the exact already published bytes in a Git trailer.
+          # Scheduled runs and normal pushes always keep the existing training path.
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            bundle=$(git log -1 --format='%(trailers:key=Map-Bundle-SHA256,valueonly)')
+            if [[ -n "$bundle" ]]; then
+              [[ "$bundle" =~ ^[0-9a-f]{64}$ ]] || exit 1
+              echo "bundle=$bundle" >> "$GITHUB_OUTPUT"
+              ready=refresh
+            fi
+          fi
           if [[ "$CRON" == "47 3 * * *" ]]; then
             today=$(TZ=Asia/Seoul date +%Y%m%d)
             published=$(curl -fsSL --max-time 20 "https://hardids.github.io/seoul-apt-lab/status.json?check=$GITHUB_RUN_ID" | jq -r '.last' || true)
@@ -50,6 +60,19 @@ jobs:
                compgen -G "forecasts/*/*/$today-*.json.gz" >/dev/null; then ready=false; fi
           fi
           echo "ready=$ready" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the map using the confirmed public release
+        if: steps.check.outputs.ready == 'refresh'
+        env:
+          EXPECTED: ${{ steps.check.outputs.bundle }}
+        run: |
+          node --check app.js
+          node --check map.js
+          node --test tests/*.test.js
+          python3 -B -m unittest discover -s pipeline -p test_map_preview.py
+          python3 -B -m unittest discover -s pipeline -p test_reader_report.py
+          curl --fail --silent --show-error --retry 2 --max-time 40 \
+            "https://hardids.github.io/seoul-apt-lab/prices.bin?refresh=$GITHUB_RUN_ID" -o verified.bin
+          python3 -B pipeline/refresh_map.py verified.bin "$EXPECTED"
       - if: steps.check.outputs.ready == 'true'
         uses: actions/setup-python@v6
         with:
@@ -90,14 +113,14 @@ jobs:
           jq -r '"- Matched trades eligible for selection \(.market.selection.matched)\n- District candidates active \(.market.selection.candidates)\n- Changed districts \(.market.selection.changed)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
           jq -r '"- Model \(.model)\n- TabPFN prices \(.tabPFN.prices) at \(.tabPFN.weight)%\n- Holdout MAPE (%) \(.componentMAPE)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
           jq -r '"- Latest contract \(.latest)\n- Active transactions \(.total)\n- Training rows \(.trained)\n- Estimated complexes \(.estimates)\n- Located complexes \(.mapped)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
-      - if: steps.check.outputs.ready == 'true'
+      - if: steps.check.outputs.ready == 'true' || steps.check.outputs.ready == 'refresh'
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
     needs: build
-    if: needs.build.outputs.ready == 'true'
+    if: needs.build.outputs.ready == 'true' || needs.build.outputs.ready == 'refresh'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -112,7 +135,8 @@ jobs:
         uses: actions/deploy-pages@v5
 
   record:
-    needs: deploy
+    needs: [build, deploy]
+    if: needs.build.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
