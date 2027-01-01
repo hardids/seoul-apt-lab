@@ -96,3 +96,6 @@ tbody tr:hover{background:#f8faff}
 #reportSponsor small{display:block;color:#526580;font-size:12px;margin-bottom:9px}
 #reportSponsor ins{display:block;width:100%;max-width:728px;height:90px;margin:0 auto;background:transparent}
 @media print{#reportSponsor{display:none}}
+@media(max-width:620px){header nav{width:100%;justify-content:space-between;gap:4px;font-size:clamp(13px,3.85vw,15px)}}
+.salesBreak th:first-child{width:30%}
+@media(max-width:420px){.salesBreak td,.salesBreak th{font-size:clamp(11px,3.25vw,13px);padding-inline:2px}}

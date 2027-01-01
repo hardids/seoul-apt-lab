@@ -70,6 +70,8 @@ jobs:
           node --test tests/*.test.js
           python3 -B -m unittest discover -s pipeline -p test_map_preview.py
           python3 -B -m unittest discover -s pipeline -p test_reader_report.py
+          python3 -B -m unittest discover -s pipeline -p 'test_weekly*.py'
+          node --check weekly.js
           curl --fail --silent --show-error --retry 2 --max-time 40 \
             "https://hardids.github.io/seoul-apt-lab/prices.bin?refresh=$GITHUB_RUN_ID" -o verified.bin
           python3 -B pipeline/refresh_map.py verified.bin "$EXPECTED"
@@ -86,6 +88,7 @@ jobs:
           node --check market.js
           node --check map.js
           node --check accuracy.js
+          node --check weekly.js
           python -m pip install --only-binary=:all: 'torch @ https://download.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d'
           python -m pip install --only-binary=:all: -r pipeline/requirements.txt
           python -m unittest discover -s pipeline -p 'test_*.py'
@@ -113,6 +116,11 @@ jobs:
           jq -r '"- Matched trades eligible for selection \(.market.selection.matched)\n- District candidates active \(.market.selection.candidates)\n- Changed districts \(.market.selection.changed)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
           jq -r '"- Model \(.model)\n- TabPFN prices \(.tabPFN.prices) at \(.tabPFN.weight)%\n- Holdout MAPE (%) \(.componentMAPE)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
           jq -r '"- Latest contract \(.latest)\n- Active transactions \(.total)\n- Training rows \(.trained)\n- Estimated complexes \(.estimates)\n- Located complexes \(.mapped)"' _site/status.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Check weekly publication and its links
+        if: steps.check.outputs.ready == 'true' || steps.check.outputs.ready == 'refresh'
+        run: |
+          python3 -B pipeline/weekly_check.py _site
+          jq -r '"- [Seoul weekly](https://hardids.github.io/seoul-apt-lab/weekly.html) · issued \(.asof) · REB \(.indexDate) · matched \(.checks.total.n) / \(.checks.total.eligible)"' _site/weekly.json >> "$GITHUB_STEP_SUMMARY"
       - if: steps.check.outputs.ready == 'true' || steps.check.outputs.ready == 'refresh'
         uses: actions/upload-pages-artifact@v5
         with:
@@ -163,10 +171,23 @@ jobs:
             sleep 10
           done
           test "${verified:-}" = yes
+          # Verify the public weekly issue against the same release. Preserve the
+          # confirmed forecasts even if the new article has not reached the CDN.
+          weekly=missing
+          for check in {1..3}; do
+            if curl --fail --silent --show-error --max-time 15 \
+                 "https://hardids.github.io/seoul-apt-lab/weekly.json?release=$revision-$check" -o checked-weekly.json &&
+               python3 -B pipeline/weekly_data.py checked-weekly.json verified.bin releases.json; then
+              weekly=verified
+              break
+            fi
+            sleep 5
+          done
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- forecasts last-published.json market-series.json
           git commit -m "Archive confirmed forecasts for run $GITHUB_RUN_ID ($GITHUB_RUN_ATTEMPT)"
           git pull --rebase origin main
           git push origin HEAD:main
+          test "$weekly" = verified
 

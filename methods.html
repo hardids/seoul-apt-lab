@@ -12,11 +12,11 @@
 <meta property="og:url" content="https://hardids.github.io/seoul-apt-lab/methods.html">
 <meta property="og:description" content="단지 연결 기준, 실거래가 집계 방법과 2년 뒤 가격 예측의 검증 결과를 확인하세요.">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="reader.css?v=1">
+<link rel="stylesheet" href="reader.css?v=4">
 </head>
 <body>
 <header><a class="brand" href="https://hardids.github.io/"><img src="icon.svg" width="31" height="31" alt="">서울아파트랩</a>
-<nav aria-label="서비스"><a href="./">가격 지도</a><a href="report.html">구별 분석</a><a aria-current="page" href="methods.html">자료와 검증</a></nav></header>
+<nav aria-label="서비스"><a href="./">가격 지도</a><a href="weekly.html">주간 분석</a><a href="report.html">구별 분석</a><a aria-current="page" href="methods.html">자료와 검증</a></nav></header>
 <main>
 <p class="overline">서울아파트랩 &nbsp; / &nbsp; 2026.12.25 작성</p>
 <h1>지도에 표시된 가격은<br>어디에서 왔나요?</h1>
@@ -29,6 +29,11 @@
 <h3>수집과 갱신</h3>
 <p>매일 한국시간 오전 7시 17분에 <a href="https://land.seoul.go.kr/land/rtms/transactionInfo.do">서울부동산정보광장</a>의 서울 25개 구 매매 자료 수집을 예약합니다. 계약일을 기준으로 중개거래와 직거래를 포함하고, 계약 해제가 표시된 건은 뺍니다. 늦게 신고되거나 정정된 거래는 다음 수집 때 반영됩니다.</p>
 <p>구별 건수와 자료 기간, 예측 결과 등 점검을 통과한 자료를 공개합니다. 수집이나 배포가 늦으면 직전 자료가 계속 보입니다. <a href="report.html">최근 기준일과 거래량</a> 및 <a href="https://github.com/hardids/seoul-apt-lab/actions/workflows/daily.yml">배포 기록</a>을 확인할 수 있습니다.</p>
+</section>
+<section id="weekly">
+<h2>매주 금요일의 시장 분석</h2>
+<p><a href="weekly.html">서울 아파트 주간 분석</a>에서는 한국부동산원 매매지수와 거래된 집의 면적·단가·법정동 구성을 살펴봅니다. 신고 시차를 고려해 실거래 비교는 최근 30일을 제외한 앞뒤 8주를 사용합니다. 구별 분석의 90일 비교와는 기간이 다릅니다.</p>
+<p>한국시간 금요일의 첫 정상 배포 때 자동 발행하고 발행 당시 자료를 보관합니다. 금요일에 배포하지 못한 경우 다음 정상 배포에서 발행합니다. <a href="weekly.html#method">계산 방법과 출처</a> 및 <a href="weekly.html#checks">계약 전 추정가의 실제 오차</a>를 함께 확인하세요.</p>
 </section>
 <section id="matching">
 <h2>비슷한 두 평형을 구분하는 법</h2>

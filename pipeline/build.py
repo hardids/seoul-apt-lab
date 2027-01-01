@@ -24,7 +24,7 @@ from outlook import build_outlook
 from complex_outlook import build_complex
 from horizon_selection import selections
 from site_assets import STATIC
-from reader_report import publish as publish_reading
+from weekly_pages import publish as publish_reading
 from map_preview import publish as publish_map
 
 ROOT = Path(__file__).resolve().parent.parent

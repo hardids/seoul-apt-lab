@@ -1,0 +1,1562 @@
+{
+  "asof": "2027-01-01",
+  "attempt": 1,
+  "checks": {
+    "brokers": {
+      "complexes": 119,
+      "direct": 0,
+      "eligible": 183,
+      "end": "2027-01-01",
+      "mae": 5741.87,
+      "mape": 4.926,
+      "n": 129,
+      "over": 84,
+      "start": "2026-12-20",
+      "under": 45,
+      "within10": 109,
+      "within5": 86
+    },
+    "byDistrict": {
+      "강남구": {
+        "complexes": 8,
+        "direct": 1,
+        "eligible": 15,
+        "mae": 10996.12,
+        "mape": 4.574,
+        "n": 8,
+        "over": 5,
+        "under": 3,
+        "within10": 6,
+        "within5": 6
+      },
+      "강동구": {
+        "complexes": 7,
+        "direct": 1,
+        "eligible": 13,
+        "mae": 21218.38,
+        "mape": 13.422,
+        "n": 8,
+        "over": 5,
+        "under": 3,
+        "within10": 5,
+        "within5": 3
+      },
+      "강북구": {
+        "complexes": 0,
+        "direct": 0,
+        "eligible": 310,
+        "n": 0
+      },
+      "강서구": {
+        "complexes": 8,
+        "direct": 0,
+        "eligible": 14,
+        "mae": 2167.44,
+        "mape": 2.178,
+        "n": 9,
+        "over": 5,
+        "under": 4,
+        "within10": 9,
+        "within5": 8
+      },
+      "관악구": {
+        "complexes": 4,
+        "direct": 0,
+        "eligible": 6,
+        "mae": 4337.2,
+        "mape": 4.992,
+        "n": 5,
+        "over": 4,
+        "under": 1,
+        "within10": 5,
+        "within5": 3
+      },
+      "광진구": {
+        "complexes": 0,
+        "direct": 0,
+        "eligible": 30,
+        "n": 0
+      },
+      "구로구": {
+        "complexes": 5,
+        "direct": 2,
+        "eligible": 7,
+        "mae": 2328,
+        "mape": 5.11,
+        "n": 5,
+        "over": 4,
+        "under": 1,
+        "within10": 5,
+        "within5": 3
+      },
+      "금천구": {
+        "complexes": 4,
+        "direct": 0,
+        "eligible": 7,
+        "mae": 2671.2,
+        "mape": 6.488,
+        "n": 5,
+        "over": 2,
+        "under": 3,
+        "within10": 3,
+        "within5": 2
+      },
+      "노원구": {
+        "complexes": 20,
+        "direct": 2,
+        "eligible": 22,
+        "mae": 3521.71,
+        "mape": 8.14,
+        "n": 21,
+        "over": 15,
+        "under": 6,
+        "within10": 18,
+        "within5": 11
+      },
+      "도봉구": {
+        "complexes": 13,
+        "direct": 0,
+        "eligible": 16,
+        "mae": 3185.07,
+        "mape": 5.04,
+        "n": 14,
+        "over": 9,
+        "under": 5,
+        "within10": 12,
+        "within5": 11
+      },
+      "동대문구": {
+        "complexes": 6,
+        "direct": 1,
+        "eligible": 13,
+        "mae": 5219.33,
+        "mape": 7.517,
+        "n": 6,
+        "over": 5,
+        "under": 1,
+        "within10": 4,
+        "within5": 1
+      },
+      "동작구": {
+        "complexes": 1,
+        "direct": 0,
+        "eligible": 1,
+        "mae": 11642,
+        "mape": 5.268,
+        "n": 1,
+        "over": 0,
+        "under": 1,
+        "within10": 1,
+        "within5": 0
+      },
+      "마포구": {
+        "complexes": 0,
+        "direct": 0,
+        "eligible": 0,
+        "n": 0
+      },
+      "서대문구": {
+        "complexes": 8,
+        "direct": 0,
+        "eligible": 50,
+        "mae": 4819.25,
+        "mape": 4.5,
+        "n": 8,
+        "over": 6,
+        "under": 2,
+        "within10": 7,
+        "within5": 7
+      },
+      "서초구": {
+        "complexes": 1,
+        "direct": 0,
+        "eligible": 1,
+        "mae": 1103,
+        "mape": 0.919,
+        "n": 1,
+        "over": 1,
+        "under": 0,
+        "within10": 1,
+        "within5": 1
+      },
+      "성동구": {
+        "complexes": 2,
+        "direct": 0,
+        "eligible": 3,
+        "mae": 3703.5,
+        "mape": 3.377,
+        "n": 2,
+        "over": 2,
+        "under": 0,
+        "within10": 2,
+        "within5": 1
+      },
+      "성북구": {
+        "complexes": 9,
+        "direct": 1,
+        "eligible": 12,
+        "mae": 7017.27,
+        "mape": 6.601,
+        "n": 11,
+        "over": 8,
+        "under": 3,
+        "within10": 7,
+        "within5": 7
+      },
+      "송파구": {
+        "complexes": 5,
+        "direct": 0,
+        "eligible": 6,
+        "mae": 17929.33,
+        "mape": 7.054,
+        "n": 6,
+        "over": 3,
+        "under": 3,
+        "within10": 4,
+        "within5": 3
+      },
+      "양천구": {
+        "complexes": 2,
+        "direct": 0,
+        "eligible": 5,
+        "mae": 987,
+        "mape": 1.056,
+        "n": 2,
+        "over": 1,
+        "under": 1,
+        "within10": 2,
+        "within5": 2
+      },
+      "영등포구": {
+        "complexes": 7,
+        "direct": 0,
+        "eligible": 13,
+        "mae": 4376.29,
+        "mape": 5.695,
+        "n": 7,
+        "over": 4,
+        "under": 3,
+        "within10": 5,
+        "within5": 4
+      },
+      "용산구": {
+        "complexes": 3,
+        "direct": 1,
+        "eligible": 4,
+        "mae": 24899,
+        "mape": 7.383,
+        "n": 3,
+        "over": 3,
+        "under": 0,
+        "within10": 2,
+        "within5": 2
+      },
+      "은평구": {
+        "complexes": 6,
+        "direct": 1,
+        "eligible": 11,
+        "mae": 987,
+        "mape": 1.616,
+        "n": 6,
+        "over": 2,
+        "under": 4,
+        "within10": 6,
+        "within5": 6
+      },
+      "종로구": {
+        "complexes": 1,
+        "direct": 0,
+        "eligible": 2,
+        "mae": 54,
+        "mape": 0.45,
+        "n": 1,
+        "over": 0,
+        "under": 1,
+        "within10": 1,
+        "within5": 1
+      },
+      "중구": {
+        "complexes": 5,
+        "direct": 0,
+        "eligible": 9,
+        "mae": 2452.86,
+        "mape": 3.245,
+        "n": 7,
+        "over": 3,
+        "under": 4,
+        "within10": 7,
+        "within5": 5
+      },
+      "중랑구": {
+        "complexes": 4,
+        "direct": 1,
+        "eligible": 9,
+        "mae": 927.75,
+        "mape": 3.03,
+        "n": 4,
+        "over": 3,
+        "under": 1,
+        "within10": 4,
+        "within5": 3
+      }
+    },
+    "holdout": {
+      "blend": 4.4659,
+      "end": "2026-12-02",
+      "lightGBM": 4.4535,
+      "n": 3315,
+      "start": "2026-11-03",
+      "tabPFN": 4.7361
+    },
+    "recent": {
+      "complexes": 38,
+      "direct": 2,
+      "eligible": 61,
+      "end": "2026-12-31",
+      "mae": 9137.35,
+      "mape": 6.196,
+      "n": 40,
+      "over": 29,
+      "start": "2026-12-25",
+      "under": 11,
+      "within10": 32,
+      "within5": 24
+    },
+    "settled": {
+      "complexes": 0,
+      "direct": 0,
+      "eligible": 0,
+      "end": "2026-12-02",
+      "n": 0,
+      "start": "2026-11-05"
+    },
+    "total": {
+      "complexes": 129,
+      "direct": 11,
+      "eligible": 579,
+      "end": "2027-01-01",
+      "mae": 6081.44,
+      "mape": 5.758,
+      "n": 140,
+      "over": 90,
+      "start": "2026-12-20",
+      "under": 50,
+      "within10": 116,
+      "within5": 90
+    }
+  },
+  "friday": "2027-01-01",
+  "history": [
+    {
+      "end": "2026-11-09",
+      "pct": 0.07,
+      "start": "2026-11-02"
+    },
+    {
+      "end": "2026-11-16",
+      "pct": 0.03,
+      "start": "2026-11-09"
+    },
+    {
+      "end": "2026-11-23",
+      "pct": 0.01,
+      "start": "2026-11-16"
+    },
+    {
+      "end": "2026-11-30",
+      "pct": -0.01,
+      "start": "2026-11-23"
+    },
+    {
+      "end": "2026-12-07",
+      "pct": -0.05,
+      "start": "2026-11-30"
+    },
+    {
+      "end": "2026-12-14",
+      "pct": -0.1,
+      "start": "2026-12-07"
+    },
+    {
+      "end": "2026-12-21",
+      "pct": -0.11,
+      "start": "2026-12-14"
+    },
+    {
+      "end": "2026-12-28",
+      "pct": -0.08,
+      "start": "2026-12-21"
+    }
+  ],
+  "indexDate": "2026-12-28",
+  "notes": {
+    "places": {
+      "강남구": {
+        "dongs": [
+          "대치동",
+          "압구정동"
+        ],
+        "kind": ""
+      },
+      "광진구": {
+        "dongs": [
+          "자양동",
+          "광장동"
+        ],
+        "kind": ""
+      },
+      "구로구": {
+        "dongs": [
+          "구로동",
+          "고척동"
+        ],
+        "kind": "중소형"
+      },
+      "금천구": {
+        "dongs": [
+          "시흥동",
+          "독산동"
+        ],
+        "kind": ""
+      },
+      "노원구": {
+        "dongs": [
+          "상계동",
+          "월계동"
+        ],
+        "kind": "역세권"
+      },
+      "도봉구": {
+        "dongs": [
+          "창동",
+          "방학동"
+        ],
+        "kind": ""
+      },
+      "마포구": {
+        "dongs": [
+          "아현동",
+          "창전동"
+        ],
+        "kind": "대단지"
+      },
+      "서대문구": {
+        "dongs": [
+          "남가좌동",
+          "홍제동"
+        ],
+        "kind": ""
+      },
+      "서초구": {
+        "dongs": [
+          "서초동",
+          "반포동"
+        ],
+        "kind": "대단지"
+      },
+      "송파구": {
+        "dongs": [
+          "잠실동",
+          "신천동"
+        ],
+        "kind": "주요 단지"
+      }
+    },
+    "published": "2026-12-31",
+    "ref": "2026-12-28",
+    "seq": 32046
+  },
+  "periods": [
+    "2026-08-13",
+    "2026-10-08",
+    "2026-12-02"
+  ],
+  "published": "2026-12-31",
+  "run": "53047684100",
+  "schema": 1,
+  "values": {
+    "강남구": {
+      "four": -1.56,
+      "now": -0.28,
+      "prior": -0.46,
+      "sales": {
+        "area": [
+          84.69,
+          82.3
+        ],
+        "covered": [
+          49,
+          79
+        ],
+        "delta": 18,
+        "matched": -0.96,
+        "n": [
+          207,
+          305
+        ],
+        "paired": 30,
+        "pct": 0.01,
+        "perSqm": [
+          3469,
+          3571
+        ],
+        "price": [
+          293818,
+          293836
+        ],
+        "share": {
+          "effect": 1388,
+          "gap": 30333,
+          "n": [
+            36,
+            67
+          ],
+          "name": "대치동"
+        },
+        "sizeEffect": -8429,
+        "unitEffect": 8447
+      }
+    },
+    "강동구": {
+      "four": -0.48,
+      "now": -0.12,
+      "prior": -0.15,
+      "sales": {
+        "area": [
+          71.47,
+          73.1
+        ],
+        "covered": [
+          68,
+          75
+        ],
+        "delta": 13174,
+        "matched": 0.8,
+        "n": [
+          279,
+          337
+        ],
+        "paired": 54,
+        "pct": 10.16,
+        "perSqm": [
+          1815,
+          1954
+        ],
+        "price": [
+          129698,
+          142873
+        ],
+        "share": {
+          "effect": 2613,
+          "gap": 45328,
+          "n": [
+            22,
+            46
+          ],
+          "name": "명일동"
+        },
+        "sizeEffect": 3073,
+        "unitEffect": 10102
+      }
+    },
+    "강북구": {
+      "four": 0.19,
+      "now": 0.01,
+      "prior": 0.06,
+      "sales": {
+        "area": [
+          71.75,
+          72.61
+        ],
+        "covered": [
+          56,
+          66
+        ],
+        "delta": 3144,
+        "matched": 1.22,
+        "n": [
+          142,
+          176
+        ],
+        "paired": 39,
+        "pct": 4.31,
+        "perSqm": [
+          1017,
+          1048
+        ],
+        "price": [
+          72981,
+          76125
+        ],
+        "share": {
+          "effect": -1008,
+          "gap": -26528,
+          "n": [
+            18,
+            29
+          ],
+          "name": "수유동"
+        },
+        "sizeEffect": 888,
+        "unitEffect": 2256
+      }
+    },
+    "강서구": {
+      "four": 0.07,
+      "now": 0.0,
+      "prior": 0.01,
+      "sales": {
+        "area": [
+          68.47,
+          69.02
+        ],
+        "covered": [
+          156,
+          188
+        ],
+        "delta": 4041,
+        "matched": 2.01,
+        "n": [
+          369,
+          514
+        ],
+        "paired": 107,
+        "pct": 4.16,
+        "perSqm": [
+          1417,
+          1464
+        ],
+        "price": [
+          97036,
+          101076
+        ],
+        "share": {
+          "effect": -139,
+          "gap": -4817,
+          "n": [
+            64,
+            104
+          ],
+          "name": "화곡동"
+        },
+        "sizeEffect": 794,
+        "unitEffect": 3247
+      }
+    },
+    "관악구": {
+      "four": 0.2,
+      "now": 0.04,
+      "prior": 0.0,
+      "sales": {
+        "area": [
+          72.95,
+          70.84
+        ],
+        "covered": [
+          74,
+          79
+        ],
+        "delta": 1546,
+        "matched": 1.78,
+        "n": [
+          209,
+          237
+        ],
+        "paired": 53,
+        "pct": 1.82,
+        "perSqm": [
+          1164,
+          1220
+        ],
+        "price": [
+          84893,
+          86439
+        ],
+        "share": {
+          "effect": -469,
+          "gap": 33404,
+          "n": [
+            92,
+            101
+          ],
+          "name": "봉천동"
+        },
+        "sizeEffect": -2514,
+        "unitEffect": 4060
+      }
+    },
+    "광진구": {
+      "four": -0.19,
+      "now": -0.08,
+      "prior": -0.07,
+      "sales": {
+        "area": [
+          75.74,
+          71.88
+        ],
+        "covered": [
+          14,
+          14
+        ],
+        "delta": 12299,
+        "matched": 3.75,
+        "n": [
+          80,
+          80
+        ],
+        "paired": 11,
+        "pct": 8.49,
+        "perSqm": [
+          1912,
+          2186
+        ],
+        "price": [
+          144840,
+          157139
+        ],
+        "share": {
+          "effect": 9127,
+          "gap": 91271,
+          "n": [
+            14,
+            22
+          ],
+          "name": "광장동"
+        },
+        "sizeEffect": -7914,
+        "unitEffect": 20213
+      }
+    },
+    "구로구": {
+      "four": 0.26,
+      "now": 0.04,
+      "prior": 0.05,
+      "sales": {
+        "area": [
+          70.15,
+          70.04
+        ],
+        "covered": [
+          134,
+          114
+        ],
+        "delta": 4431,
+        "matched": 1.87,
+        "n": [
+          368,
+          374
+        ],
+        "paired": 86,
+        "pct": 5.81,
+        "perSqm": [
+          1087,
+          1152
+        ],
+        "price": [
+          76275,
+          80706
+        ],
+        "share": {
+          "effect": 1365,
+          "gap": 60437,
+          "n": [
+            34,
+            43
+          ],
+          "name": "신도림동"
+        },
+        "sizeEffect": -130,
+        "unitEffect": 4561
+      }
+    },
+    "금천구": {
+      "four": 0.23,
+      "now": 0.06,
+      "prior": 0.05,
+      "sales": {
+        "area": [
+          72.57,
+          71.97
+        ],
+        "covered": [
+          81,
+          78
+        ],
+        "delta": -1306,
+        "matched": 2.21,
+        "n": [
+          180,
+          179
+        ],
+        "paired": 48,
+        "pct": -1.85,
+        "perSqm": [
+          970,
+          960
+        ],
+        "price": [
+          70421,
+          69115
+        ],
+        "share": {
+          "effect": -1873,
+          "gap": 31828,
+          "n": [
+            84,
+            73
+          ],
+          "name": "독산동"
+        },
+        "sizeEffect": -587,
+        "unitEffect": -719
+      }
+    },
+    "노원구": {
+      "four": 0.46,
+      "now": 0.11,
+      "prior": 0.06,
+      "sales": {
+        "area": [
+          64.64,
+          62.47
+        ],
+        "covered": [
+          396,
+          430
+        ],
+        "delta": 1415,
+        "matched": 2.25,
+        "n": [
+          797,
+          844
+        ],
+        "paired": 259,
+        "pct": 1.97,
+        "perSqm": [
+          1109,
+          1170
+        ],
+        "price": [
+          71674,
+          73089
+        ],
+        "share": {
+          "effect": 278,
+          "gap": 6951,
+          "n": [
+            156,
+            199
+          ],
+          "name": "중계동"
+        },
+        "sizeEffect": -2475,
+        "unitEffect": 3890
+      }
+    },
+    "도봉구": {
+      "four": 0.5,
+      "now": 0.11,
+      "prior": 0.12,
+      "sales": {
+        "area": [
+          68.34,
+          65.99
+        ],
+        "covered": [
+          151,
+          131
+        ],
+        "delta": 554,
+        "matched": 3.46,
+        "n": [
+          405,
+          317
+        ],
+        "paired": 86,
+        "pct": 0.95,
+        "perSqm": [
+          852,
+          890
+        ],
+        "price": [
+          58201,
+          58755
+        ],
+        "share": {
+          "effect": 1197,
+          "gap": -11937,
+          "n": [
+            116,
+            59
+          ],
+          "name": "방학동"
+        },
+        "sizeEffect": -2051,
+        "unitEffect": 2604
+      }
+    },
+    "동대문구": {
+      "four": 0.12,
+      "now": 0.01,
+      "prior": 0.06,
+      "sales": {
+        "area": [
+          71.17,
+          72.39
+        ],
+        "covered": [
+          39,
+          42
+        ],
+        "delta": 6231,
+        "matched": 1.11,
+        "n": [
+          196,
+          315
+        ],
+        "paired": 34,
+        "pct": 6.22,
+        "perSqm": [
+          1407,
+          1469
+        ],
+        "price": [
+          100137,
+          106368
+        ],
+        "share": {
+          "effect": 1742,
+          "gap": -29829,
+          "n": [
+            55,
+            70
+          ],
+          "name": "장안동"
+        },
+        "sizeEffect": 1754,
+        "unitEffect": 4476
+      }
+    },
+    "동작구": {
+      "four": -0.38,
+      "now": -0.1,
+      "prior": -0.14,
+      "sales": {
+        "area": [
+          77.75,
+          80.79
+        ],
+        "covered": [
+          34,
+          35
+        ],
+        "delta": 9890,
+        "matched": 1.59,
+        "n": [
+          182,
+          167
+        ],
+        "paired": 26,
+        "pct": 6.73,
+        "perSqm": [
+          1891,
+          1943
+        ],
+        "price": [
+          147040,
+          156929
+        ],
+        "share": {
+          "effect": -6,
+          "gap": 122,
+          "n": [
+            53,
+            40
+          ],
+          "name": "상도동"
+        },
+        "sizeEffect": 5813,
+        "unitEffect": 4076
+      }
+    },
+    "마포구": {
+      "four": -0.27,
+      "now": -0.11,
+      "prior": -0.05,
+      "sales": {
+        "area": [
+          78.52,
+          75.54
+        ],
+        "covered": [
+          22,
+          29
+        ],
+        "delta": -4614,
+        "matched": 0.31,
+        "n": [
+          172,
+          203
+        ],
+        "paired": 21,
+        "pct": -2.95,
+        "perSqm": [
+          1991,
+          2009
+        ],
+        "price": [
+          156354,
+          151739
+        ],
+        "share": {
+          "effect": -1735,
+          "gap": -19446,
+          "n": [
+            16,
+            37
+          ],
+          "name": "상암동"
+        },
+        "sizeEffect": -5949,
+        "unitEffect": 1334
+      }
+    },
+    "서대문구": {
+      "four": 0.28,
+      "now": 0.08,
+      "prior": 0.04,
+      "sales": {
+        "area": [
+          78.05,
+          75.64
+        ],
+        "covered": [
+          60,
+          73
+        ],
+        "delta": -3149,
+        "matched": 0.23,
+        "n": [
+          218,
+          262
+        ],
+        "paired": 47,
+        "pct": -2.78,
+        "perSqm": [
+          1453,
+          1458
+        ],
+        "price": [
+          113438,
+          110290
+        ],
+        "share": {
+          "effect": -811,
+          "gap": 26374,
+          "n": [
+            30,
+            28
+          ],
+          "name": "북가좌동"
+        },
+        "sizeEffect": -3503,
+        "unitEffect": 354
+      }
+    },
+    "서울": {
+      "four": -0.33,
+      "now": -0.08,
+      "prior": -0.11,
+      "sales": {
+        "area": [
+          73.4,
+          72.69
+        ],
+        "covered": [
+          1875,
+          2022
+        ],
+        "delta": 6894,
+        "matched": 1.36,
+        "n": [
+          5829,
+          6800
+        ],
+        "paired": 1308,
+        "pct": 5.85,
+        "perSqm": [
+          1604,
+          1715
+        ],
+        "price": [
+          117767,
+          124660
+        ],
+        "sizeEffect": -1191,
+        "unitEffect": 8085
+      }
+    },
+    "서초구": {
+      "four": -1.0,
+      "now": -0.18,
+      "prior": -0.31,
+      "sales": {
+        "area": [
+          89.11,
+          85.86
+        ],
+        "covered": [
+          19,
+          22
+        ],
+        "delta": -19369,
+        "matched": 0.82,
+        "n": [
+          167,
+          211
+        ],
+        "paired": 18,
+        "pct": -6.8,
+        "perSqm": [
+          3195,
+          3090
+        ],
+        "price": [
+          284672,
+          265303
+        ],
+        "share": {
+          "effect": -11016,
+          "gap": 272199,
+          "n": [
+            40,
+            42
+          ],
+          "name": "반포동"
+        },
+        "sizeEffect": -10201,
+        "unitEffect": -9168
+      }
+    },
+    "성동구": {
+      "four": -0.31,
+      "now": -0.08,
+      "prior": -0.1,
+      "sales": {
+        "area": [
+          74.2,
+          73.48
+        ],
+        "covered": [
+          26,
+          27
+        ],
+        "delta": -3086,
+        "matched": -1.1,
+        "n": [
+          100,
+          139
+        ],
+        "paired": 21,
+        "pct": -1.64,
+        "perSqm": [
+          2533,
+          2516
+        ],
+        "price": [
+          187973,
+          184887
+        ],
+        "share": {
+          "effect": 1773,
+          "gap": -12476,
+          "n": [
+            25,
+            15
+          ],
+          "name": "하왕십리동"
+        },
+        "sizeEffect": -1800,
+        "unitEffect": -1286
+      }
+    },
+    "성북구": {
+      "four": 0.2,
+      "now": 0.04,
+      "prior": 0.07,
+      "sales": {
+        "area": [
+          77.56,
+          76.18
+        ],
+        "covered": [
+          99,
+          95
+        ],
+        "delta": 6576,
+        "matched": 2.04,
+        "n": [
+          282,
+          316
+        ],
+        "paired": 66,
+        "pct": 6.77,
+        "perSqm": [
+          1252,
+          1362
+        ],
+        "price": [
+          97144,
+          103720
+        ],
+        "share": {
+          "effect": 3660,
+          "gap": -34410,
+          "n": [
+            88,
+            65
+          ],
+          "name": "정릉동"
+        },
+        "sizeEffect": -1809,
+        "unitEffect": 8385
+      }
+    },
+    "송파구": {
+      "four": -2.63,
+      "now": -0.58,
+      "prior": -0.73,
+      "sales": {
+        "area": [
+          76.66,
+          76.62
+        ],
+        "covered": [
+          104,
+          136
+        ],
+        "delta": 16639,
+        "matched": -1.46,
+        "n": [
+          292,
+          425
+        ],
+        "paired": 76,
+        "pct": 8.44,
+        "perSqm": [
+          2570,
+          2789
+        ],
+        "price": [
+          197048,
+          213687
+        ],
+        "share": {
+          "effect": 9344,
+          "gap": 146339,
+          "n": [
+            48,
+            97
+          ],
+          "name": "잠실동"
+        },
+        "sizeEffect": -110,
+        "unitEffect": 16749
+      }
+    },
+    "양천구": {
+      "four": -0.03,
+      "now": -0.04,
+      "prior": -0.01,
+      "sales": {
+        "area": [
+          75.57,
+          77.77
+        ],
+        "covered": [
+          48,
+          54
+        ],
+        "delta": 6893,
+        "matched": 1.01,
+        "n": [
+          189,
+          261
+        ],
+        "paired": 40,
+        "pct": 5.53,
+        "perSqm": [
+          1651,
+          1693
+        ],
+        "price": [
+          124742,
+          131634
+        ],
+        "share": {
+          "effect": 2544,
+          "gap": 75773,
+          "n": [
+            40,
+            64
+          ],
+          "name": "목동"
+        },
+        "sizeEffect": 3685,
+        "unitEffect": 3208
+      }
+    },
+    "영등포구": {
+      "four": -0.14,
+      "now": -0.09,
+      "prior": -0.04,
+      "sales": {
+        "area": [
+          75.65,
+          70.92
+        ],
+        "covered": [
+          49,
+          53
+        ],
+        "delta": -8510,
+        "matched": 1.63,
+        "n": [
+          237,
+          271
+        ],
+        "paired": 41,
+        "pct": -6.09,
+        "perSqm": [
+          1847,
+          1850
+        ],
+        "price": [
+          139734,
+          131224
+        ],
+        "share": {
+          "effect": -4748,
+          "gap": 76925,
+          "n": [
+            19,
+            5
+          ],
+          "name": "당산동5가"
+        },
+        "sizeEffect": -8755,
+        "unitEffect": 245
+      }
+    },
+    "용산구": {
+      "four": -0.24,
+      "now": -0.04,
+      "prior": -0.09,
+      "sales": {
+        "area": [
+          96.66,
+          90.46
+        ],
+        "covered": [
+          10,
+          10
+        ],
+        "delta": -67225,
+        "matched": null,
+        "n": [
+          84,
+          97
+        ],
+        "paired": 8,
+        "pct": -21.15,
+        "perSqm": [
+          3289,
+          2771
+        ],
+        "price": [
+          317911,
+          250685
+        ],
+        "share": {
+          "effect": 3857,
+          "gap": -51602,
+          "n": [
+            21,
+            17
+          ],
+          "name": "이촌동"
+        },
+        "sizeEffect": -18791,
+        "unitEffect": -48435
+      }
+    },
+    "은평구": {
+      "four": 0.09,
+      "now": 0.01,
+      "prior": 0.02,
+      "sales": {
+        "area": [
+          75.77,
+          76.68
+        ],
+        "covered": [
+          85,
+          86
+        ],
+        "delta": 2550,
+        "matched": 1.18,
+        "n": [
+          302,
+          400
+        ],
+        "paired": 63,
+        "pct": 2.93,
+        "perSqm": [
+          1147,
+          1167
+        ],
+        "price": [
+          86940,
+          89490
+        ],
+        "share": {
+          "effect": -355,
+          "gap": 4389,
+          "n": [
+            78,
+            71
+          ],
+          "name": "응암동"
+        },
+        "sizeEffect": 1059,
+        "unitEffect": 1491
+      }
+    },
+    "종로구": {
+      "four": 0.15,
+      "now": 0.01,
+      "prior": 0.02,
+      "sales": {
+        "area": [
+          81.73,
+          68.41
+        ],
+        "covered": [
+          5,
+          5
+        ],
+        "delta": -14446,
+        "matched": null,
+        "n": [
+          49,
+          43
+        ],
+        "paired": 4,
+        "pct": -11.49,
+        "perSqm": [
+          1539,
+          1627
+        ],
+        "price": [
+          125755,
+          111309
+        ],
+        "share": {
+          "effect": -5178,
+          "gap": -47026,
+          "n": [
+            6,
+            10
+          ],
+          "name": "숭인동"
+        },
+        "sizeEffect": -21089,
+        "unitEffect": 6643
+      }
+    },
+    "중구": {
+      "four": -0.04,
+      "now": -0.03,
+      "prior": -0.01,
+      "sales": {
+        "area": [
+          73.14,
+          71.49
+        ],
+        "covered": [
+          28,
+          29
+        ],
+        "delta": 9302,
+        "matched": 1.51,
+        "n": [
+          68,
+          87
+        ],
+        "paired": 23,
+        "pct": 7.3,
+        "perSqm": [
+          1743,
+          1914
+        ],
+        "price": [
+          127516,
+          136818
+        ],
+        "share": {
+          "effect": 2332,
+          "gap": 29933,
+          "n": [
+            33,
+            49
+          ],
+          "name": "신당동"
+        },
+        "sizeEffect": -3016,
+        "unitEffect": 12319
+      }
+    },
+    "중랑구": {
+      "four": 0.27,
+      "now": 0.05,
+      "prior": 0.05,
+      "sales": {
+        "area": [
+          71.35,
+          68.65
+        ],
+        "covered": [
+          68,
+          72
+        ],
+        "delta": -1681,
+        "matched": 4.08,
+        "n": [
+          255,
+          240
+        ],
+        "paired": 47,
+        "pct": -2.29,
+        "perSqm": [
+          1030,
+          1046
+        ],
+        "price": [
+          73524,
+          71844
+        ],
+        "share": {
+          "effect": 307,
+          "gap": -6706,
+          "n": [
+            85,
+            69
+          ],
+          "name": "신내동"
+        },
+        "sizeEffect": -2800,
+        "unitEffect": 1119
+      }
+    }
+  }
+}

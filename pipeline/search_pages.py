@@ -43,7 +43,7 @@ def line(label, rows, extra=''):
             f'<td>{len(rows):,}</td><td>{display(rows)}</td></tr>')
 
 
-def profile(dest, gu, rows, apts, last, base, prior, recent, change_text, pair_count, price_text, study):
+def profile(dest, gu, rows, apts, last, base, prior, recent, change_text, pair_count, price_text, study, *, weekly=''):
     places, units, areas, months = (defaultdict(list) for _ in range(4))
     for row in rows:
         idx, date, area = row[:3]
@@ -71,7 +71,7 @@ def profile(dest, gu, rows, apts, last, base, prior, recent, change_text, pair_c
                   f'두 기간에 모두 거래된 조건이 {pair_count:,}개로 10개 미만이어서 변동률을 표시하지 않습니다.')
     leaders = ''.join(line(apts[k][2], units[k], f'<td>{escape(apts[k][1])}</td>') for k in top)
     page = TEMPLATE.substitute(
-        gu=escape(gu), url=url, map_url='../?gu='+quote(gu),
+        gu=escape(gu), url=url, weekly=weekly, map_url='../?gu='+quote(gu),
         crumbs=breadcrumbs(gu, url), asof=last.strftime('%Y.%m.%d'), base=base,
         total=f'{len(rows):,}', complexes=f'{len(units):,}', city_price=price_text,
         popular=AREAS[popular], popular_n=f'{len(areas[popular]):,}',
@@ -83,14 +83,16 @@ def profile(dest, gu, rows, apts, last, base, prior, recent, change_text, pair_c
     (dest / path).write_text(page, encoding='utf8')
 
 
-def sitemap(dest, last):
+def sitemap(dest, last, *, weekly_date=None):
     xml = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     # Only canonical reading pages. No map filter variants, assets or verification files.
     daily = ['', 'report.html'] + [path_for(gu) for gu in sorted(SEOUL)]
-    for path in daily + ['methods.html', 'privacy.html']:
+    for path in daily + ['methods.html', 'privacy.html'] + (['weekly.html'] if weekly_date else []):
         node = ET.SubElement(xml, 'url')
         ET.SubElement(node, 'loc').text = BASE + path
         if path in daily:
             ET.SubElement(node, 'lastmod').text = last.isoformat()
+        if path == 'weekly.html':
+            ET.SubElement(node, 'lastmod').text = weekly_date
     ET.indent(xml)
     ET.ElementTree(xml).write(dest/'sitemap.xml', xml_declaration=True, encoding='utf-8')

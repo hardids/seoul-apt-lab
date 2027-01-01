@@ -4,6 +4,8 @@
 
 [서울 아파트 가격 지도 열기](https://hardids.github.io/seoul-apt-lab/)
 
+[서울 아파트 주간 분석 읽기](https://hardids.github.io/seoul-apt-lab/weekly.html) · [발행 방식과 검증 기준](weekly.md)
+
 서울 25개 자치구의 아파트 실거래가, 현재 추정가와 시점별 예측가를 비교하는 비영리 연구용 지도입니다. [갱신 내역](https://hardids.github.io/seoul-apt-lab/status.json)과 [자동 실행 결과](https://github.com/hardids/seoul-apt-lab/actions/workflows/daily.yml)를 확인할 수 있습니다.
 
 - 휠 또는 두 손가락으로 지도를 확대합니다. 핀을 누르면 단지별 거래 내역과 면적·층별 추정가를 확인할 수 있습니다.

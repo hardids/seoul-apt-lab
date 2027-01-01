@@ -121,7 +121,7 @@ def breadth(stats, apts, *, city=False):
             + example(stats, apts) + ('</section>' if city else '</div>'))
 
 
-def publish(data, dest):
+def publish(data, dest, *, weekly=None):
     meta, live, apts = data['meta'], data['live'], data['apts']
     last = date(meta['last'])
     end = last - timedelta(days=LAG)
@@ -146,7 +146,7 @@ def publish(data, dest):
         side = 'flat' if matched is None or abs(matched) < .05 else 'gain' if matched > 0 else 'fall'
         profile(dest, gu, rows, apts, last, base, prior, recent,
                 change(matched), stats['count'], price(median(r[4] for r in rows)),
-                breadth(stats, apts))
+                breadth(stats, apts), weekly=weekly['districts'][gu] if weekly else '')
         table.append(
             f'<tr><th scope="row"><a href="{path_for(gu)}">{escape(gu)}</a></th>'
             f'<td>{len(rows):,}</td><td>{median(r[4] for r in rows)/10000:.2f}</td>'
@@ -195,5 +195,7 @@ def publish(data, dest):
         sponsor=REPORT_SLOT if matched is not None else '',
         excluded=f'{forecast["unmatched"]:,}', direct=f'{forecast["direct"]:,}')
     (dest / 'report.html').write_text(page, encoding='utf8')
+    if weekly:
+        note = weekly['teaser'] + note
     index.write_text(source.replace(MARKER, note), encoding='utf8')
-    sitemap(dest, last)
+    sitemap(dest, last, weekly_date=weekly['date'] if weekly else None)

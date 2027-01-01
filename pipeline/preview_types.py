@@ -8,7 +8,7 @@ import re
 import shutil
 
 from site_assets import STATIC
-from reader_report import publish as publish_reading
+from weekly_pages import publish as publish_reading
 from households import build_households
 from subway import build_subway
 from locations import apply_locations

@@ -13,18 +13,19 @@
 <meta property="og:url" content="$url">
 <meta property="og:description" content="$asof 기준 최근 365일간 $gu 아파트 매매 $total건의 중앙값은 ${city_price}입니다. 법정동별 거래와 면적별 가격을 비교하세요.">
 <link rel="icon" href="../icon.svg">
-<link rel="stylesheet" href="../reader.css?v=3">
+<link rel="stylesheet" href="../reader.css?v=4">
 <script type="application/ld+json">$crumbs</script>
 </head>
 <body>
 <header><a class="brand" href="https://hardids.github.io/"><img src="../icon.svg" width="31" height="31" alt="">서울아파트랩</a>
-<nav aria-label="서비스"><a href="$map_url">가격 지도</a><a href="../report.html">구별 분석</a><a href="../methods.html">자료와 검증</a></nav></header>
+<nav aria-label="서비스"><a href="$map_url">가격 지도</a><a href="../weekly.html">주간 분석</a><a href="../report.html">구별 분석</a><a href="../methods.html">자료와 검증</a></nav></header>
 <main class="district">
 <nav class="trail" aria-label="현재 위치"><a href="../">서울아파트랩</a> / <a href="../report.html">구별 분석</a> / <span aria-current="page">$gu 아파트 실거래가</span></nav>
 <h1>$gu 아파트 실거래가</h1>
 <p class="overline">$asof 기준 &nbsp; · &nbsp; 최근 365일 계약</p>
 <p class="lead">서울 $gu 아파트 $complexes개 단지에서 거래된 $total건의 매매가격 중앙값은 <strong>$city_price</strong>입니다. 거래가 가장 많았던 법정동은 $top_dong($dong_n건)입니다.</p>
 <div class="links"><a class="mapAction" href="$map_url">$gu 가격 지도 열기 →</a><a href="#neighborhoods">동별 비교</a><a href="#complexes">단지별 비교</a></div>
+$weekly
 <section>
 <h2>전용면적별 매매가격</h2>
 <p>가장 많이 거래된 면적 구간은 $popular($popular_n건)입니다. 구 전체 중앙값과 관심 있는 면적 구간의 중앙값을 함께 확인하세요.</p>

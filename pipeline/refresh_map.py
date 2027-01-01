@@ -9,7 +9,7 @@ import shutil
 
 from forecast_log import snapshot
 from map_preview import publish as publish_map
-from reader_report import publish as publish_reading
+from weekly_pages import publish as publish_reading
 from site_assets import STATIC
 from unit_types import write_report
 
